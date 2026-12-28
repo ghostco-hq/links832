@@ -178,12 +178,26 @@
 
   function applyLang(code, remember) {
     var L = langByCode(code);
+    // The page keeps its owner's direction: his name, tagline and rows are his words and are
+    // never mirrored by a visitor's choice. Only the chrome this function translates follows
+    // the chrome language, and it carries its own dir and lang so an English button on an
+    // Arabic page does not inherit the Arabic direction (or the other way round).
     Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (el) {
       var key = el.getAttribute("data-i18n");
       if (L.strings[key]) el.textContent = L.strings[key];
+      el.setAttribute("dir", L.dir || "auto");
+      el.setAttribute("lang", L.code);
     });
     var cta = document.querySelector('[data-cta="1"]');
-    if (cta) cta.setAttribute("aria-label", L.strings.cta);
+    if (cta) {
+      cta.setAttribute("aria-label", L.strings.cta);
+      cta.setAttribute("dir", L.dir || "auto");
+      cta.setAttribute("lang", L.code);
+    }
+    if (soundBtn) {
+      soundBtn.setAttribute("dir", L.dir || "auto");
+      soundBtn.setAttribute("lang", L.code);
+    }
     document.documentElement.setAttribute("lang", L.code);
     paintSound();
     if (remember !== false) { try { localStorage.setItem(LANG_KEY, L.code); } catch (e) {} }

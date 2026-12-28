@@ -325,244 +325,238 @@ html[data-theme="calm"] .bg__base { background-color: var(--bg, #e6d3d3); }
   .l50--calm { padding: 52px 40px 60px; }
   .cm-app { max-width: 520px; }
 }
-
-/* ---- cover-flow ---- */
-/* The cover-flow layout. Every rule is scoped to its own template id, so nothing here can
-   reach a page that is not using it. The renderer writes --accent / --bg / --text on <html>;
-   this layout reads them with its own values as the fallback, so the owner's colour controls
-   still win. Geometry, palette, type scale and motion come from the reference page the owner
-   sent; nothing of that page's logo, imagery, name or copy is used. */
-
-.l50--cover-flow, .l50--cover-flow * { box-sizing: border-box; }
-.l50--cover-flow .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.cf-avbox { position: relative; display: block; width: 100%; height: 100%; border-radius: inherit; overflow: hidden; }
-.cf-av { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
-.cf-av--photo { background-position: center; background-size: cover; background-repeat: no-repeat; }
-.cf-av--mono {
-  display: grid; place-items: center; border-radius: inherit; overflow: hidden;
-  background: radial-gradient(120% 120% at 30% 20%, #4d5875 0%, #1e2432 58%, #0b0e15 100%);
-  color: #fff; font: 800 20px/1 "Links Cairo", "Noto Sans Arabic", sans-serif;
-}
-.cf-bdg { width: 1em; height: 1em; flex: 0 0 auto; }
-.l50-iso { unicode-bidi: isolate; direction: ltr; }
-
-/* the shared .stage is a 452px centred column; this page is the viewport */
-.stage.l50--cover-flow {
-  position: relative; max-width: none; width: 100%; min-width: 0;
-  padding: 0; perspective: none; transform-style: flat;
-  min-height: 100dvh; min-height: 100svh; overflow: hidden;
-  isolation: isolate;
-}
-.l50--cover-flow a, .l50--cover-flow button { -webkit-tap-highlight-color: transparent; }
-:where(.l50--cover-flow) button {
-  appearance: none; -webkit-appearance: none; background: none; border: 0; margin: 0;
-  font: inherit; color: inherit; text-align: inherit; cursor: pointer;
-}
-
-/* ---------- ground: one dark canvas, one accent glow, floating outline symbols ---------- */
-html[data-theme="cover-flow"] body {
-  background: var(--bg, #05060c); color: var(--text, #ffffff);
-  font-family: "Links Cairo", "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
-}
-html[data-theme="cover-flow"] .bg__base {
-  background:
-    radial-gradient(120% 68% at 50% 40%, color-mix(in srgb, var(--accent, #e83535) 9%, transparent), transparent 64%),
-    radial-gradient(80% 46% at 12% 88%, color-mix(in srgb, var(--accent, #e83535) 7%, transparent), transparent 66%),
-    var(--bg, #05060c);
-}
-html[data-theme="cover-flow"] .bg__scrim, html[data-theme="cover-flow"] .bg__grain { display: none; }
-
-.cf-shade {
-  position: absolute; inset: 0; z-index: 4; pointer-events: none;
-  background: linear-gradient(180deg, rgba(5, 6, 12, .55), transparent 22%, transparent 52%, rgba(5, 6, 12, .88) 88%);
-}
-.cf-glow { position: absolute; inset: -20% -10%; z-index: 0; pointer-events: none; }
-.cf-glow i { position: absolute; inset: 0; opacity: .30; transition: opacity .7s ease; }
-.cf-glow i:first-child {
-  background:
-    radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--accent, #e83535) 80%, transparent), color-mix(in srgb, var(--accent, #e83535) 26%, transparent) 34%, transparent 62%),
-    radial-gradient(circle at 12% 82%, color-mix(in srgb, var(--accent, #e83535) 40%, transparent), transparent 38%);
-  animation: cf-breathe 9s ease-in-out infinite alternate;
-}
-.cf-glow i:last-child {
-  background: radial-gradient(circle at 84% 16%, color-mix(in srgb, var(--accent, #e83535) 26%, transparent), transparent 44%);
-  opacity: .3; animation: cf-breathe 13s ease-in-out infinite alternate-reverse;
-}
-@keyframes cf-breathe { 50% { opacity: .78; transform: scale(1.04); } }
-
-.cf-fx { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-.cf-fx i { position: absolute; width: 14px; height: 14px; border: 1.5px solid; opacity: .34; }
-.cf-fx i:nth-child(1) { inset-inline-start: 12%; top: 12%; border-color: #5fe3c0; transform: rotate(18deg); animation: cf-drift 19s ease-in-out infinite alternate; }
-.cf-fx i:nth-child(2) { inset-inline-start: 78%; top: 8%; border-color: #9cc2ff; border-radius: 50%; width: 10px; height: 10px; animation: cf-drift 23s ease-in-out infinite alternate-reverse; }
-.cf-fx i:nth-child(3) { inset-inline-start: 88%; top: 26%; border-color: #ff8a8a; transform: rotate(45deg); width: 12px; height: 12px; animation: cf-drift 27s ease-in-out infinite alternate; }
-.cf-fx i:nth-child(4) { inset-inline-start: 6%; top: 34%; border-color: #f4a8e4; border-radius: 50%; width: 8px; height: 8px; animation: cf-drift 21s ease-in-out infinite alternate-reverse; }
-.cf-fx i:nth-child(5) { inset-inline-start: 22%; top: 62%; border-color: #9cc2ff; transform: rotate(12deg); animation: cf-drift 25s ease-in-out infinite alternate; }
-.cf-fx i:nth-child(6) { inset-inline-start: 70%; top: 58%; border-color: #5fe3c0; transform: rotate(-24deg); width: 11px; height: 11px; animation: cf-drift 17s ease-in-out infinite alternate-reverse; }
-.cf-fx i:nth-child(7) { inset-inline-start: 92%; top: 70%; border-color: #f4a8e4; border-radius: 50%; width: 9px; height: 9px; animation: cf-drift 29s ease-in-out infinite alternate; }
-.cf-fx i:nth-child(8) { inset-inline-start: 46%; top: 6%; border-color: #ff8a8a; width: 9px; height: 9px; transform: rotate(30deg); animation: cf-drift 22s ease-in-out infinite alternate-reverse; }
-.cf-fx i:nth-child(9) { inset-inline-start: 34%; top: 86%; border-color: #5fe3c0; width: 10px; height: 10px; transform: rotate(-8deg); animation: cf-drift 26s ease-in-out infinite alternate; }
-@keyframes cf-drift { to { translate: 0 -26px; rotate: 22deg; } }
-
-/* ---------- the page is the viewport: header, cover rail, action ---------- */
-.cf-app {
-  position: relative; z-index: 5; display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
-  min-height: 100dvh; min-height: 100svh;
-  padding: calc(14px + env(safe-area-inset-top)) 0 calc(16px + env(safe-area-inset-bottom));
-}
-.cf-top { display: flex; align-items: center; gap: 12px; padding: 0 18px; }
-.cf-avw {
-  position: relative; display: block; flex: 0 0 auto; width: 56px; height: 56px;
-  border-radius: 50%; overflow: hidden;
-  box-shadow: 0 0 0 2px #fff, 0 0 26px var(--accent, #e83535);
-}
-.cf-id { flex: 1 1 auto; min-width: 0; text-align: start; }
-.cf-name {
-  margin: 0; font: 900 clamp(18px, 4.9vw, 22px)/1.15 "Links Cairo", "Noto Sans Arabic", sans-serif;
-  letter-spacing: -.01em; color: var(--text, #fff);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-.cf-hand {
-  margin: 3px 0 0; display: flex; align-items: center; gap: 5px;
-  font-size: 12.5px; color: color-mix(in srgb, var(--text, #fff) 60%, transparent);
-}
-.cf-bio {
-  margin: 3px 0 0; font-size: 12.5px; line-height: 1.45;
-  color: color-mix(in srgb, var(--text, #fff) 72%, transparent);
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-}
-
-/* ---------- the rail: a portrait cover carousel, one snap per card ---------- */
-.cf-rail {
-  --cw: clamp(180px, 58vw, min(32vh, 258px));
-  position: relative; z-index: 1; display: flex; align-items: center; gap: 16px;
-  min-height: 0; padding: 26px calc(50% - var(--cw) / 2) 22px;
-  overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory; scrollbar-width: none;
-  perspective: 1500px; perspective-origin: 50% 45%;
-}
-.cf-rail::-webkit-scrollbar { display: none; }
-.cf-card {
-  position: relative; flex: 0 0 auto; display: block; width: var(--cw); aspect-ratio: 1 / 1.36;
-  scroll-snap-align: center; text-decoration: none; color: #fff;
-  border-radius: 18px; transform-style: preserve-3d;
-  transition: transform .25s ease;
-}
-.cf-halo {
-  position: absolute; inset: -22%; z-index: 0; border-radius: 50%;
-  background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--k, #e83535) 60%, transparent), transparent 68%);
-  filter: blur(26px); opacity: .55; pointer-events: none;
-}
-.cf-face {
-  position: absolute; inset: 0; z-index: 1; border-radius: 18px; overflow: hidden;
-  background:
-    radial-gradient(circle at 50% 34%,
-      color-mix(in srgb, var(--k, #e83535) 74%, #fff),
-      var(--k, #e83535) 42%,
-      color-mix(in srgb, var(--k, #e83535) 34%, #05060c) 100%);
-  box-shadow: 0 30px 60px -18px rgba(0, 0, 0, .85);
-}
-.cf-face::before {
-  content: ""; position: absolute; inset: 0;
-  background: repeating-conic-gradient(from 0deg at 50% 38%, rgba(255, 255, 255, .12) 0 9deg, transparent 9deg 18deg);
-  -webkit-mask: radial-gradient(circle at 50% 38%, #000, transparent 68%);
-  mask: radial-gradient(circle at 50% 38%, #000, transparent 68%);
-}
-.cf-face::after {
-  content: ""; position: absolute; inset: 0; border-radius: inherit;
-  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .28), inset 0 -70px 60px -20px rgba(0, 0, 0, .6);
-}
-.cf-ex {
-  position: absolute; z-index: 2; inset-inline-start: 50%; top: 39%; width: 52%; height: 0;
-  transform-style: preserve-3d; pointer-events: none;
-}
-.cf-ex__l {
-  position: absolute; inset-inline-start: -50%; top: 0; display: block;
-  width: 100%; aspect-ratio: 1; margin-top: -50%;
-  transform: translate3d(0, calc(var(--z) * 0.42), var(--z)) scale(calc(1 + var(--z) / 300)); transform-origin: 50% 50%;
-  color: color-mix(in srgb, var(--k, #e83535) 42%, #000);
-}
-.cf-ex__l:last-child { color: #fff; }
-.cf-ex__l svg { display: block; width: 100%; height: 100%; fill: currentColor; }
-.cf-cap {
-  position: absolute; z-index: 3; inset-inline: 12px; bottom: 14px;
-  display: block; text-align: center; transform: translateZ(26px);
-}
-.cf-l {
-  display: block; font: 900 clamp(16px, 4.9vw, 21px)/1.18 "Links Cairo", "Noto Sans Arabic", sans-serif;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, .65);
-}
-.cf-s {
-  display: block; margin-top: 3px; font-size: 12px; line-height: 1.35;
-  color: rgba(255, 255, 255, .84); text-shadow: 0 2px 8px rgba(0, 0, 0, .55);
-}
-.cf-card:hover .cf-face, .cf-card:focus-visible .cf-face { box-shadow: 0 34px 70px -16px rgba(0, 0, 0, .9), 0 0 0 1px rgba(255, 255, 255, .2); }
-.cf-card:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
-
-/* the fan is painted by the collection's script from the rail's own scroll position, so the
-   swipe and the snap stay native; without the script the covers sit flat in the same rail */
-.cf-card { will-change: transform, opacity; }
-
-/* ---------- action, accounts, count ---------- */
-.cf-info { display: grid; justify-items: center; gap: 13px; padding: 0 20px; text-align: center; }
-.cf-hint {
-  margin: 0; display: flex; align-items: center; gap: 6px; font-size: 12px;
-  color: color-mix(in srgb, var(--text, #fff) 46%, transparent);
-}
-.cf-hint__i { font-size: 13px; line-height: 1; }
-.cf-cta {
-  display: inline-flex; align-items: center; gap: 9px; height: 50px; padding: 0 26px;
-  border-radius: 99px; background: #fff; color: #07080f;
-  font: 900 16.5px/1 "Links Cairo", "Noto Sans Arabic", sans-serif; text-decoration: none;
-  box-shadow: 0 10px 26px -12px rgba(0, 0, 0, .85); transition: transform .15s ease;
-}
-.cf-cta:active { transform: scale(.95); }
-.cf-cta svg { width: 19px; height: 19px; color: #1f6fe0; }
-.cf-jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; }
-.cf-jump__b {
-  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px;
-  background: rgba(255, 255, 255, .12); color: #fff; transition: background .2s ease, transform .2s ease;
-}
-.cf-jump__b svg { width: 15px; height: 15px; fill: currentColor; }
-.cf-jump__b:hover, .cf-jump__b:focus-visible { background: #fff; color: #07080f; transform: translateY(-3px); }
-.cf-dock { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; }
-.cf-sb {
-  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
-  background: rgba(255, 255, 255, .1); color: #fff; transition: background .2s ease, transform .2s ease;
-}
-.cf-sb svg { width: 20px; height: 20px; fill: currentColor; }
-.cf-sb:hover, .cf-sb:focus-visible { background: var(--k, var(--accent, #e83535)); transform: translateY(-4px); }
-.cf-sb[data-brand="youtube"] { --k: #ff3030; }
-.cf-sb[data-brand="tiktok"] { --k: #ff2a6d; }
-.cf-sb[data-brand="instagram"] { --k: #ff4f9a; }
-.cf-sb[data-brand="telegram"] { --k: #2aabee; }
-.cf-sb[data-brand="whatsapp"] { --k: #25d366; }
-.cf-sb[data-brand="facebook"] { --k: #1877f2; }
-.cf-sb[data-brand="discord"] { --k: #5865f2; }
-.cf-sb[data-brand="x"] { --k: #1d1f23; }
-.cf-fol { margin: 0; font-size: 11.5px; color: color-mix(in srgb, var(--text, #fff) 48%, transparent); }
-
-/* an owner who picks his own accent gets one colour across the covers */
-html[data-accentset="1"] .cf-card { --k: var(--accent, #e83535) !important; }
-
+/* ============================================================ wave 2 · four references */
+/* 8 · حجر (slate) — cool pale grey, white rows with a leading thumbnail, centred label */
+html[data-theme="slate"] body { background: var(--bg, #e9ebef); color: var(--text, #171a1f); }
+html[data-theme="slate"] .bg__scrim, html[data-theme="slate"] .bg__grain { display: none; }
+html[data-theme="slate"] .bg__base { background-color: var(--bg, #e9ebef); }
+.l50--slate { min-height: 100dvh; padding: 38px 20px 44px; }
+.sl-app { max-width: 430px; margin: 0 auto; }
+.sl-head { text-align: center; }
+.sl-ring { display: inline-block; border-radius: 50%; box-shadow: 0 12px 26px -20px rgba(20, 26, 38, .6); }
+.sl-av { display: block; width: 96px; height: 96px; border-radius: 50%; object-fit: cover; }
+.sl-av--mono { display: grid; place-items: center; background: #fff; color: var(--accent, #2f6bff);
+  font-family: "Links Tajawal", sans-serif; font-weight: 700; font-size: 30px; }
+.sl-name { margin: 16px 0 0; font-family: "Links Tajawal", sans-serif; font-weight: 800;
+  font-size: clamp(25px, 7vw, 30px); line-height: 1.2; color: var(--text, #171a1f); }
+.sl-hand { display: inline-flex; align-items: center; gap: 5px; margin: 6px 0 0; font-size: 12px;
+  color: color-mix(in srgb, var(--text, #171a1f) 58%, #fff); }
+.sl-bdg { width: 13px; height: 13px; flex: none; }
+.sl-bio { margin: 9px auto 0; max-width: 30ch; font-size: 13px; line-height: 1.6;
+  color: color-mix(in srgb, var(--text, #171a1f) 60%, #fff); }
+.sl-links { display: flex; flex-direction: column; gap: 11px; margin: 26px 0 0; }
+.sl-row { direction: ltr; display: grid; grid-template-columns: 40px 1fr 40px; align-items: center;
+  min-height: 60px; padding: 10px 12px; border-radius: 14px; background: #fff; text-decoration: none;
+  cursor: pointer; font-family: inherit; color: var(--text, #171a1f);
+  box-shadow: 0 1px 2px rgba(16, 24, 40, .07), 0 10px 20px -18px rgba(16, 24, 40, .55);
+  transition: transform .18s, box-shadow .18s; }
+.sl-row:hover, .sl-row:focus-visible { transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(16, 24, 40, .09), 0 14px 24px -18px rgba(16, 24, 40, .6); }
+.sl-lead { display: block; }
+.sl-th { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; }
+.sl-th--mark { display: grid; place-items: center;
+  background: color-mix(in srgb, var(--accent, #2f6bff) 12%, #fff); color: var(--accent, #2f6bff); }
+.sl-th--mark svg { width: 18px; height: 18px; fill: currentColor; }
+.sl-t { display: block; text-align: center; }
+.sl-t b { display: block; font-family: "Links Tajawal", sans-serif; font-size: 14.5px; font-weight: 700; }
+.sl-t small { display: block; margin-top: 2px; font-size: 11px;
+  color: color-mix(in srgb, var(--text, #171a1f) 55%, #fff); }
+.sl-cta { display: flex; align-items: center; justify-content: center; margin: 20px auto 0;
+  padding: 12px 20px; border-radius: 12px; text-decoration: none; background: #fff;
+  font-family: "Links Tajawal", sans-serif; font-size: 12.5px; font-weight: 700;
+  color: var(--accent, #2f6bff); border: 1px solid color-mix(in srgb, var(--accent, #2f6bff) 26%, #fff); }
+.sl-soc { display: flex; justify-content: center; gap: 14px; margin: 20px 0 0; }
+.sl-sb { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; cursor: pointer;
+  background: none; border: 0; color: color-mix(in srgb, var(--text, #171a1f) 52%, #fff); }
+.sl-sb svg { width: 16px; height: 16px; fill: currentColor; }
+.sl-sb:hover { color: var(--accent, #2f6bff); }
+.sl-fol { margin: 16px 0 0; text-align: center; font-size: 11px;
+  color: color-mix(in srgb, var(--text, #171a1f) 55%, #fff); }
 @media (min-width: 900px) {
-  .cf-app { padding: 26px 0 24px; }
-  .cf-top { padding: 0 44px; gap: 14px; }
-  .cf-avw { width: 66px; height: 66px; }
-  .cf-av--mono { font-size: 24px; }
-  .cf-name { font-size: 26px; }
-  .cf-bio { font-size: 13.5px; }
-  .cf-rail { --cw: min(23vw, 30vh, 300px); gap: 22px; padding-top: 30px; padding-bottom: 12px; }
-  .cf-info { gap: 15px; }
-  .cf-cta { height: 54px; padding: 0 30px; font-size: 18px; }
-  .cf-sb { width: 48px; height: 48px; }
-  .cf-sb svg { width: 22px; height: 22px; }
+  .l50--slate { padding: 52px 40px 60px; }
+  .sl-app { max-width: 520px; }
 }
 
-html[data-motion="off"] .cf-glow i,
-html[data-motion="off"] .cf-fx i,
-html[data-motion="off"] .cf-card { animation: none !important; }
-html[data-motion="off"] .cf-card { transform: none; opacity: 1; }
-@media (prefers-reduced-motion: reduce) {
-  .cf-glow i, .cf-fx i, .cf-card { animation: none !important; }
-  .cf-card { transform: none !important; opacity: 1 !important; }
+/* 9 · كلس (lime) — black page, portrait hero, one acid accent */
+html[data-theme="lime"] body { background: var(--bg, #0b0b0c); color: var(--text, #fff); }
+html[data-theme="lime"] .bg__scrim, html[data-theme="lime"] .bg__grain { display: none; }
+html[data-theme="lime"] .bg__base { background-color: var(--bg, #0b0b0c); }
+.l50--lime { min-height: 100dvh; padding: 22px 16px 40px;
+  background: radial-gradient(120% 55% at 50% -8%, #1b1d13 0%, transparent 62%); }
+.lm-app { max-width: 430px; margin: 0 auto; }
+.lm-hero { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 1 / .86;
+  background: #141416; display: flex; align-items: flex-end; justify-content: center; }
+.lm-pic { position: relative; width: 100%; height: 100%; object-fit: cover; display: block; }
+/* the no-photograph hero: a designed panel, not a placeholder */
+.lm-hero--plain { background: linear-gradient(158deg, #16170f 0%, #121214 58%, #0d0d0f 100%); }
+.lm-hero--plain::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(58% 48% at 80% 18%, color-mix(in srgb, var(--accent, #c8f000) 26%, transparent) 0%, transparent 72%),
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, .03) 0 1px, transparent 1px 13px); }
+.lm-av { display: grid; place-items: center; width: 60px; height: 60px; margin-bottom: 12px;
+  border-radius: 50%; font-family: "Links Tajawal", sans-serif; font-weight: 800; font-size: 22px;
+  color: var(--accent, #c8f000); background: #17180f;
+  border: 1px solid color-mix(in srgb, var(--accent, #c8f000) 42%, transparent); }
+.lm-hero::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 6px;
+  background: var(--accent, #c8f000); z-index: 2; }
+.lm-scrim { position: absolute; left: 0; right: 0; bottom: 0; height: 58%;
+  background: linear-gradient(to top, rgba(0, 0, 0, .88) 6%, rgba(0, 0, 0, .45) 46%, transparent); }
+.lm-meta { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 18px 15px; text-align: start; }
+.lm-hand { display: inline-block; font-size: 11.5px; color: rgba(255, 255, 255, .72); }
+.lm-name { margin: 3px 0 0; font-family: "Links Tajawal", sans-serif; font-weight: 800;
+  font-size: 23px; line-height: 1.2; color: #fff; }
+.lm-bio { margin: 12px 4px 0; font-size: 12.5px; line-height: 1.6; color: rgba(255, 255, 255, .66); }
+.lm-links { display: flex; flex-direction: column; gap: 10px; margin: 16px 0 0; }
+.lm-row { display: grid; grid-template-columns: 34px 1fr 34px; align-items: center; min-height: 56px;
+  padding: 10px 12px; border-radius: 12px; background: #1b1b1d; border: 1px solid #26262a;
+  text-decoration: none; cursor: pointer; font-family: inherit; color: #fff;
+  transition: border-color .18s, background .18s; }
+.lm-row:hover, .lm-row:focus-visible { border-color: color-mix(in srgb, var(--accent, #c8f000) 55%, #26262a);
+  background: #202023; }
+.lm-ic { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px;
+  background: var(--accent, #c8f000); color: #0b0b0c; }
+.lm-ic svg { width: 17px; height: 17px; fill: currentColor; }
+.lm-t { display: block; text-align: center; }
+.lm-t b { display: block; font-family: "Links Tajawal", sans-serif; font-size: 14px; font-weight: 700; color: #fff; }
+.lm-t small { display: block; margin-top: 2px; font-size: 10.5px; color: rgba(255, 255, 255, .55); }
+.lm-cta { display: flex; align-items: center; justify-content: center; margin: 18px auto 0;
+  padding: 13px 20px; border-radius: 12px; text-decoration: none;
+  font-family: "Links Tajawal", sans-serif; font-size: 13px; font-weight: 800;
+  background: var(--accent, #c8f000); color: #0b0b0c; }
+.lm-soc { display: flex; justify-content: center; gap: 14px; margin: 20px 0 0; }
+.lm-sb { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; cursor: pointer;
+  background: none; border: 0; color: rgba(255, 255, 255, .5); }
+.lm-sb svg { width: 16px; height: 16px; fill: currentColor; }
+.lm-sb:hover { color: var(--accent, #c8f000); }
+.lm-fol { margin: 16px 0 0; text-align: center; font-size: 11px; color: rgba(255, 255, 255, .5); }
+@media (min-width: 900px) {
+  .l50--lime { padding: 40px 40px 56px; }
+  .lm-app { max-width: 520px; }
+}
+
+/* 10 · سديم (nebula) — mesh gradient, hairline ellipse buttons, sparkle at one end */
+html[data-theme="nebula"] body { background: var(--bg, #5b6cff); color: var(--text, #fff); }
+html[data-theme="nebula"] .bg__scrim, html[data-theme="nebula"] .bg__grain { display: none; }
+html[data-theme="nebula"] .bg__base { background-color: var(--bg, #5b6cff); }
+.l50--nebula { position: relative; min-height: 100dvh; padding: 34px 22px 44px; overflow: hidden;
+  background:
+    radial-gradient(58% 38% at 10% 6%, #7b6cff 0%, transparent 62%),
+    radial-gradient(54% 36% at 90% 12%, #ff5fb0 0%, transparent 64%),
+    radial-gradient(66% 42% at 82% 50%, #21d4fd 0%, transparent 62%),
+    radial-gradient(58% 38% at 14% 60%, #ffd166 0%, transparent 60%),
+    radial-gradient(70% 46% at 48% 102%, #46e0a8 0%, transparent 64%),
+    linear-gradient(160deg, #5b6cff 0%, #b45cff 52%, #ff7ac0 100%); }
+.nb-app { position: relative; z-index: 1; max-width: 430px; margin: 0 auto; }
+.l50--nebula::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to bottom, transparent 26%, rgba(20, 8, 48, .5) 92%); }
+.nb-head { text-align: center; }
+.nb-ring { position: relative; display: inline-grid; place-items: center; }
+.nb-burst { position: absolute; left: 50%; top: 50%; width: 138px; height: 138px;
+  transform: translate(-50%, -50%); z-index: 0; filter: drop-shadow(0 3px 10px rgba(40, 24, 90, .25)); }
+.nb-ring { z-index: 0; }
+.nb-av { position: relative; z-index: 1; display: block; width: 108px; height: 108px; border-radius: 50%;
+  object-fit: cover; border: 3px solid rgba(255, 255, 255, .85); }
+.nb-av--mono { display: grid; place-items: center; background: rgba(28, 18, 60, .62);
+  font-family: "Links Tajawal", sans-serif; font-weight: 700; font-size: 34px; color: #fff; }
+.nb-name { margin: 20px 0 0; font-family: "Links Amiri", serif; font-weight: 700;
+  font-size: clamp(28px, 8vw, 34px); line-height: 1.25; color: #fff;
+  text-shadow: 0 2px 18px rgba(38, 26, 90, .28); }
+.nb-hand { display: inline-flex; align-items: center; gap: 5px; margin: 6px 0 0; font-size: 11.5px;
+  color: rgba(255, 255, 255, .82); }
+.nb-bdg { width: 13px; height: 13px; flex: none; }
+.nb-bio { margin: 10px auto 0; max-width: 28ch; font-size: 12.5px; line-height: 1.65;
+  color: rgba(255, 255, 255, .86); }
+.nb-links { display: flex; flex-direction: column; gap: 16px; margin: 30px 0 0; }
+.nb-row { position: relative; display: flex; align-items: center; justify-content: center;
+  min-height: 58px; padding: 10px 28px; border-radius: 999px; text-decoration: none; cursor: pointer;
+  font-family: inherit; color: #fff; background: rgba(34, 18, 72, .46);
+  border: 1px solid rgba(255, 255, 255, .82);
+  transition: background .2s, border-color .2s, transform .2s; }
+.nb-row:hover, .nb-row:focus-visible { background: rgba(34, 18, 72, .6);
+  border-color: #fff; transform: translateY(-1px); }
+.nb-t { display: block; text-align: center; }
+.nb-t b { display: block; font-family: "Links Tajawal", sans-serif; font-size: 13.5px;
+  font-weight: 600; color: #fff; }
+.nb-t small { display: block; margin-top: 2px; font-size: 10.5px; color: rgba(255, 255, 255, .78); }
+.nb-spark { position: absolute; top: 50%; width: 15px; height: 15px; margin-top: -7.5px; color: #fff; }
+.nb-row--l .nb-spark { left: -8px; }
+.nb-row--r .nb-spark { right: -8px; }
+.nb-cta { display: flex; align-items: center; justify-content: center; margin: 22px auto 0;
+  padding: 12px 24px; border-radius: 999px; text-decoration: none; color: #fff;
+  font-family: "Links Tajawal", sans-serif; font-size: 12px; font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, .55); background: rgba(255, 255, 255, .1); }
+.nb-soc { display: flex; justify-content: center; gap: 14px; margin: 22px 0 0; }
+.nb-sb { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; cursor: pointer;
+  background: none; border: 0; color: rgba(255, 255, 255, .8); }
+.nb-sb svg { width: 16px; height: 16px; fill: currentColor; }
+.nb-sb:hover { color: #fff; }
+.nb-fol { margin: 16px 0 0; text-align: center; font-size: 11px; color: rgba(255, 255, 255, .78); }
+@media (min-width: 900px) {
+  .l50--nebula { padding: 52px 40px 60px; }
+  .nb-app { max-width: 520px; }
+}
+
+/* 11 · رمل (sand) — fine dark print, cream card, stats, alternating filled and outline pills */
+html[data-theme="sand"] body { background: var(--bg, #dfbf95); color: var(--text, #2b1d13); }
+html[data-theme="sand"] .bg__scrim, html[data-theme="sand"] .bg__grain { display: none; }
+html[data-theme="sand"] .bg__base { background-color: var(--bg, #dfbf95); }
+.l50--sand { position: relative; min-height: 100dvh; padding: 26px 16px 40px; }
+.sd-print { position: absolute; inset: 0; pointer-events: none;
+  background-color: color-mix(in srgb, var(--bg, #dfbf95) 88%, #8a5a2a);
+  background-image:
+    radial-gradient(circle 3px at 30% 34%, color-mix(in srgb, var(--text, #2b1d13) 95%, transparent) 99%, transparent 100%),
+    radial-gradient(circle 2px at 76% 66%, color-mix(in srgb, var(--text, #2b1d13) 95%, transparent) 99%, transparent 100%),
+    radial-gradient(circle 3px at 12% 72%, color-mix(in srgb, var(--text, #2b1d13) 95%, transparent) 99%, transparent 100%),
+    radial-gradient(ellipse 10px 11px at 18% 22%, transparent 0 3.5px, color-mix(in srgb, var(--text, #2b1d13) 94%, transparent) 3.5px 6px, transparent 6px),
+    radial-gradient(ellipse 11px 10px at 62% 12%, transparent 0 3.5px, color-mix(in srgb, var(--text, #2b1d13) 94%, transparent) 3.5px 6px, transparent 6px),
+    radial-gradient(ellipse 9px 10px at 88% 42%, transparent 0 3px, color-mix(in srgb, var(--text, #2b1d13) 94%, transparent) 3px 5.5px, transparent 5.5px),
+    radial-gradient(ellipse 10px 9px at 34% 58%, transparent 0 3.5px, color-mix(in srgb, var(--text, #2b1d13) 94%, transparent) 3.5px 6px, transparent 6px),
+    radial-gradient(ellipse 9px 9px at 72% 76%, transparent 0 3px, color-mix(in srgb, var(--text, #2b1d13) 94%, transparent) 3px 5.5px, transparent 5.5px),
+    radial-gradient(ellipse 11px 11px at 10% 86%, transparent 0 3.5px, color-mix(in srgb, var(--text, #2b1d13) 94%, transparent) 3.5px 6px, transparent 6px);
+  background-size: 62px 62px, 72px 72px, 58px 58px, 68px 68px, 78px 78px, 88px 88px, 62px 62px, 96px 96px, 74px 74px;
+  opacity: .9; }
+.sd-card { position: relative; max-width: 430px; margin: 46px auto 0; padding: 56px 20px 24px;
+  border-radius: 22px; background: #fdf7ee;
+  box-shadow: 0 26px 44px -34px rgba(43, 29, 19, .9); }
+.sd-port { position: absolute; top: -46px; left: 50%; margin-left: -46px; width: 92px; height: 92px;
+  border-radius: 50%; object-fit: cover; border: 4px solid #fdf7ee; background: #fdf7ee; }
+.sd-port--mono { display: grid; place-items: center; font-family: "Links Amiri", serif; font-weight: 700;
+  font-size: 30px; color: var(--accent, #6b4326); }
+.sd-head { text-align: center; }
+.sd-name { margin: 0; font-family: "Links Amiri", serif; font-weight: 700;
+  font-size: clamp(25px, 7vw, 30px); line-height: 1.25; color: var(--text, #2b1d13); }
+.sd-hand { margin: 5px 0 0; font-size: 11px; color: color-mix(in srgb, var(--text, #2b1d13) 62%, #fdf7ee); }
+.sd-bio { margin: 8px auto 0; max-width: 30ch; font-size: 12px; line-height: 1.6;
+  color: color-mix(in srgb, var(--text, #2b1d13) 68%, #fdf7ee); }
+.sd-soc { display: flex; justify-content: center; gap: 16px; margin: 14px 0 0; }
+.sd-sb { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; cursor: pointer;
+  background: none; border: 0; color: color-mix(in srgb, var(--text, #2b1d13) 62%, #fdf7ee); }
+.sd-sb svg { width: 17px; height: 17px; fill: currentColor; }
+.sd-sb:hover { color: var(--accent, #6b4326); }
+.sd-stats { display: flex; justify-content: center; gap: 24px; margin: 18px 0 0; }
+.sd-stat { text-align: center; max-width: 9ch; }
+.sd-stat b { display: block; font-family: "Links Amiri", serif; font-size: 21px; font-weight: 700;
+  color: var(--accent, #6b4326); line-height: 1.1; }
+.sd-stat span { display: block; margin-top: 4px; font-size: 9.5px; line-height: 1.35;
+  color: color-mix(in srgb, var(--text, #2b1d13) 70%, #fdf7ee); }
+.sd-links { display: flex; flex-direction: column; gap: 11px; margin: 22px 0 0; }
+.sd-row { display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 50px; padding: 9px 22px; border-radius: 999px; text-decoration: none; cursor: pointer;
+  font-family: inherit; transition: filter .18s, background .18s; }
+.sd-row b { font-family: "Links Tajawal", sans-serif; font-size: 13.5px; font-weight: 700; }
+.sd-row small { margin-top: 2px; font-size: 10.5px; opacity: .78; }
+.sd-row--f { background: var(--accent, #6b4326); color: #fdf7ee; }
+.sd-row--f:hover { filter: brightness(1.12); }
+.sd-row--o { background: transparent; color: var(--accent, #6b4326);
+  border: 1px solid color-mix(in srgb, var(--accent, #6b4326) 68%, #fdf7ee); }
+.sd-row--o:hover { background: color-mix(in srgb, var(--accent, #6b4326) 8%, transparent); }
+.sd-cta { display: flex; align-items: center; justify-content: center; margin: 18px auto 0;
+  padding: 11px 18px; border-radius: 999px; text-decoration: none;
+  font-family: "Links Tajawal", sans-serif; font-size: 12px; font-weight: 700;
+  color: var(--accent, #6b4326); border: 1px dashed color-mix(in srgb, var(--accent, #6b4326) 50%, #fdf7ee); }
+.sd-fol { margin: 14px 0 0; text-align: center; font-size: 10.5px;
+  color: color-mix(in srgb, var(--text, #2b1d13) 62%, #fdf7ee); }
+@media (min-width: 900px) {
+  .l50--sand { padding: 40px 24px 56px; }
+  .sd-card { max-width: 520px; padding: 60px 34px 30px; }
 }

@@ -525,6 +525,9 @@ html[data-badge-shape="circle"] .badge__disc { display: block; }
   font-size: 12px;
   line-height: 1.45;
   color: rgba(226, 236, 248, 0.52);
+  /* a link subtitle is often the URL itself: a long one has to wrap inside the row
+     instead of running past its edge and being clipped by the row's overflow */
+  overflow-wrap: anywhere;
 }
 
 /* palette he asked for: black glass, white light, red accent.
@@ -589,8 +592,7 @@ html.is-embedded .bg__video { transition: none; }
   display: flex;
   align-items: center;
   width: fit-content;
-  margin-left: auto;
-  margin-right: auto;
+  margin-inline: auto;
   max-width: 100%;
   margin: 18px auto 6px;
   padding: 7px 13px;

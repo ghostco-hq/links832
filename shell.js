@@ -4064,6 +4064,174 @@ var LAYOUTS51 = {};
     }
   };
 
+  // ---------------------------------------------------------------- 8 · slate (حجر)
+  // Cool pale grey page, white rows with a leading thumbnail and a centred label. This is the
+  // only design in the set that puts a picture on a row, so it is the one that uses the link's
+  // image field: a link with a picture gets a thumbnail, a link without one gets its brand mark
+  // on the same tile so the column of leading squares never breaks.
+  LAYOUTS51["slate"] = {
+    id: "slate", name: "حجر", cat: "هادئ",
+    tokens: { accent: "#2f6bff", bg: "#e9ebef", text: "#171a1f" },
+    uses: ["image"],
+    stage: function (data, d, H) {
+      var e = H.esc, links = data.links || [];
+      var badge = data.verified ? '<svg class="sl-bdg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--accent,#2f6bff)"/><path d="m6.9 12.35 3.45 3.45 6.85-7.05" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>' : "";
+      var rows = links.map(function (l, i) {
+        var thumb = l.image
+          ? `<img class="sl-th" src="${e(l.image)}" alt="" width="40" height="40" loading="lazy" decoding="async" />`
+          : `<span class="sl-th sl-th--mark" aria-hidden="true">${H.svg(l.brand || "site")}</span>`;
+        var inner = `<span class="sl-lead">${thumb}</span>
+          <span class="sl-t"><b>${e(l.label)}</b>${l.sub ? `<small>${e(l.sub)}</small>` : ""}</span>
+          <span class="sl-trail" aria-hidden="true"></span>`;
+        var c = `class="sl-row reveal" style="--i:${i}" data-brand="${e(l.brand || "site")}"`;
+        return l.url ? `<a ${c} href="${e(l.url)}" target="_blank" rel="noopener">${inner}</a>`
+          : `<button type="button" ${c} data-placeholder>${inner}</button>`;
+      }).join("");
+      var av = data.photo
+        ? `<img class="sl-av" src="${e(data.photo)}" alt="${e(data.name)}" width="96" height="96" decoding="async" />`
+        : `<span class="sl-av sl-av--mono">${e(String(data.monogram || data.name || "L").trim().slice(0, 2))}</span>`;
+      return `<div class="stage l50 l50--slate">
+  <div class="sl-app">
+    <header class="sl-head">
+      <span class="sl-ring">${av}</span>
+      <h1 class="sl-name">${e(data.name)}</h1>
+      <p class="sl-hand"><span dir="ltr">${e(data.handle || "")}</span>${badge}</p>
+      ${data.tagline ? `<p class="sl-bio">${e(data.tagline)}</p>` : ""}
+    </header>
+    <nav class="sl-links" aria-label="الروابط">${rows}</nav>
+    <a class="sl-cta" href="${e(H.base)}/#up" data-cta="1"><span data-i18n="cta">اصنع قالبك الخاص</span></a>
+    ${(H.socials || []).length ? `<nav class="sl-soc" aria-label="المنصات">${socRow(H.socials, H, "sl-sb")}</nav>` : ""}
+    ${data.followers ? `<p class="sl-fol">${e(data.followers)}</p>` : ""}
+  </div>
+</div>`;
+    }
+  };
+
+  // ---------------------------------------------------------------- 9 · lime (كلس)
+  // Black page with the portrait as a full-width hero and one acid lime accent. The lime does two
+  // jobs only - the block behind the portrait and the icon tile at the head of each row - so the
+  // page reads as black with a signal colour rather than as a coloured page.
+  LAYOUTS51["lime"] = {
+    id: "lime", name: "كلس", cat: "جرافيك",
+    tokens: { accent: "#c8f000", bg: "#0b0b0c", text: "#ffffff" },
+    uses: [],
+    stage: function (data, d, H) {
+      var e = H.esc, links = data.links || [];
+      var rows = links.map(function (l, i) {
+        var inner = `<span class="lm-ic" aria-hidden="true">${H.svg(l.brand || "site")}</span>
+          <span class="lm-t"><b>${e(l.label)}</b>${l.sub ? `<small>${e(l.sub)}</small>` : ""}</span>
+          <span class="lm-trail" aria-hidden="true"></span>`;
+        var c = `class="lm-row reveal" style="--i:${i}" data-brand="${e(l.brand || "site")}"`;
+        return l.url ? `<a ${c} href="${e(l.url)}" target="_blank" rel="noopener">${inner}</a>`
+          : `<button type="button" ${c} data-placeholder>${inner}</button>`;
+      }).join("");
+      var initials = e(String(data.monogram || data.name || "L").trim().slice(0, 2));
+      var hero = data.photo
+        ? `<img class="lm-pic" src="${e(data.photo)}" alt="${e(data.name)}" width="430" height="440" decoding="async" />`
+        : "";
+      // With no photograph the hero is a tonal panel in its own right - the lime glow and edge do the
+      // work, and the letter sits in a normal avatar disc above the name instead of standing in for a
+      // picture. A page without an image must look deliberate, not like a missing file.
+      var disc = data.photo ? "" : `<span class="lm-av lm-av--mono" aria-hidden="true">${initials}</span>`;
+      return `<div class="stage l50 l50--lime">
+  <div class="lm-app">
+    <div class="lm-hero${data.photo ? "" : " lm-hero--plain"}">
+      ${hero}
+      <span class="lm-scrim" aria-hidden="true"></span>
+      <div class="lm-meta">
+        ${disc}
+        <span class="lm-hand" dir="ltr">${e(data.handle || "")}</span>
+        <h1 class="lm-name">${e(data.name)}</h1>
+      </div>
+    </div>
+    ${data.tagline ? `<p class="lm-bio">${e(data.tagline)}</p>` : ""}
+    <nav class="lm-links" aria-label="الروابط">${rows}</nav>
+    <a class="lm-cta" href="${e(H.base)}/#up" data-cta="1"><span data-i18n="cta">اصنع قالبك الخاص</span></a>
+    ${(H.socials || []).length ? `<nav class="lm-soc" aria-label="المنصات">${socRow(H.socials, H, "lm-sb")}</nav>` : ""}
+    ${data.followers ? `<p class="lm-fol">${e(data.followers)}</p>` : ""}
+  </div>
+</div>`;
+    }
+  };
+
+  // ---------------------------------------------------------------- 10 · nebula (سديم)
+  // Mesh gradient ground with hairline ellipse buttons, a sparkle at one end of each, and a serif
+  // name. The buttons are outlines, not filled pills, which is what keeps this apart from the
+  // filled-pill designs in the same gallery.
+  LAYOUTS51["nebula"] = {
+    id: "nebula", name: "سديم", cat: "جرافيك",
+    tokens: { accent: "#8b5cff", bg: "#5b6cff", text: "#ffffff" },
+    uses: [],
+    stage: function (data, d, H) {
+      var e = H.esc, links = data.links || [];
+      var spark = '<svg class="nb-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.9 6.6 4.5 10.2 11.1 11.1C16.5 12 12.9 15.6 12 22.2 11.1 15.6 7.5 12 .9 11.1 7.5 10.2 11.1 6.6 12 0z" fill="currentColor"/></svg>';
+      var rows = links.map(function (l, i) {
+        var inner = `<span class="nb-t"><b>${e(l.label)}</b>${l.sub ? `<small>${e(l.sub)}</small>` : ""}</span>${spark}`;
+        var c = `class="nb-row nb-row--${i % 2 ? "r" : "l"} reveal" style="--i:${i}" data-brand="${e(l.brand || "site")}"`;
+        return l.url ? `<a ${c} href="${e(l.url)}" target="_blank" rel="noopener">${inner}</a>`
+          : `<button type="button" ${c} data-placeholder>${inner}</button>`;
+      }).join("");
+      var av = data.photo
+        ? `<img class="nb-av" src="${e(data.photo)}" alt="${e(data.name)}" width="108" height="108" decoding="async" />`
+        : `<span class="nb-av nb-av--mono">${e(String(data.monogram || data.name || "L").trim().slice(0, 2))}</span>`;
+      return `<div class="stage l50 l50--nebula">
+  <div class="nb-app">
+    <header class="nb-head">
+      <span class="nb-ring"><svg class="nb-burst" viewBox="0 0 200 200" aria-hidden="true"><path d="M100.0,4.0L114.8,25.5 L136.7,11.3 L142.2,36.8 L167.9,32.1 L163.2,57.8 L188.7,63.3 L174.5,85.2 L196.0,100.0 L174.5,114.8 L188.7,136.7 L163.2,142.2 L167.9,167.9 L142.2,163.2 L136.7,188.7 L114.8,174.5 L100.0,196.0 L85.2,174.5 L63.3,188.7 L57.8,163.2 L32.1,167.9 L36.8,142.2 L11.3,136.7 L25.5,114.8 L4.0,100.0 L25.5,85.2 L11.3,63.3 L36.8,57.8 L32.1,32.1 L57.8,36.8 L63.3,11.3 L85.2,25.5Z" fill="rgba(255,255,255,.62)"/></svg>${av}</span>
+      <h1 class="nb-name">${e(data.name)}</h1>
+      <p class="nb-hand"><span dir="ltr">${e(data.handle || "")}</span>${data.verified ? '<svg class="nb-bdg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="rgba(255,255,255,.9)"/><path d="m6.9 12.35 3.45 3.45 6.85-7.05" fill="none" stroke="var(--accent,#8b5cff)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' : ""}</p>
+      ${data.tagline ? `<p class="nb-bio">${e(data.tagline)}</p>` : ""}
+    </header>
+    <nav class="nb-links" aria-label="الروابط">${rows}</nav>
+    <a class="nb-cta" href="${e(H.base)}/#up" data-cta="1"><span data-i18n="cta">اصنع قالبك الخاص</span></a>
+    ${(H.socials || []).length ? `<nav class="nb-soc" aria-label="المنصات">${socRow(H.socials, H, "nb-sb")}</nav>` : ""}
+    ${data.followers ? `<p class="nb-fol">${e(data.followers)}</p>` : ""}
+  </div>
+</div>`;
+    }
+  };
+
+  // ---------------------------------------------------------------- 11 · sand (رمل)
+  // Tighter, darker animal print than نمر, a cream card inset over it with the portrait straddling
+  // the card's top edge, a three-cell stats row, and pills that alternate filled and outline. The
+  // print is finer and the card carries stats, which is what separates it from نمر's hairline rows.
+  LAYOUTS51["sand"] = {
+    id: "sand", name: "رمل", cat: "دافئ",
+    tokens: { accent: "#6b4326", bg: "#dfbf95", text: "#2b1d13" },
+    uses: ["stats"],
+    stage: function (data, d, H) {
+      var e = H.esc, links = data.links || [];
+      var rows = links.map(function (l, i) {
+        var inner = `<b>${e(l.label)}</b>${l.sub ? `<small>${e(l.sub)}</small>` : ""}`;
+        var c = `class="sd-row sd-row--${i % 2 ? "o" : "f"} reveal" style="--i:${i}" data-brand="${e(l.brand || "site")}"`;
+        return l.url ? `<a ${c} href="${e(l.url)}" target="_blank" rel="noopener">${inner}</a>`
+          : `<button type="button" ${c} data-placeholder>${inner}</button>`;
+      }).join("");
+      var av = data.photo
+        ? `<img class="sd-port" src="${e(data.photo)}" alt="${e(data.name)}" width="92" height="92" decoding="async" />`
+        : `<span class="sd-port sd-port--mono">${e(String(data.monogram || data.name || "L").trim().slice(0, 2))}</span>`;
+      var stats = (data.stats || []).slice(0, 3).map(function (s) {
+        return `<div class="sd-stat"><b>${e(s.value)}</b><span>${e(s.label)}</span></div>`;
+      }).join("");
+      return `<div class="stage l50 l50--sand">
+  <div class="sd-print" aria-hidden="true"></div>
+  <div class="sd-card">
+    ${av}
+    <header class="sd-head">
+      <h1 class="sd-name">${e(data.name)}</h1>
+      ${data.handle ? `<p class="sd-hand"><span dir="ltr">${e(data.handle)}</span></p>` : ""}
+      ${data.tagline ? `<p class="sd-bio">${e(data.tagline)}</p>` : ""}
+      ${(H.socials || []).length ? `<nav class="sd-soc" aria-label="المنصات">${socRow(H.socials, H, "sd-sb")}</nav>` : ""}
+    </header>
+    ${stats ? `<div class="sd-stats">${stats}</div>` : ""}
+    <nav class="sd-links" aria-label="الروابط">${rows}</nav>
+    <a class="sd-cta" href="${e(H.base)}/#up" data-cta="1"><span data-i18n="cta">اصنع قالبك الخاص</span></a>
+    ${data.followers ? `<p class="sd-fol">${e(data.followers)}</p>` : ""}
+  </div>
+</div>`;
+    }
+  };
+
   // ---------------------------------------------------------------- the gallery records
   // Each design is also a catalogue record. The page agent can paste these into TEMPLATES
   // instead and delete this block; the values are identical either way.
@@ -4085,31 +4253,33 @@ var LAYOUTS51 = {};
     defaults: { accent: "#b5587a", bg: "#f6e3e9", text: "#3d2530", font: "tajawal", buttons: "rounded", layout: "grid", effect: "none", bgType: "color", appearance: "light", showSocial: true, showFollowers: true, motion: "on" } });
   reg({ id: "silk", name: "حرير", swatch: ["#fdf1f0", "#c98a92"],
     defaults: { accent: "#c98a92", bg: "#fdf1f0", text: "#3a2b2e", font: "amiri", buttons: "pill", layout: "list", effect: "none", bgType: "color", appearance: "light", showSocial: true, showFollowers: true, motion: "on" } });
+  reg({ id: "slate", name: "حجر", swatch: ["#e9ebef", "#2f6bff"],
+    defaults: { accent: "#2f6bff", bg: "#e9ebef", text: "#171a1f", font: "tajawal", buttons: "rounded", layout: "list", effect: "none", bgType: "color", appearance: "light", showSocial: true, showFollowers: true, motion: "on" } });
+  reg({ id: "lime", name: "كلس", swatch: ["#0b0b0c", "#c8f000"],
+    defaults: { accent: "#c8f000", bg: "#0b0b0c", text: "#ffffff", font: "tajawal", buttons: "rounded", layout: "list", effect: "none", bgType: "color", appearance: "dark", showSocial: true, showFollowers: true, motion: "on" } });
+  reg({ id: "nebula", name: "سديم", swatch: ["#5b6cff", "#ff5fb0"],
+    defaults: { accent: "#8b5cff", bg: "#5b6cff", text: "#ffffff", font: "amiri", buttons: "pill", layout: "list", effect: "none", bgType: "gradient", appearance: "dark", showSocial: true, showFollowers: true, motion: "on" } });
+  reg({ id: "sand", name: "رمل", swatch: ["#dfbf95", "#6b4326"],
+    defaults: { accent: "#6b4326", bg: "#dfbf95", text: "#2b1d13", font: "amiri", buttons: "pill", layout: "list", effect: "none", bgType: "color", appearance: "light", showSocial: true, showFollowers: true, motion: "on" } });
 })();
 
 
-
-
-
-// Render the links page. Shared by the worker (server render) and the clean host (client render),
-// so both addresses show identical markup.
-var ICONS = {
-  youtube: "M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15V9l5.2 3L10 15Z",
-  tiktok: "M20.1 7.1a5.6 5.6 0 0 1-3.4-3.4A6 6 0 0 1 16.4 2h-3.2v13.1a2.85 2.85 0 1 1-2.05-2.73V9.1a5.95 5.95 0 1 0 4.2 5.7V9a8.7 8.7 0 0 0 4.75 1.4V7.1Z",
-  instagram: "M12 2.2c-2.7 0-3 0-4.05.06-1.05.05-1.77.22-2.4.46a4.8 4.8 0 0 0-1.75 1.14A4.8 4.8 0 0 0 2.66 5.6c-.24.63-.4 1.35-.46 2.4C2.14 9.05 2.13 9.35 2.13 12s0 2.95.07 4c.05 1.05.22 1.77.46 2.4a4.8 4.8 0 0 0 1.14 1.75 4.8 4.8 0 0 0 1.75 1.14c.63.24 1.35.4 2.4.46 1.05.06 1.35.07 4.05.07s3 0 4.05-.07c1.05-.05 1.77-.22 2.4-.46a5.1 5.1 0 0 0 2.89-2.89c.24-.63.4-1.35.46-2.4.06-1.05.07-1.35.07-4s0-2.95-.07-4c-.05-1.05-.22-1.77-.46-2.4a4.8 4.8 0 0 0-1.14-1.75 4.8 4.8 0 0 0-1.75-1.14c-.63-.24-1.35-.4-2.4-.46C15 2.2 14.7 2.2 12 2.2Zm0 1.8c2.65 0 2.96 0 4 .06.87.04 1.34.18 1.65.3.42.17.72.36 1.03.68.32.31.51.61.68 1.03.12.31.26.78.3 1.65.05 1.04.06 1.35.06 4s0 2.96-.06 4c-.04.87-.18 1.34-.3 1.65a2.8 2.8 0 0 1-.68 1.03 2.8 2.8 0 0 1-1.03.68c-.31.12-.78.26-1.65.3-1.04.05-1.35.06-4 .06s-2.96 0-4-.06c-.87-.04-1.34-.18-1.65-.3a2.8 2.8 0 0 1-1.03-.68 2.8 2.8 0 0 1-.68-1.03c-.12-.31-.26-.78-.3-1.65-.05-1.04-.06-1.35-.06-4s0-2.96.06-4c.04-.87.18-1.34.3-1.65.17-.42.36-.72.68-1.03.31-.32.61-.51 1.03-.68.31-.12.78-.26 1.65-.3 1.04-.05 1.35-.06 4-.06Zm0 3.06a4.94 4.94 0 1 0 0 9.88 4.94 4.94 0 0 0 0-9.88Zm0 8.14a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4Zm6.29-8.34a1.15 1.15 0 1 1-2.3 0 1.15 1.15 0 0 1 2.3 0Z",
-  telegram: "M21.9 4.3 18.7 19.4c-.24 1.07-.87 1.33-1.76.83l-4.86-3.58-2.35 2.26c-.26.26-.48.48-.98.48l.35-4.95 9.02-8.15c.39-.35-.09-.54-.6-.2L6.4 13.1l-4.78-1.5c-1.04-.32-1.06-1.04.22-1.54l18.66-7.2c.86-.32 1.62.2 1.4 1.44Z",
-  whatsapp: "M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 4.9 5-1.32A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 0 1 0 16.2 8.05 8.05 0 0 1-4.13-1.13l-.3-.18-3 .8.8-2.94-.19-.3A8.1 8.1 0 0 1 12.04 3.8Zm-3.2 3.9c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.23.9 2.42 1.02 2.58.13.17 1.75 2.8 4.24 3.8 2.07.83 2.5.66 2.95.62.45-.04 1.45-.6 1.66-1.17.2-.58.2-1.07.14-1.17-.06-.1-.23-.17-.48-.29-.25-.13-1.45-.72-1.68-.8-.23-.09-.4-.13-.56.12-.17.25-.65.82-.8.99-.14.16-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.1-.51.12-.12.25-.29.38-.44.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.77-1.83-.2-.48-.4-.42-.56-.42h-.5Z",
-  facebook: "M13.5 21.5v-7.2h2.4l.4-3h-2.8V9.3c0-.86.24-1.45 1.47-1.45h1.57V5.2c-.27-.04-1.2-.12-2.29-.12-2.27 0-3.83 1.39-3.83 3.94v2.28H8v3h2.42v7.2h3.08Z",
-  mail: "M3 6.6A2.6 2.6 0 0 1 5.6 4h12.8A2.6 2.6 0 0 1 21 6.6v10.8A2.6 2.6 0 0 1 18.4 20H5.6A2.6 2.6 0 0 1 3 17.4V6.6Zm2.3-.6 6.7 5.1 6.7-5.1H5.3Zm13.7 1.5-6.2 4.7a1.2 1.2 0 0 1-1.4 0L5 7.5v9.9c0 .3.3.6.6.6h12.8c.3 0 .6-.3.6-.6V7.5Z",
-  discord: "M19.4 5.6A16 16 0 0 0 15.3 4.3l-.3.7a12 12 0 0 0-5.9 0l-.4-.7A16 16 0 0 0 4.6 5.6C2.2 9.2 1.5 12.8 1.9 16.3a16.2 16.2 0 0 0 5 2.5l.6-1a10.5 10.5 0 0 1-1.7-.8l.4-.3a11.7 11.7 0 0 0 10.1 0l.4.3c-.5.3-1.1.6-1.7.8l.6 1a16.2 16.2 0 0 0 5-2.5c.5-4-.7-7.5-2.2-10.7ZM9.2 14.3c-.9 0-1.7-.9-1.7-1.9s.8-1.9 1.7-1.9 1.7.9 1.7 1.9-.8 1.9-1.7 1.9Zm5.6 0c-.9 0-1.7-.9-1.7-1.9s.8-1.9 1.7-1.9 1.7.9 1.7 1.9-.8 1.9-1.7 1.9Z",
-  x: "M18.9 2H22l-7.1 8.1L23 22h-6.6l-5.2-6.8L5.2 22H2l7.6-8.7L1.4 2H8l4.7 6.2L18.9 2Zm-1.1 18h1.7L7.3 3.8H5.5L17.8 20Z",
-  site: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 9h-2.95a15.6 15.6 0 0 0-1.2-5.5A8.03 8.03 0 0 1 18.9 11ZM12 4.06c.85 1.03 1.72 3.15 1.94 6.94h-3.88c.22-3.79 1.09-5.91 1.94-6.94ZM8.25 5.5A15.6 15.6 0 0 0 7.05 11H4.1a8.03 8.03 0 0 1 4.15-5.5ZM4.1 13h2.95c.1 2.06.5 3.94 1.2 5.5A8.03 8.03 0 0 1 4.1 13ZM12 19.94c-.85-1.03-1.72-3.15-1.94-6.94h3.88c-.22 3.79-1.09 5.91-1.94 6.94Zm3.75-1.44c.7-1.56 1.1-3.44 1.2-5.5h2.95a8.03 8.03 0 0 1-4.15 5.5Z"
-};
-var BRANDS = Object.keys(ICONS);
-var VERIFIED = "M12 1.9l2.3 1.9 3-.4 1 2.8 2.7 1.4-.8 2.9.8 2.9-2.7 1.4-1 2.8-3-.4L12 21.6l-2.3-1.9-3 .4-1-2.8-2.7-1.4.8-2.9-.8-2.9 2.7-1.4 1-2.8 3 .4L12 1.9Z";
 var CHECK = "m10.7 14.5-2.3-2.3-1.3 1.3 3.6 3.6 6.1-6.1-1.3-1.3-4.8 4.8Z";
 var esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 var svg = (brand) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[brand] || ICONS.site}"/></svg>`;
+
+// Mixed text. An Arabic sentence can carry a URL, an email or a handle, and a page written in
+// one direction shows text written in the other. Left to the paragraph alone, bidi resolution
+// moves the neutral characters that sit around those runs - a dash, a currency sign, the dot
+// in a handle - and a run can break in the middle. Every foreign run is wrapped in <bdi>, which
+// isolates it: the run keeps its own character order, the Arabic around it keeps its own, and
+// neither drags the other's punctuation. Escaped first, then wrapped, so the markup is ours.
+var BIDI_RUN = /(https?:\/\/[^\s<>"'()\u0600-\u06FF]+|www\.[^\s<>"'()\u0600-\u06FF]+|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|(?:[A-Za-z0-9-]{2,}\.)+[A-Za-z]{2,}(?:\/[^\s<>"'()\u0600-\u06FF]*)?|@[A-Za-z0-9_]{2,})/g;
+var bidi = (s) => {
+  var out = esc(s);
+  if (!out) return "";
+  return out.replace(BIDI_RUN, (run) => `<bdi>${run}</bdi>`);
+};
 
 
 // ---------- mascot characters ----------
@@ -4306,7 +4476,7 @@ function renderPage(data) {
       ? `<span class="link__icon link__icon--img"><img src="${esc(l.imgUrl)}" alt="" width="40" height="40" loading="lazy" decoding="async" /></span>`
       : `<span class="link__icon">${svg(l.brand)}</span>`;
     const inner = `<span class="link__led" aria-hidden="true"></span>${icon}
-        <span class="link__text"><span class="link__label">${esc(l.label)}</span>${l.sub ? `<span class="link__sub">${esc(l.sub)}</span>` : ""}</span>`;
+        <span class="link__text"><span class="link__label">${bidi(l.label)}</span>${l.sub ? `<span class="link__sub">${bidi(l.sub)}</span>` : ""}</span>`;
     const common = `class="link reveal" style="--i:${6 + i * 0.4}" data-brand="${esc(l.brand)}"`;
     return l.url ? `<a ${common} href="${esc(l.url)}" target="_blank" rel="noopener">${inner}</a>` : `<button type="button" ${common} data-placeholder>${inner}</button>`;
   }).join("\n\n      ");
@@ -4341,20 +4511,20 @@ function renderPage(data) {
         <span class="avatar__spec"></span>
       </div>
 
-      <h1 class="profile__name">${esc(data.name)}</h1>
+      <h1 class="profile__name">${bidi(data.name)}</h1>
 
       <p class="profile__id">
-        <span class="profile__handle">${esc(data.handle)}</span>
+        <span class="profile__handle">${bidi(data.handle)}</span>
         <svg class="badge" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" role="img" aria-label="\u0645\u0648\u062B\u0651\u0642"><path class="badge__seal" d="M21.03 9.58 Q23.10 12.00 21.03 14.42 Q21.61 17.55 18.61 18.61 Q17.55 21.61 14.42 21.03 Q12.00 23.10 9.58 21.03 Q6.45 21.61 5.39 18.61 Q2.39 17.55 2.97 14.42 Q0.90 12.00 2.97 9.58 Q2.39 6.45 5.39 5.39 Q6.45 2.39 9.58 2.97 Q12.00 0.90 14.42 2.97 Q17.55 2.39 18.61 5.39 Q21.61 6.45 21.03 9.58 Z" fill="var(--badge,#e41d2b)"/><circle class="badge__disc" cx="12" cy="12" r="10.5" fill="var(--badge,#e41d2b)"/><path class="badge__check" d="m6.9 12.35 3.45 3.45 6.85-7.05" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </p>
 
-      <p class="profile__tagline">${esc(data.tagline)}</p>
+      <p class="profile__tagline">${bidi(data.tagline)}</p>
 
       <nav class="socials" aria-label="\u0627\u0644\u0645\u0646\u0635\u0627\u062A">
         ${icons}
       </nav>
 
-      ${data.followers ? `<p class="profile__followers reveal" style="--i:4">${esc(data.followers)}</p>` : ""}
+      ${data.followers ? `<p class="profile__followers reveal" style="--i:4">${bidi(data.followers)}</p>` : ""}
     </header>
 
     ${d.mascot ? mascotMarkup(d.mascotChar || "cat") : ""}

@@ -421,6 +421,98 @@ select{appearance:none;-webkit-appearance:none}
 </style>
 <link rel="stylesheet" href="/links832/cards/glass.css" />
 <link rel="stylesheet" href="../shutter.css" />
+<style id="musicpanel">
+/* ---------- music: editor card, plus button, sheet ---------- */
+#musicCard{margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.09)}
+#musicCard .cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+#musicCard .cardhead b{font-size:15px;font-weight:800}
+#musicCard .cardhead .muted{font-size:12px;color:var(--ink3)}
+#musicCard .note{margin:10px 0 0}
+.mzplus{position:relative;display:flex;align-items:center;gap:14px;width:100%;padding:4px 2px;border:0;background:none;cursor:pointer;text-align:start;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.mzplus__glass{position:relative;flex:0 0 auto;width:68px;height:68px;display:block;isolation:isolate;
+  clip-path:path("M30 2 H38 A7 7 0 0 1 45 9 V23 H59 A7 7 0 0 1 66 30 V38 A7 7 0 0 1 59 45 H45 V59 A7 7 0 0 1 38 66 H30 A7 7 0 0 1 23 59 V45 H9 A7 7 0 0 1 2 38 V30 A7 7 0 0 1 9 23 H23 V9 A7 7 0 0 1 30 2 Z");
+  background:
+    linear-gradient(148deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.10) 30%,rgba(255,255,255,.03) 58%,rgba(255,255,255,.16) 100%),
+    radial-gradient(120% 120% at 22% 12%,rgba(214,228,255,.30),rgba(214,228,255,0) 62%),
+    rgba(126,156,214,.12);
+  -webkit-backdrop-filter:blur(16px) saturate(180%) brightness(1.35);
+  backdrop-filter:blur(16px) saturate(180%) brightness(1.35);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.9),
+    inset 0 -1.5px 0 rgba(255,255,255,.26),
+    inset 1.5px 0 0 rgba(255,255,255,.42),
+    inset -1.5px 0 0 rgba(255,255,255,.20),
+    inset 0 0 22px rgba(190,212,255,.10);
+  filter:drop-shadow(0 12px 20px rgba(0,0,0,.55)) drop-shadow(0 0 20px rgba(150,180,255,.16));
+  transition:transform .18s cubic-bezier(.22,.8,.28,1),filter .25s ease}
+.mzplus__glass::after{content:"";position:absolute;inset:0;background:linear-gradient(315deg,rgba(6,10,18,.55),rgba(6,10,18,0) 58%);opacity:.75}
+.mzplus__sheen{position:absolute;left:-16%;top:-46%;width:58%;height:150%;transform:rotate(22deg);
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.78) 46%,rgba(255,255,255,0));
+  filter:blur(4px);opacity:.62;mix-blend-mode:screen}
+.mzplus__sheen::after{content:"";position:absolute;left:26%;top:34%;width:16px;height:16px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.85),rgba(255,255,255,0) 70%);filter:blur(2px)}
+.mzplus:active .mzplus__glass{transform:scale(.94)}
+.mzplus:focus-visible .mzplus__glass{filter:drop-shadow(0 12px 20px rgba(0,0,0,.55)) drop-shadow(0 0 24px rgba(190,212,255,.42))}
+.mzplus__tx{display:flex;flex-direction:column;gap:3px;min-width:0}
+.mzplus__tx b{font-size:14.5px;font-weight:800}
+.mzplus__tx span{font-size:12.5px;color:var(--ink3);line-height:1.5}
+.mznow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;border:1px solid var(--glass-line);background:var(--glass);box-shadow:var(--shadow)}
+.mznow .mznow__ic{flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.10);border:1px solid var(--glass-line)}
+.mznow .mznow__tx{min-width:0;flex:1 1 auto;display:flex;flex-direction:column;gap:2px}
+.mznow .mznow__tx b{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mznow .mznow__tx span{font-size:11.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mznow .mznow__act{flex:0 0 auto;display:flex;gap:6px}
+.mznow .mznow__act button{border:1px solid var(--glass-line);background:rgba(255,255,255,.08);color:var(--ink);border-radius:11px;padding:7px 11px;font-size:12px;font-family:var(--font);cursor:pointer}
+.mznow .mznow__act button.del{color:#ff8b93;border-color:rgba(255,90,103,.32);background:rgba(255,90,103,.10)}
+
+/* the sheet */
+#mzSheet .sheet{max-height:88vh;overflow:auto;overscroll-behavior:contain}
+#mzSheet .mzseg{display:flex;gap:6px;padding:4px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--glass-line);margin:4px 0 12px}
+#mzSheet .mzseg button{flex:1 1 0;border:0;background:none;color:var(--ink2);font-family:var(--font);font-size:13.5px;padding:9px 6px;border-radius:11px;cursor:pointer;transition:background .2s,color .2s}
+#mzSheet .mzseg button.on{background:rgba(255,255,255,.14);color:var(--ink);font-weight:800;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+#mzSheet .mzpane[hidden]{display:none}
+#mzSheet .lbl2{display:block;font-size:12px;color:var(--ink3);margin:12px 0 6px}
+#mzSheet input[type="text"],#mzSheet input[type="url"]{width:100%;box-sizing:border-box;background:rgba(255,255,255,.06);border:1px solid var(--glass-line);border-radius:12px;color:var(--ink);font-family:var(--font);font-size:14px;padding:12px;outline:none}
+#mzSheet input[dir="ltr"]{direction:ltr;text-align:left}
+#mzSheet .mzfile{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#mzSheet .mzfile button{border:1px solid var(--glass-line);background:rgba(255,255,255,.08);color:var(--ink);border-radius:12px;padding:11px 14px;font-size:13px;font-family:var(--font);cursor:pointer}
+#mzSheet .mzprog{height:6px;border-radius:999px;background:rgba(255,255,255,.10);overflow:hidden;margin-top:10px}
+#mzSheet .mzprog i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,rgba(255,255,255,.5),#fff);transition:width .2s ease}
+#mzSheet .mzprevwrap{margin:14px 0 4px;padding:12px;border-radius:18px;border:1px dashed rgba(255,255,255,.14);background:radial-gradient(60% 60% at 50% 0%,rgba(255,255,255,.05),rgba(255,255,255,0) 70%)}
+#mzSheet .mzprevwrap .cap{font-size:11px;color:var(--ink3);margin:0 0 8px}
+#mzSheet .mzsw{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#mzSheet .mzsw button{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.22);cursor:pointer;padding:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+#mzSheet .mzsw button.on{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.25),inset 0 1px 0 rgba(255,255,255,.35)}
+#mzSheet .mzsw input[type="color"]{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.22);background:none;padding:0;cursor:pointer}
+#mzSheet .mzrng{display:flex;align-items:center;gap:10px}
+#mzSheet .mzrng input[type="range"]{flex:1 1 auto;-webkit-appearance:none;appearance:none;height:6px;border-radius:999px;background:rgba(255,255,255,.14);outline:none}
+#mzSheet .mzrng input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.5);cursor:pointer}
+#mzSheet .mzrng input[type="range"]::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:#fff;cursor:pointer}
+#mzSheet .mzrng output{flex:0 0 44px;text-align:end;font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+#mzSheet .mzactions{display:flex;gap:8px;margin-top:16px}
+#mzSheet .mzactions .btn{flex:1 1 0}
+#mzSheet .mzmsg{font-size:12.5px;margin:10px 0 0;min-height:18px}
+#mzSheet .mzmsg.err{color:#ff8b93}
+#mzSheet .mzmsg.ok{color:#5fe0a8}
+
+/* the preview player: same look as the published page */
+.mzprev{position:relative;display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:9px 11px;border-radius:20px;border:1px solid rgba(255,255,255,.17);overflow:hidden;
+  background:radial-gradient(var(--mz-gx,180px) var(--mz-gy,120px) at 12% 46%,rgba(var(--mz-tint,139,123,255),var(--mz-a,.34)),rgba(var(--mz-tint,139,123,255),0) 72%),
+  linear-gradient(180deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,0) 46%),
+  linear-gradient(155deg,rgba(22,30,46,var(--mz-bg,.66)) 0%,rgba(10,15,25,calc(var(--mz-bg,.66) * .9)) 100%);
+  box-shadow:0 18px 34px -24px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.34)}
+.mzprev::after{content:"";position:absolute;top:0;inset-inline:16px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.68),transparent);opacity:.5}
+.mzprev .b{position:relative;z-index:1;flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.3);
+  background:radial-gradient(120% 120% at 30% 18%,rgba(255,255,255,.55),rgba(255,255,255,.06) 62%),rgba(var(--mz-tint,139,123,255),.34);color:#fff}
+.mzprev .b svg{width:16px;height:16px}
+.mzprev .t{position:relative;z-index:1;min-width:0;flex:1 1 auto;display:flex;flex-direction:column;gap:3px}
+.mzprev .t b{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+.mzprev .t span{font-size:11px;color:rgba(226,236,248,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mzprev .rail{position:relative;display:block;height:4px;border-radius:999px;background:rgba(255,255,255,.16);margin-top:2px;overflow:hidden;direction:ltr}
+.mzprev .rail i{position:absolute;inset-block:0;left:0;width:38%;border-radius:999px;background:linear-gradient(90deg,rgba(var(--mz-tint,139,123,255),.95),rgba(255,255,255,.92))}
+.mzprev .tm{position:relative;z-index:1;flex:0 0 auto;font-size:10.5px;color:rgba(226,236,248,.72);direction:ltr;font-variant-numeric:tabular-nums}
+
+</style>
 </head>
 <body>
 
@@ -574,6 +666,16 @@ select{appearance:none;-webkit-appearance:none}
       <h2 style="font-size:17px;font-weight:800;margin:18px 0 4px">الروابط</h2>
       <div id="rows"></div>
       <button class="btn wide" id="addRow" type="button">أضف رابط</button>
+      <div id="musicCard">
+        <div class="cardhead"><b>موسيقى الصفحة</b><span class="muted" id="musicState">بدون موسيقى</span></div>
+        <div id="musicNow" hidden></div>
+        <button class="mzplus" id="addMusic" type="button" aria-label="أضف موسيقى">
+          <span class="mzplus__glass" aria-hidden="true"><span class="mzplus__sheen"></span></span>
+          <span class="mzplus__tx"><b>أضف موسيقى</b><span>رابط أو ملف من جهازك</span></span>
+        </button>
+        <p class="note" id="musicNote">مقطع قصير ارفعه من جهازك (١٢ ميجا كحد أقصى)؛ الأغنية الكاملة الأفضل رابط.</p>
+      </div>
+
 
       <h2 style="font-size:17px;font-weight:800;margin:18px 0 4px">الأيقونات فوق</h2>
       <div id="icons"></div>
@@ -3852,6 +3954,365 @@ html[data-theme="light"] .l832-status{color:rgba(17,24,39,.6)}
 
 <div class="shutter-stage" id="shut" aria-hidden="true"><div class="octagon-shell"><div class="octagon-frost"></div><svg class="octagon-svg" viewBox="0 0 364 340"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".45" stop-color="#ff5a6b"/><stop offset="1" stop-color="#ef233c" stop-opacity=".55"/></linearGradient></defs><polygon points="80,0 284,0 364,78 364,262 284,340 80,340 0,262 0,78"/></svg><div class="ignition-orb"></div></div></div>
 <script src="../shutter.js"></script>
+<script>
+/* music: the editor card, the glass plus button and the styling sheet.
+   Talks to the accounts worker (/api/page/music) and to the site worker
+   (/api/media/upload, /api/media/prune). */
+(function(){
+  "use strict";
+  var API = "https://dost-links-stats.hshshhjdjdj47.workers.dev";
+  var SITE = "https://dost-links.hshshhjdjdj47.workers.dev";
+  var K = "dl_sess";
+  var MAX = 12 * 1024 * 1024;
+  var SWATCHES = ["#ffffff", "#8b7bff", "#38bdf8", "#3ecf8e", "#ffb020", "#ff5a67"];
+
+  function tok(){ try{ return localStorage.getItem(K) || ""; }catch(e){ return ""; } }
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function api(path, opts){
+    opts = opts || {};
+    var h = { authorization: "Bearer " + tok() };
+    if(opts.body) h["content-type"] = "application/json";
+    return fetch(API + path, { method: opts.method || "GET", headers: h, body: opts.body ? JSON.stringify(opts.body) : undefined })
+      .then(function(r){ return r.json(); });
+  }
+  function hexToTint(hex){
+    var h = String(hex || "").trim();
+    if(/^#[0-9a-fA-F]{3}$/.test(h)) h = "#" + h[1]+h[1]+h[2]+h[2]+h[3]+h[3];
+    var m = /^#([0-9a-fA-F]{6})$/.exec(h);
+    if(!m) return "255,255,255";
+    var n = parseInt(m[1], 16);
+    return ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255);
+  }
+  function providerOf(u){
+    u = String(u || "");
+    if(/youtu\.be|youtube\.com/i.test(u)) return "youtube";
+    if(/spotify\.com/i.test(u)) return "spotify";
+    if(/soundcloud\.com/i.test(u)) return "soundcloud";
+    if(/^\/media\/upload\//i.test(u) || /\.(mp3|m4a|aac|ogg|opus|wav|flac|weba)(\?|#|$)/i.test(u)) return "audio";
+    return "other";
+  }
+  var PROV_AR = { file: "ملف من جهازك", audio: "ملف صوتي", youtube: "يوتيوب", spotify: "سبوتيفاي", soundcloud: "ساوند كلاود", other: "رابط" };
+  function guessType(name){
+    var n = String(name || "").toLowerCase();
+    if(/\.mp3$/.test(n)) return "audio/mpeg";
+    if(/\.m4a$/.test(n)) return "audio/mp4";
+    if(/\.aac$/.test(n)) return "audio/aac";
+    if(/\.ogg$/.test(n)) return "audio/ogg";
+    if(/\.opus$/.test(n)) return "audio/opus";
+    if(/\.wav$/.test(n)) return "audio/wav";
+    if(/\.flac$/.test(n)) return "audio/flac";
+    if(/\.weba$/.test(n)) return "audio/webm";
+    return "audio/mpeg";
+  }
+  function stripExt(n){ return String(n || "").replace(/\.[a-z0-9]{2,5}$/i, "").replace(/[_-]+/g, " ").slice(0, 60); }
+
+  var st = { slug: "", design: {}, music: null, loaded: false };
+  var cur = null;   /* the object being edited in the open sheet */
+
+  function defaultAccent(){
+    var a = st.design && st.design.accent;
+    return /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(String(a || "")) ? a : "#8b7bff";
+  }
+
+  function load(){
+    if(!tok()) return;
+    api("/api/page/edit").then(function(d){
+      var p = d && d.page;
+      if(!p) return;
+      st.slug = p.slug || "";
+      st.design = p.design || {};
+      st.music = st.design.music || null;
+      st.loaded = true;
+      render();
+    }).catch(function(){});
+  }
+
+  function render(){
+    var card = $("musicCard");
+    if(!card) return;
+    if(!st.slug){ card.style.display = "none"; return; }
+    card.style.display = "";
+    var m = st.music;
+    $("musicState").textContent = m ? (m.kind === "file" ? "مقطع مرفوع" : "رابط موسيقى") : "بدون موسيقى";
+    var now = $("musicNow");
+    if(!m){ now.hidden = true; now.innerHTML = ""; $("addMusic").style.display = ""; return; }
+    now.hidden = false;
+    $("addMusic").style.display = "none";
+    now.innerHTML = '<div class="mznow"><span class="mznow__ic">' + noteIcon() + '</span>' +
+      '<span class="mznow__tx"><b>' + esc(m.title || PROV_AR[m.provider] || "موسيقى") + '</b>' +
+      '<span>' + esc(m.artist || PROV_AR[m.provider] || "موسيقى") + '</span></span>' +
+      '<span class="mznow__act"><button type="button" data-mz-edit>تعديل</button><button type="button" class="del" data-mz-del>حذف</button></span></div>';
+    now.querySelector("[data-mz-edit]").onclick = openSheet;
+    now.querySelector("[data-mz-del]").onclick = removeMusic;
+  }
+  function noteIcon(){
+    return '<svg viewBox="0 0 24 24" style="width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"><path d="M9 18V6.8l9-2v10"/><circle cx="6.9" cy="18" r="2.3"/><circle cx="15.9" cy="15.4" r="2.3"/></svg>';
+  }
+
+  function removeMusic(){
+    api("/api/page/music", { method: "POST", body: { slug: st.slug, music: null } }).then(function(r){
+      if(r && r.ok){ st.music = null; delete st.design.music; render(); prune(""); }
+    });
+  }
+
+  function prune(keep){
+    if(!st.slug) return;
+    try{
+      fetch(SITE + "/api/media/prune", {
+        method: "POST",
+        headers: { authorization: "Bearer " + tok(), "content-type": "application/json" },
+        body: JSON.stringify({ slug: st.slug, keep: keep || "" })
+      }).catch(function(){});
+    }catch(e){}
+  }
+
+  function openSheet(){
+    var m = st.music || {};
+    cur = {
+      kind: m.kind === "file" ? "file" : "link",
+      provider: m.provider || (m.kind === "file" ? "file" : "other"),
+      url: m.url || "",
+      title: m.title || "",
+      artist: m.artist || "",
+      accent: /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(String(m.accent || "")) ? m.accent : defaultAccent(),
+      spread: typeof m.spread === "number" ? m.spread : 48,
+      alpha: typeof m.alpha === "number" ? m.alpha : 24
+    };
+    var wrap = document.createElement("div");
+    wrap.className = "sheetwrap";
+    wrap.id = "mzSheet";
+    wrap.innerHTML = '<div class="sheet"><h3>موسيقى الصفحة</h3>' + sheetBody() + '</div>';
+    wrap.addEventListener("click", function(e){ if(e.target === wrap) wrap.remove(); });
+    document.body.appendChild(wrap);
+    wireSheet(wrap);
+    paintPreview();
+  }
+  function closeSheet(){ var w = $("mzSheet"); if(w) w.remove(); }
+
+  function sheetBody(){
+    var file = cur.kind === "file";
+    return '<div class="mzseg"><button type="button" data-mz-tab="link" class="' + (file ? "" : "on") + '">رابط</button>' +
+      '<button type="button" data-mz-tab="file" class="' + (file ? "on" : "") + '">ملف من جهازي</button></div>' +
+
+      '<div class="mzpane" data-mz-pane="link"' + (file ? " hidden" : "") + '>' +
+        '<label class="lbl2">الرابط</label>' +
+        '<input id="mzUrl" type="url" dir="ltr" inputmode="url" placeholder="https://youtu.be/…  أو  https://…/track.mp3" value="' + esc(cur.kind === "file" ? "" : cur.url) + '" />' +
+        '<p class="note" style="margin:8px 0 0">يوتيوب، سبوتيفاي، ساوند كلاود، أو رابط ملف صوتي مباشر. الرابط ما بيستهلك مساحة الموقع.</p>' +
+      '</div>' +
+
+      '<div class="mzpane" data-mz-pane="file"' + (file ? "" : " hidden") + '>' +
+        '<label class="lbl2">ملف صوتي من جهازك</label>' +
+        '<div class="mzfile"><button type="button" data-mz-pick>' + (file && cur.url ? "استبدل الملف" : "اختار ملف") + '</button>' +
+        '<span class="note" id="mzFileName" style="margin:0">' + (file && cur.url ? "الملف مرفوع" : "mp3, m4a, ogg, wav — ١٢ ميجا كحد أقصى") + '</span></div>' +
+        '<input id="mzFile" type="file" accept="audio/*,.mp3,.m4a,.aac,.ogg,.opus,.wav,.flac" hidden />' +
+        '<div class="mzprog" id="mzProg" hidden><i></i></div>' +
+      '</div>' +
+
+      '<label class="lbl2">اسم المقطع</label>' +
+      '<input id="mzTitle" type="text" maxlength="60" placeholder="مثال: مقطع البداية" value="' + esc(cur.title) + '" />' +
+      '<label class="lbl2">الفنان أو الوصف (اختياري)</label>' +
+      '<input id="mzArtist" type="text" maxlength="60" placeholder="مثال: إنتاج GHOST CO" value="' + esc(cur.artist) + '" />' +
+
+      '<div class="mzprevwrap"><p class="cap">شكل الزر على صفحتك</p><div id="mzPrev" class="mzprev"></div></div>' +
+
+      '<label class="lbl2">اللون</label>' +
+      '<div class="mzsw" id="mzSw">' + SWATCHES.map(function(c){
+        return '<button type="button" data-c="' + c + '" style="background:' + c + '" class="' + (cur.accent.toLowerCase() === c ? "on" : "") + '" aria-label="' + c + '"></button>';
+      }).join("") + '<input type="color" id="mzColor" value="' + esc(cur.accent) + '" aria-label="لون مخصص" /></div>' +
+
+      '<label class="lbl2">انتشار اللون</label>' +
+      '<div class="mzrng"><input id="mzSpread" type="range" min="0" max="100" step="1" value="' + cur.spread + '" /><output id="mzSpreadV">' + cur.spread + '%</output></div>' +
+
+      '<label class="lbl2">الشفافية</label>' +
+      '<div class="mzrng"><input id="mzAlpha" type="range" min="0" max="100" step="1" value="' + cur.alpha + '" /><output id="mzAlphaV">' + cur.alpha + '%</output></div>' +
+
+      '<p class="mzmsg" id="mzMsg"></p>' +
+      '<div class="mzactions"><button class="btn" type="button" data-mz-close>إلغاء</button>' +
+      '<button class="btn pri" type="button" data-mz-save>حفظ</button></div>';
+  }
+
+  function wireSheet(wrap){
+    var tabs = wrap.querySelectorAll("[data-mz-tab]");
+    [].forEach.call(tabs, function(b){
+      b.onclick = function(){
+        var k = b.getAttribute("data-mz-tab");
+        cur.kind = k;
+        [].forEach.call(tabs, function(x){ x.classList.toggle("on", x === b); });
+        wrap.querySelector('[data-mz-pane="link"]').hidden = k !== "link";
+        wrap.querySelector('[data-mz-pane="file"]').hidden = k !== "file";
+        if(k === "link" && !cur.url) cur.provider = "other";
+        paintPreview();
+      };
+    });
+    var url = wrap.querySelector("#mzUrl");
+    if(url) url.addEventListener("input", function(){
+      cur.url = this.value.trim();
+      if(cur.kind === "link") cur.provider = providerOf(cur.url);
+      paintPreview();
+    });
+    var t = wrap.querySelector("#mzTitle");
+    if(t) t.addEventListener("input", function(){ cur.title = this.value.trim(); paintPreview(); });
+    var a = wrap.querySelector("#mzArtist");
+    if(a) a.addEventListener("input", function(){ cur.artist = this.value.trim(); paintPreview(); });
+
+    wrap.querySelector("[data-mz-pick]").onclick = function(){ wrap.querySelector("#mzFile").click(); };
+    wrap.querySelector("#mzFile").addEventListener("change", function(){
+      var f = this.files && this.files[0];
+      if(!f) return;
+      if(f.size > MAX){ msg("الملف أكبر من ١٢ ميجا — اضغطه أو اختار مقطع أقصر.", "err"); return; }
+      var blob = f.type ? f : new File([f], f.name, { type: guessType(f.name) });
+      upload(wrap, blob, f.name);
+    });
+
+    [].forEach.call(wrap.querySelectorAll("#mzSw [data-c]"), function(b){
+      b.onclick = function(){
+        cur.accent = b.getAttribute("data-c");
+        [].forEach.call(wrap.querySelectorAll("#mzSw [data-c]"), function(x){ x.classList.toggle("on", x === b); });
+        var cc = wrap.querySelector("#mzColor"); if(cc) cc.value = cur.accent;
+        paintPreview();
+      };
+    });
+    var col = wrap.querySelector("#mzColor");
+    if(col) col.addEventListener("input", function(){
+      cur.accent = this.value;
+      [].forEach.call(wrap.querySelectorAll("#mzSw [data-c]"), function(x){ x.classList.remove("on"); });
+      paintPreview();
+    });
+    var sp = wrap.querySelector("#mzSpread");
+    if(sp) sp.addEventListener("input", function(){ cur.spread = +this.value; wrap.querySelector("#mzSpreadV").textContent = this.value + "%"; paintPreview(); });
+    var al = wrap.querySelector("#mzAlpha");
+    if(al) al.addEventListener("input", function(){ cur.alpha = +this.value; wrap.querySelector("#mzAlphaV").textContent = this.value + "%"; paintPreview(); });
+
+    wrap.querySelector("[data-mz-close]").onclick = closeSheet;
+    wrap.querySelector("[data-mz-save]").onclick = function(){ save(this); };
+  }
+
+  function msg(text, cls){
+    var el = $("mzMsg");
+    if(!el) return;
+    el.textContent = text || "";
+    el.className = "mzmsg " + (cls || "");
+  }
+
+  function upload(wrap, blob, name){
+    var prog = wrap.querySelector("#mzProg");
+    var bar = prog.querySelector("i");
+    prog.hidden = false;
+    bar.style.width = "2%";
+    var fd = new FormData();
+    fd.append("file", blob, name);
+    fd.append("slug", st.slug);
+    if(cur.title) fd.append("title", cur.title);
+    if(cur.artist) fd.append("artist", cur.artist);
+    var xhr = new XMLHttpRequest();
+    xhr.open("POST", SITE + "/api/media/upload");
+    xhr.setRequestHeader("authorization", "Bearer " + tok());
+    xhr.upload.onprogress = function(e){ if(e.lengthComputable) bar.style.width = Math.max(2, Math.round(e.loaded / e.total * 100)) + "%"; };
+    xhr.onload = function(){
+      var j = {};
+      try{ j = JSON.parse(xhr.responseText || "{}"); }catch(e){}
+      if(xhr.status === 200 && j.url){
+        cur.url = j.url;
+        cur.kind = "file";
+        cur.provider = "file";
+        if(!cur.title) cur.title = stripExt(name);
+        var fn = wrap.querySelector("#mzFileName"); if(fn) fn.textContent = "تم الرفع — " + (Math.round((j.bytes || 0) / 1024) + " كيلو");
+        var tb = wrap.querySelector("[data-mz-pick]"); if(tb) tb.textContent = "استبدل الملف";
+        var ti = wrap.querySelector("#mzTitle"); if(ti && !ti.value) ti.value = cur.title;
+        bar.style.width = "100%";
+        msg("تم رفع الملف. اضغط حفظ.", "ok");
+        paintPreview();
+      }else if(j.error === "too_large"){
+        msg("الملف أكبر من المسموح. جرّب نسخة أخف (128kbps).", "err");
+        prog.hidden = true;
+      }else if(j.error === "unsupported_type"){
+        msg("صيغة الملف غير مدعومة. جرّب mp3 أو m4a.", "err");
+        prog.hidden = true;
+      }else{
+        msg("ما زبط الرفع. جرّب مرة ثانية.", "err");
+        prog.hidden = true;
+      }
+    };
+    xhr.onerror = function(){ msg("ما في اتصال.", "err"); prog.hidden = true; };
+    xhr.send(fd);
+  }
+
+  function playerInner(){
+    var empty = !cur.url;
+    var plays = empty || cur.kind === "file" || cur.provider === "audio";
+    var title = esc(cur.title || (plays ? (empty ? "اسم المقطع" : "موسيقى") : (PROV_AR[cur.provider] || "رابط")));
+    var sub = esc(cur.artist || (plays ? "اضغط للتشغيل" : "استمع على " + (PROV_AR[cur.provider] || "المنصة")));
+    var glyph = plays
+      ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.4 18.6 12 8.5 18.6Z" fill="currentColor"/></svg>'
+      : noteIcon();
+    return '<span class="b">' + glyph + '</span><span class="t"><b>' + title + '</b><span>' + sub + '</span>' +
+      (plays ? '<span class="rail"><i></i></span>' : '') + '</span>' +
+      (plays ? '<span class="tm">0:00</span>' : '');
+  }
+
+  function paintPreview(){
+    var box = $("mzPrev");
+    if(!box || !cur) return;
+    var a = Math.max(0, Math.min(100, cur.alpha)), s = Math.max(0, Math.min(100, cur.spread));
+    box.style.setProperty("--mz-tint", hexToTint(cur.accent));
+    box.style.setProperty("--mz-a", (0.45 - 0.40 * a / 100).toFixed(2));
+    box.style.setProperty("--mz-bg", (0.74 - 0.40 * a / 100).toFixed(2));
+    box.style.setProperty("--mz-gx", Math.round(80 + s * 2.6) + "px");
+    box.style.setProperty("--mz-gy", Math.round(52 + s * 1.8) + "px");
+    box.innerHTML = playerInner();
+  }
+
+  function collect(){
+    var url = String(cur.url || "").trim();
+    if(!url){ msg("حط رابط أو ارفع ملف.", "err"); return null; }
+    if(!/^https:\/\//i.test(url) && !/^\/media\/upload\//i.test(url)){ msg("الرابط لازم يبدأ بـ https://", "err"); return null; }
+    var provider = cur.kind === "file" ? "file" : providerOf(url);
+    if(cur.kind === "file" && !/^\/media\/upload\//i.test(url) && !/^https:\/\/dost-links\./i.test(url)){
+      msg("ارفع الملف أول، بعدين احفظ.", "err"); return null;
+    }
+    return {
+      kind: cur.kind,
+      provider: provider,
+      url: url,
+      title: String(cur.title || "").slice(0, 60),
+      artist: String(cur.artist || "").slice(0, 60),
+      accent: cur.accent,
+      spread: Math.round(+cur.spread || 0),
+      alpha: Math.round(+cur.alpha || 0)
+    };
+  }
+
+  function save(btn){
+    var m = collect();
+    if(!m) return;
+    btn.disabled = true;
+    msg("عمّال نحفظ…", "");
+    api("/api/page/music", { method: "POST", body: { slug: st.slug, music: m } }).then(function(r){
+      btn.disabled = false;
+      if(r && r.ok){
+        st.music = r.music;
+        st.design.music = r.music;
+        render();
+        closeSheet();
+        if(m.kind !== "file") prune("");
+      }else{
+        msg((r && r.error) || "ما زبط الحفظ.", "err");
+      }
+    }).catch(function(){ btn.disabled = false; msg("ما في اتصال.", "err"); });
+  }
+
+  var addBtn = $("addMusic");
+  if(addBtn) addBtn.onclick = openSheet;
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if(t && t.closest && t.closest("#goEdit")) setTimeout(load, 250);
+  });
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", load);
+  else load();
+})();
+
+</script>
 </body>
 </html>
 

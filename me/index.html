@@ -200,6 +200,10 @@ html[lang="en"] .appbar h1{letter-spacing:-.2px}
 .row:first-child{border-top:0}
 .row .tx{display:grid;gap:1px;min-width:0;margin-inline-end:auto;text-align:start}
 .row .tx b{font-size:15.5px;font-weight:600}
+  /* values here are handles, emails and numbers inside Arabic labels: isolate the run */
+  .row .tx span{unicode-bidi:isolate}
+  .bigname{unicode-bidi:isolate}
+  .pvmeta b{unicode-bidi:isolate}
 .row .tx span{font-size:12.5px;color:var(--ink2)}
 .row .tile{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.10);display:grid;place-items:center;flex:0 0 auto}
 .row .tile svg{width:20px;height:20px;stroke:rgba(226,236,248,.8);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -260,7 +264,7 @@ select{appearance:none;-webkit-appearance:none}
 .l832-design .l832-hex,.l832-design .l832-bgurl{direction:ltr;text-align:left;unicode-bidi:isolate}
 </style>
 <style>
-  .l832-design{font-family:system-ui,-apple-system,"Noto Sans Arabic",sans-serif;color:#f2f4f8;direction:rtl}
+  .l832-design{font-family:system-ui,-apple-system,"Noto Sans Arabic",sans-serif;color:#f2f4f8;direction:inherit}
   .l832-design *{box-sizing:border-box}
   .l832-head{display:flex;align-items:baseline;gap:10px;margin:0 0 10px}
   .l832-note{font-size:12.5px;color:rgba(226,236,248,.6)}
@@ -301,7 +305,8 @@ select{appearance:none;-webkit-appearance:none}
   .l832-status{font-size:12.5px;color:rgba(226,236,248,.7);min-height:16px;margin-top:6px}
   .l832-frame{width:100%;max-width:300px;height:330px;margin:12px auto 0;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.16);background:#05070c;position:relative}
   .l832-frame[hidden]{display:none}
-  .l832-prev{width:390px;height:700px;border:0;transform:scale(.735);transform-origin:top right;position:absolute;top:0;right:0;pointer-events:none}
+  .l832-prev{width:390px;height:700px;border:0;transform:scale(.735);transform-origin:top right;position:absolute;top:0;inset-inline-start:0;pointer-events:none}
+  html[dir="ltr"] .l832-prev{transform-origin:top left}
   .l832-groups{margin-top:16px;display:grid;gap:14px}
   .l832-group{border-top:1px solid rgba(255,255,255,.1);padding-top:12px}
   .l832-group h4{margin:0 0 9px;font-size:13px;color:rgba(226,236,248,.85)}
@@ -328,9 +333,10 @@ select{appearance:none;-webkit-appearance:none}
   .l832-switch{display:flex;align-items:center;gap:8px;font-size:12.5px;color:rgba(226,236,248,.82);cursor:pointer}
   .l832-switch input{position:absolute;opacity:0;pointer-events:none}
   .l832-switch i{width:36px;height:21px;border-radius:99px;background:rgba(255,255,255,.18);position:relative;flex:0 0 auto;transition:background .18s}
-  .l832-switch i::after{content:"";position:absolute;top:3px;right:3px;width:15px;height:15px;border-radius:50%;background:#fff;transition:transform .18s}
+  .l832-switch i::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:15px;height:15px;border-radius:50%;background:#fff;transition:transform .18s}
   .l832-switch input:checked+i{background:#e11d2e}
   .l832-switch input:checked+i::after{transform:translateX(-15px)}
+  html[dir="ltr"] .l832-switch input:checked+i::after{transform:translateX(15px)}
 </style>
 <style id="merge">
 /* ===== merged buttons: shapes + icons from the new work. identity untouched ===== */
@@ -1957,7 +1963,7 @@ select{appearance:none;-webkit-appearance:none}
 
 
     var pr = document.querySelector("#s-more .prower");
-    if(pr) pr.onclick = function(){ infoScreen("حسابك", '<p class="note" style="font-size:13.5px">' + ((me && me.email) || "") + '</p>'); };
+    if(pr) pr.onclick = function(){ infoScreen("حسابك", '<p class="note" style="font-size:13.5px"><bdi>' + ((me && me.email) || "") + '</bdi></p>'); };
   }
   function infoRow(k, v){
     return '<div class="row" style="cursor:default"><div class="tx"><b></b><span style="font-size:13px;color:#6c6c76"></span></div></div>'
@@ -3518,6 +3524,10 @@ html[data-theme="light"] .l832-status{color:rgba(17,24,39,.6)}
   "use strict";
   var TKEY = "l832_theme", LKEY = "l832_lang";
   var EN = {
+    "كل القوالب":"All templates",
+    "أضف":"Add","بحث":"Search","أصغر":"Smaller","أكبر":"Larger",
+    "اسمك بالإنكليزي، مثال: hicazi832":"Your name in English, e.g. hicazi832",
+    "بتوصلك: عدد الزيارات، حد زار روابطك، وتحديثات نزلت على الموقع. بتوصل مجمّعة كل نص ساعة، وبلا زياراتك انت.":"You get: visit counts, who opened your links, and updates that landed on the site. They arrive grouped every half hour, without your own visits.",
     "صفحتي":"My page","اكسب":"Earn","الإحصائيات":"Stats","المزيد":"More",
     "تصميم":"Design","الإعدادات":"Settings","عدّل":"Edit","مشاركة":"Share",
     "الإشعارات":"Notifications","انسخ الرابط":"Copy link","شارك صفحتك":"Share your page",
@@ -3667,6 +3677,10 @@ html[data-theme="light"] .l832-status{color:rgba(17,24,39,.6)}
     var l = lang();
     document.documentElement.setAttribute("lang", l === "en" ? "en" : "ar");
     document.documentElement.setAttribute("dir", l === "en" ? "ltr" : "rtl");
+    // the text walk starts at document.body, so the tab title is set here or never
+    if (!document.title || /^(صفحتي|My page) — Links832$/.test(document.title)) {
+      document.title = (l === "en" ? "My page" : "صفحتي") + " — Links832";
+    }
     if (l === "en") { busy = true; walk(document.body); busy = false; }
     else restore();
     var lv = document.getElementById("setLanguageVal");

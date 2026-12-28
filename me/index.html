@@ -204,7 +204,6 @@ html[lang="en"] .appbar h1{letter-spacing:-.2px}
 .row .tile{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.10);display:grid;place-items:center;flex:0 0 auto}
 .row .tile svg{width:20px;height:20px;stroke:rgba(226,236,248,.8);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .row .chev{width:16px;height:16px;stroke:var(--ink3);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
-.row.soon{opacity:.6}
 
 /* ---------- tab bar */
 .tabbar{position:fixed;inset-inline:0;bottom:0;background:rgba(7,10,17,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.10);display:flex;justify-content:center;padding:8px 2px calc(14px + env(safe-area-inset-bottom));z-index:40}
@@ -581,7 +580,6 @@ select{appearance:none;-webkit-appearance:none}
 
   <!-- ============ design ============ -->
   <section class="screen hidden" id="s-design">
-    <p class="note" style="margin:0 0 10px">زر الإشعارات يشغّل الجرس بس، وما في تنبيهات حقيقية وراه.</p>
     <div class="darktool"><div id="designMount"></div></div>
   </section>
 
@@ -1855,8 +1853,8 @@ select{appearance:none;-webkit-appearance:none}
   }
 
   // ---------- more
-  function row(icon, title, sub, onclick, soon2){
-    var b = el("button", "row" + (soon2 ? " soon" : ""));
+  function row(icon, title, sub, onclick){
+    var b = el("button", "row");
     b.type = "button";
     b.innerHTML = '<div class="tile">' + ic(icon,20) + '</div>' +
       '<div class="tx"><b></b>' + (sub ? '<span></span>' : '') + '</div>' +
@@ -3566,7 +3564,6 @@ html[data-theme="light"] .l832-status{color:rgba(17,24,39,.6)}
     "بدنا تاريخ ميلادك والجنس عشان نكمّل حسابك. ما بينعرضوا على صفحتك.":"We need your date of birth and sex to finish your account. They never appear on your page.",
     "تاريخ الميلاد":"Date of birth","الجنس":"Sex","كمّل":"Continue","اختار":"Choose",
     "التصميم":"Design","تعديل الصفحة":"Edit page","تعديل":"Edit","الإحصائيات":"Stats",
-    "زر الإشعارات يشغّل الجرس بس، وما في تنبيهات حقيقية وراه.":"The bell button only rings the bell — real alerts are coming soon.",
     "150 قالب جاهز، أو عدّل عليه.":"150 ready templates, or make one your own.",
     "معاينة الصفحة":"Preview page","حفظ":"Save","تم الحفظ":"Saved","جارٍ الحفظ…":"Saving…",
     "أضف رابط جديد":"Add a new link","القالب":"Template","تخصيص":"Customize",

@@ -4,7 +4,12 @@
    timing. The stage markup (#shut) lives in each page; this file only drives it. */
 (function () {
   function stage() { return document.getElementById("shut"); }
-  function play(then) {
+  function hold(on) {
+    var g = stage();
+    if (!g) return;
+    if (on) g.classList.add("is-holding"); else g.classList.remove("is-holding");
+  }
+  function play(then, holdIf) {
     var g = stage();
     try {
       if (!g) { if (then) then(); return; }
@@ -12,6 +17,11 @@
       g.classList.remove("is-running"); g.offsetWidth;
       g.removeAttribute("aria-hidden"); g.classList.add("is-running");
       setTimeout(function () { if (then) then(); }, 260);
+      /* 62% of the timeline: the curtain is at full cover, so freezing there is invisible.
+         A slow worker holds this frame instead of letting the shutter open onto a blank card. */
+      setTimeout(function () {
+        try { if (holdIf && holdIf()) g.classList.add("is-holding"); } catch (e) {}
+      }, 558);
       setTimeout(function () { g.classList.remove("is-running"); g.setAttribute("aria-hidden", "true"); }, 900);
     } catch (e) { if (then) then(); }
   }
@@ -21,5 +31,5 @@
     var g = stage();
     if (g) { g.classList.remove("is-running"); g.setAttribute("aria-hidden", "true"); }
   });
-  window.L832Shut = { play: play, stage: stage };
+  window.L832Shut = { play: play, stage: stage, hold: hold };
 })();

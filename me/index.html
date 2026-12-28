@@ -415,6 +415,7 @@ select{appearance:none;-webkit-appearance:none}
   .rowline .rl-r{color:#8fa0b8;font-size:12px;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
 </style>
 <link rel="stylesheet" href="/links832/cards/glass.css" />
+<link rel="stylesheet" href="../shutter.css" />
 </head>
 <body>
 
@@ -1931,7 +1932,7 @@ select{appearance:none;-webkit-appearance:none}
 
   function renderInfo(){
     var nm = $("infoName"), em = $("infoEmail");
-    if(nm) nm.value = (me && me.name) || "";
+    if(nm) nm.value = (me && me.name) || (page && page.name) || "";
     if(em) em.value = (me && me.email) || "";
     var ava = $("infoAva"); if(ava) ava.src = avatarUrl();
     var h = $("infoHandle"); if(h) h.textContent = "@" + (slug || "");
@@ -2119,11 +2120,16 @@ select{appearance:none;-webkit-appearance:none}
   }
   wirePassword();
   window.LINKS832_WIRE_PASSWORD = wirePassword;
+  window.LINKS832_RENDER_INFO = renderInfo;
   $("signOut").onclick = function(){
-    fetch(API + "/api/auth/logout", { method: "POST", headers: { authorization: "Bearer " + token } }).then(function(){
-      try{ localStorage.removeItem(K); }catch(e){}
-      location.replace(l832Base("/"));
-    });
+    var self = this;
+    if (self.disabled) return;
+    self.disabled = true;
+    // the session goes now, the page swaps on the driver's 260ms mark, so the exit is a
+    // transition and not a reload. keepalive so the logout still lands as the page unloads.
+    fetch(API + "/api/auth/logout", { method: "POST", headers: { authorization: "Bearer " + token }, keepalive: true }).catch(function(){});
+    var leave = function(){ try{ localStorage.removeItem(K); }catch(e){} location.replace(l832Base("/")); };
+    if (window.L832Shut) window.L832Shut.play(leave); else leave();
   };
 
   // ---------- wiring that needs no data
@@ -3734,6 +3740,9 @@ html[data-theme="light"] .l832-status{color:rgba(17,24,39,.6)}
         [].forEach.call(document.querySelectorAll("#tabbar button"), function (b) { b.classList.toggle("on", b.getAttribute("data-tab") === "more"); });
         window.scrollTo(0, 0);
       }
+      // whether the router ran or this fallback showed the screen, the fields come from the
+      // same account the settings card above them reads
+      if (window.LINKS832_RENDER_INFO) { try { window.LINKS832_RENDER_INFO(); } catch (e) {} }
     }
     // a plain My-info visit only shows the screen; the timed jump exists for the password and
     // delete rows, so it is not even scheduled unless one of those was the reason for the visit
@@ -3830,6 +3839,8 @@ html[data-theme="light"] .l832-status{color:rgba(17,24,39,.6)}
 })();
 </script>
 
+<div class="shutter-stage" id="shut" aria-hidden="true"><div class="octagon-shell"><div class="octagon-frost"></div><svg class="octagon-svg" viewBox="0 0 364 340"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".45" stop-color="#ff5a6b"/><stop offset="1" stop-color="#ef233c" stop-opacity=".55"/></linearGradient></defs><polygon points="80,0 284,0 364,78 364,262 284,340 80,340 0,262 0,78"/></svg><div class="ignition-orb"></div></div></div>
+<script src="../shutter.js"></script>
 </body>
 </html>
 

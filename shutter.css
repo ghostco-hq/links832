@@ -1,0 +1,17 @@
+/* The octagon shutter stage, pinned to the viewport for the my-page exit.
+   Same rules and the same keyframes as the sign-in page's stage, which stays inline in
+   its own document because it is painted inside the card before first paint. */
+.shutter-stage{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;visibility:hidden;direction:ltr;contain:layout paint}
+.shutter-stage.is-running{opacity:1;visibility:visible}
+.shutter-stage.is-holding{opacity:1;visibility:visible}
+.is-holding .octagon-shell{animation:none;opacity:1;transform:scale(1)}
+.octagon-shell{position:absolute;inset:0;opacity:0;transform:scale(1.06);will-change:transform,opacity}
+.octagon-frost{position:absolute;inset:0;background:linear-gradient(145deg,#2b2429,#0e0b0d 42%,#08080a);clip-path:polygon(17% 0,83% 0,100% 15%,100% 85%,83% 100%,17% 100%,0 85%,0 15%);box-shadow:inset 0 0 60px rgba(239,35,60,.22)}
+.octagon-svg{position:absolute;inset:0;width:100%;height:100%}
+.octagon-svg polygon{fill:none;stroke:url(#sg);stroke-width:1.6}
+.ignition-orb{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.98) 0,rgba(255,110,128,.85) 22%,rgba(239,35,60,.55) 48%,rgba(155,11,29,.18) 66%,rgba(155,11,29,0) 74%);opacity:0;transform:scale(.25);will-change:transform,opacity}
+.is-running .octagon-shell{animation:shutIn .9s cubic-bezier(.16,1,.3,1) both}
+.is-running .ignition-orb{animation:shutOrb .9s cubic-bezier(.16,1,.3,1) both}
+@keyframes shutIn{0%{opacity:0;transform:scale(1.06)}29%,62%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.02)}}
+@keyframes shutOrb{0%{opacity:0;transform:scale(.2)}34%{opacity:1;transform:scale(1)}46%{opacity:1;transform:scale(1.32)}100%{opacity:0;transform:scale(2.1)}}
+@media (prefers-reduced-motion:reduce){.shutter-stage{display:none}}

@@ -1,0 +1,880 @@
+@font-face{font-family:"Links Almarai";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/almarai-400.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFF;}
+@font-face{font-family:"Links Almarai";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/almarai-700.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFF;}
+@font-face{font-family:"Links Amiri";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/amiri-400.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFF;}
+@font-face{font-family:"Links Amiri";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/amiri-700.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFF;}
+@font-face{font-family:"Links Cairo";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/cairo-400.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFF;}
+@font-face{font-family:"Links Cairo";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/cairo-700.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFF;}
+@font-face{font-family:"Links Reem Kufi";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/reemkufi-400.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFF;}
+@font-face{font-family:"Links Reem Kufi";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/reemkufi-700.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFF;}
+@font-face{font-family:"Links Tajawal";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/tajawal-400.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFF;}
+@font-face{font-family:"Links Tajawal";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/tajawal-700.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFF;}
+
+/* ---------- the owner's font choice (all SIL OFL, self-hosted) ---------- */
+html[data-font="cairo"] body, html[data-font="cairo"] .link__label, html[data-font="cairo"] .link__sub,
+html[data-font="cairo"] .profile__name, html[data-font="cairo"] .profile__tagline, html[data-font="cairo"] .profile__followers,
+html[data-font="cairo"] .profile__handle { font-family: "Links Cairo", "Noto Sans Arabic", system-ui, sans-serif; }
+html[data-font="tajawal"] body, html[data-font="tajawal"] .link__label, html[data-font="tajawal"] .link__sub,
+html[data-font="tajawal"] .profile__name, html[data-font="tajawal"] .profile__tagline, html[data-font="tajawal"] .profile__followers,
+html[data-font="tajawal"] .profile__handle { font-family: "Links Tajawal", "Noto Sans Arabic", system-ui, sans-serif; }
+html[data-font="almarai"] body, html[data-font="almarai"] .link__label, html[data-font="almarai"] .link__sub,
+html[data-font="almarai"] .profile__name, html[data-font="almarai"] .profile__tagline, html[data-font="almarai"] .profile__followers,
+html[data-font="almarai"] .profile__handle { font-family: "Links Almarai", "Noto Sans Arabic", system-ui, sans-serif; }
+html[data-font="amiri"] body, html[data-font="amiri"] .link__label, html[data-font="amiri"] .link__sub,
+html[data-font="amiri"] .profile__name, html[data-font="amiri"] .profile__tagline, html[data-font="amiri"] .profile__followers,
+html[data-font="amiri"] .profile__handle { font-family: "Links Amiri", "Noto Naskh Arabic", serif; }
+html[data-font="reem"] body, html[data-font="reem"] .link__label, html[data-font="reem"] .link__sub,
+html[data-font="reem"] .profile__name, html[data-font="reem"] .profile__tagline, html[data-font="reem"] .profile__followers,
+html[data-font="reem"] .profile__handle { font-family: "Links Reem Kufi", "Noto Kufi Arabic", sans-serif; }
+/* Links832 links page — liquid glass on video
+   background media: public/media/bg.mp4 + bg-poster.jpg
+   all content comes from data.json through build.mjs */
+
+@font-face {
+  font-family: "Kufi";
+  src: url("fonts/reemkufi-400.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Kufi";
+  src: url("fonts/reemkufi-700.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SansAr";
+  src: url("fonts/sans-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SansAr";
+  src: url("fonts/sans-400.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "NameSans";
+  src: url("fonts/name-900.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "NameSans";
+  src: url("fonts/name-900.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+
+:root {
+  --ink: #f5f8fc;
+  --muted: rgba(226, 236, 248, 0.7);
+  --muted-2: rgba(226, 236, 248, 0.48);
+  --cyan: 110, 231, 255;
+  --violet: 167, 139, 250;
+  --pink: 255, 158, 205;
+  --red: 232, 28, 42;
+  --red-deep: 150, 12, 22;
+  --px: 0;
+  --py: 0;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  min-height: 100dvh;
+  background: #05070c;
+  color: var(--ink);
+  font-family: "SansAr", "Noto Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+.sr {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- background layer ---------- */
+
+.bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: #05070c; }
+
+/* the first frame of the video: paints immediately, the video fades in over it.
+   Only when the design actually asks for a video - a colour background used to
+   show this stock frame anyway, so liquid-glass always looked like the demo clip. */
+.bg__base {
+  position: absolute;
+  inset: 0;
+  background: #05070c;
+}
+html[data-bgtype="video"] .bg__base {
+  background: #05070c url("media/bg-poster.jpg") center / cover no-repeat;
+}
+
+.bg__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.bg__video.is-on { opacity: 1; }
+
+.bg__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(4, 6, 12, 0.8) 0%, rgba(4, 6, 12, 0.64) 28%, rgba(4, 6, 12, 0.76) 52%, rgba(4, 6, 12, 0.94) 100%),
+    radial-gradient(110% 62% at 50% 34%, rgba(4, 6, 12, 0.08) 0%, rgba(3, 5, 10, 0.7) 100%);
+}
+
+.bg__grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.1;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='0.55'/></svg>");
+  background-size: 180px 180px;
+}
+
+
+
+
+/* ---------- page ---------- */
+
+.page {
+  position: relative;
+  z-index: 1;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(16px, env(safe-area-inset-top)) 0 max(16px, env(safe-area-inset-bottom));
+}
+
+.stage {
+  width: 100%;
+  max-width: 452px;
+  padding: clamp(8px, 2.4vh, 26px) 20px 54px;
+  perspective: 1100px;
+  transform-style: preserve-3d;
+}
+
+/* ---------- profile ---------- */
+
+.profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.avatar {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+  /* the avatar and the light around it never move, not on pointer, not on scroll */
+  transform: none;
+  transition: none;
+}
+
+.avatar__ring {
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 200deg,
+    rgba(var(--red), 0) 0deg,
+    rgba(var(--red), 0.85) 70deg,
+    rgba(255, 255, 255, 0.9) 120deg,
+    rgba(255, 255, 255, 0.75) 175deg,
+    rgba(var(--red), 0.8) 240deg,
+    rgba(var(--red), 0) 320deg
+  );
+  opacity: 0.55;
+  /* the ring and its light are a still frame: nothing rotates, nothing pulses */
+  animation: none;
+}
+
+.avatar__disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background-color: #10151d;
+  background:
+    linear-gradient(158deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.05) 48%, rgba(255, 255, 255, 0.13) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  backdrop-filter: blur(14px) saturate(170%);
+  -webkit-backdrop-filter: blur(14px) saturate(170%);
+  box-shadow:
+    0 20px 40px -16px rgba(0, 0, 0, 0.9),
+    inset 0 2px 9px rgba(255, 255, 255, 0.38),
+    inset 0 -14px 24px rgba(6, 10, 18, 0.45);
+}
+
+.avatar__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  border-radius: 50%;
+  background: #0b1220;
+}
+
+.avatar__mono {
+  font-family: "Kufi", sans-serif;
+  font-weight: 600;
+  font-size: 35px;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 2px 22px rgba(var(--cyan), 0.55);
+  transform: translateY(1px);
+}
+
+.avatar__spec {
+  position: absolute;
+  top: 9%;
+  inset-inline-start: 14%;
+  width: 44%;
+  height: 24%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0));
+  opacity: 0.3;
+  transform: rotate(-16deg);
+  pointer-events: none;
+}
+
+.profile__name {
+  margin: 0;
+  font-family: "NameSans", "Kufi", sans-serif;
+  font-weight: 900;
+  font-size: clamp(27px, 8.6vw, 35px);
+  line-height: 1.06;
+  letter-spacing: -0.012em;
+  background: linear-gradient(180deg, #ffffff 0%, #e2eeff 66%, #b9d2f2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.6));
+}
+
+.profile__id {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 7px 0 0;
+}
+
+.profile__handle {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: "SansAr", sans-serif;
+  font-weight: 500;
+  font-size: 13.5px;
+  letter-spacing: 0.04em;
+  color: rgba(226, 236, 248, 0.62);
+}
+
+.badge {
+  width: 15px;
+  height: 15px;
+  aspect-ratio: 1 / 1;
+  flex: 0 0 auto;
+  display: block;
+  overflow: visible;
+  shape-rendering: geometricPrecision;
+  filter: drop-shadow(0 2px 6px rgba(var(--red), 0.55));
+}
+.badge__disc { display: none; }
+html[data-badge-shape="circle"] .badge__seal { display: none; }
+html[data-badge-shape="circle"] .badge__disc { display: block; }
+
+.profile__tagline {
+  margin: 9px 0 0;
+  max-width: 30ch;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.profile__tagline span[aria-hidden] { margin-inline-start: 2px; }
+
+/* platform row */
+
+.socials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.social {
+  --tint: 255, 255, 255;
+  position: relative;
+  width: 42px;
+  height: 42px;
+  touch-action: manipulation;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background:
+    radial-gradient(60% 60% at 50% 30%, rgba(var(--tint), 0.34), rgba(var(--tint), 0) 72%),
+    linear-gradient(160deg, rgba(24, 32, 48, 0.78), rgba(12, 18, 30, 0.66));
+  box-shadow:
+    0 12px 24px -14px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.16s cubic-bezier(0.22, 0.8, 0.28, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.social svg { width: 19px; height: 19px; fill: #fff; }
+
+.social:hover,
+.social:focus-visible {
+  border-color: rgba(255, 255, 255, 0.34);
+  box-shadow:
+    0 16px 30px -14px rgba(0, 0, 0, 0.95),
+    0 0 24px -10px rgba(var(--tint), 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  outline: none;
+}
+
+/* a 46 px hit area around a 42 px circle: big enough for a thumb, still fits seven across */
+.social::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+}
+
+/* the tilt only exists while pressed, so the icons cost nothing the rest of the time */
+.social.is-press {
+  transform: rotateX(var(--sx, 0deg)) rotateY(var(--sy, 0deg)) scale(0.97);
+  transition-duration: 0.05s;
+  box-shadow: 0 6px 14px -10px rgba(0, 0, 0, 0.9), inset 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+.social:active { box-shadow: 0 6px 14px -10px rgba(0, 0, 0, 0.9), inset 0 2px 8px rgba(0, 0, 0, 0.35); }
+
+.profile__followers {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  color: rgba(226, 236, 248, 0.55);
+}
+
+/* ---------- link rows ---------- */
+
+.links {
+  display: grid;
+  gap: 10px;
+  margin-top: clamp(16px, 2.6vh, 24px);
+}
+
+.link {
+  --rx: 0deg;
+  --ry: 0deg;
+  --tint: 255, 255, 255;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 13px;
+  border-radius: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.17);
+  background:
+    radial-gradient(150px 90px at 12% 46%, rgba(var(--tint), 0.24), rgba(var(--tint), 0) 72%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 46%),
+    linear-gradient(155deg, rgba(22, 30, 46, 0.72) 0%, rgba(14, 20, 32, 0.62) 44%, rgba(10, 15, 25, 0.58) 100%);
+  box-shadow:
+    0 20px 40px -26px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+  touch-action: manipulation;
+  transform: rotateX(var(--rx)) rotateY(var(--ry)) translateZ(0);
+  transform-style: preserve-3d;
+  transition: transform 0.2s cubic-bezier(0.22, 0.8, 0.28, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    150px 100px at var(--mx, 22%) var(--my, -10%),
+    rgba(255, 255, 255, 0.28),
+    rgba(255, 255, 255, 0) 70%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline: 18px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.68), transparent);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.link:hover::before,
+.link:focus-visible::before,
+.link.is-lit::before { opacity: 1; }
+
+.link:hover,
+.link:focus-visible {
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow:
+    0 24px 46px -24px rgba(0, 0, 0, 0.95),
+    0 0 30px -12px rgba(var(--tint), 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.44),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.07);
+  outline: none;
+}
+
+.link:active {
+  transform: rotateX(var(--rx)) rotateY(var(--ry)) translateZ(2px) scale(0.985);
+
+  box-shadow:
+    0 8px 18px -14px rgba(0, 0, 0, 0.95),
+    inset 0 2px 10px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition-duration: 0.07s;
+}
+
+.link:active::before { opacity: 1; }
+
+/* circular logo on the leading (left) edge, text beside it */
+.link__icon {
+  order: 2;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(152deg, rgba(var(--tint), 0.46), rgba(var(--tint), 0.12) 72%);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -8px 14px rgba(0, 0, 0, 0.18),
+    0 10px 20px -12px rgba(var(--tint), 0.95);
+}
+
+.link__icon svg { width: 20px; height: 20px; fill: #fff; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45)); }
+
+/* his own picture for a row: same 40px circle, no tint, just the image */
+.link__icon--img {
+  background: #0d1219;
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 10px 20px -12px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+.link__icon--img img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 50%; }
+
+.link__text {
+  order: 1;
+  flex: 1;
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.link__label {
+  font-family: "Kufi", sans-serif;
+  font-weight: 500;
+  font-size: 15.5px;
+  line-height: 1.35;
+  color: #fff;
+}
+
+.link__sub {
+  font-size: 12px;
+  line-height: 1.45;
+  color: rgba(226, 236, 248, 0.52);
+}
+
+/* palette he asked for: black glass, white light, red accent.
+   The platform glyphs stay white so each one is still recognisable by shape. */
+.social[data-brand] { --tint: 255, 255, 255; }
+.link[data-brand] { --tint: var(--red); }
+
+/* LED frame: a red ring with a white-hot head running around the edge.
+   Only a rotating gradient inside a masked ring, so it costs one composited layer per row. */
+.link__led {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  padding: 1.4px;
+  overflow: hidden;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  background: rgba(var(--red), 0.34);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+}
+
+.link__led::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 220%;
+  aspect-ratio: 1 / 1;
+  background: conic-gradient(
+    from 0deg,
+    rgba(var(--red), 0) 0deg 232deg,
+    rgba(var(--red), 0.5) 286deg,
+    rgba(255, 255, 255, 0.95) 338deg,
+    rgba(var(--red), 0.6) 352deg,
+    rgba(var(--red), 0) 360deg
+  );
+  transform: translate(-50%, -50%) rotate(0deg);
+  animation: led-run 3.8s linear infinite;
+}
+
+.link.reveal:nth-child(even) .link__led::before { animation-duration: 4.6s; }
+
+@keyframes led-run {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* embedded (the owner screen's preview card): paint the real page on the first frame.
+   A screenshot of an iframe can land inside the 0.4s entrance and catch a black box. */
+html.is-embedded .reveal { opacity: 1; translate: 0 0; animation: none; }
+html.is-embedded .bg__video { transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .link__led::before { animation: none; transform: translate(-50%, -50%) rotate(210deg); }
+}
+
+/* ---------- the closing call to action ---------- */
+/* small, translucent, floating above the page rather than another full row */
+.stage .link.cta {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 100%;
+  margin: 18px auto 6px;
+  padding: 7px 13px;
+  min-height: 36px;
+  gap: 7px;
+  justify-content: center;
+  text-align: center;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.82);
+  color: #0b0b0c;
+  box-shadow: 0 12px 26px -16px rgba(0, 0, 0, 0.55), 0 2px 6px -3px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  backdrop-filter: blur(14px) saturate(1.1);
+}
+.stage .link.cta::before { display: none; }
+.stage .link.cta .link__led { display: none; }
+.stage .link.cta .link__text { flex: 0 1 auto; padding: 0; margin: 0; white-space: nowrap; align-items: center; }
+.stage .link.cta .link__label { font-weight: 700; font-size: 12.5px; letter-spacing: 0; color: #0b0b0c; }
+.stage .link.cta .link__icon { width: auto; height: 28px; flex: 0 0 auto; padding: 0; background: none; border: 0; box-shadow: none; display: flex; align-items: center; justify-content: center; }
+.stage .link.cta .link__icon--img img { width: auto; height: 28px; border-radius: 0; display: block; }
+.stage .link.cta:active { transform: translateY(1px) scale(0.995); }
+@media (prefers-reduced-motion: reduce) { .stage .link.cta:active { transform: none; } }
+
+/* ---------- toast ---------- */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  z-index: 5;
+  max-width: calc(100vw - 40px);
+  padding: 11px 17px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(12, 17, 27, 0.84);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  color: rgba(240, 246, 253, 0.9);
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+  opacity: 0;
+  transform: translate(-50%, 16px);
+  pointer-events: none;
+  transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+
+.toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- entrance ---------- */
+
+.reveal {
+  opacity: 0;
+  translate: 0 14px;
+  animation: rise 0.4s cubic-bezier(0.2, 0.7, 0.25, 1) forwards;
+  animation-delay: calc(var(--i, 0) * 22ms + 10ms);
+}
+
+/* translate, not transform: the entrance must not hold the transform property,
+   or it would override the press tilt for good */
+@keyframes rise { to { opacity: 1; translate: 0 0; } }
+
+/* ---------- responsive ---------- */
+
+/* tablet: same single column, wider and larger */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .stage { max-width: 600px; padding-inline: 26px; padding-bottom: 66px; }
+  .avatar { width: 104px; height: 104px; margin-bottom: 16px; }
+  .avatar__mono { font-size: 40px; }
+  .profile__name { font-size: clamp(32px, 5vw, 44px); }
+  .profile__handle { font-size: 14.5px; }
+  .profile__tagline { font-size: 15.5px; margin-top: 12px; }
+  .socials { gap: 10px; margin-top: 16px; }
+  .social { width: 48px; height: 48px; }
+  .social svg { width: 22px; height: 22px; }
+  .profile__followers { font-size: 14px; margin-top: 12px; }
+  .links { margin-top: 20px; gap: 11px; }
+  .link { padding: 13px 16px; border-radius: 24px; }
+  .link__icon { width: 46px; height: 46px; }
+  .link__icon svg { width: 22px; height: 22px; }
+  .link__label { font-size: 17px; }
+  .link__sub { font-size: 13px; }
+  .sound { width: 52px; height: 52px; right: 22px; bottom: 22px; }
+  .sound__icon { width: 23px; height: 23px; }
+}
+
+/* desktop: the same page, grown up. Rows, type, avatar and icons all step up with the
+   viewport so a wide screen shows a wide page, not a phone column in the middle of it. */
+@media (min-width: 1024px) {
+  .page { padding: 44px; }
+  .stage {
+    max-width: clamp(660px, 56vw, 900px);
+    padding: clamp(34px, 3vw, 54px) clamp(28px, 3vw, 52px);
+    padding-bottom: clamp(34px, 3vw, 54px);
+    border-radius: 38px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    background: linear-gradient(158deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.03) 55%, rgba(255, 255, 255, 0.05) 100%);
+    backdrop-filter: blur(26px) saturate(165%);
+    -webkit-backdrop-filter: blur(26px) saturate(165%);
+    box-shadow: 0 60px 110px -60px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+  .avatar { width: clamp(132px, 9vw, 168px); height: clamp(132px, 9vw, 168px); margin-bottom: 22px; }
+  .avatar__mono { font-size: clamp(52px, 4vw, 64px); }
+  .avatar::after { inset: -18px; }
+  .profile__name { font-size: clamp(38px, 3.4vw, 56px); }
+  .profile__handle { font-size: clamp(15px, 1.1vw, 18px); }
+  .badge { width: 17px; height: 17px; aspect-ratio: 1 / 1; }
+  .profile__tagline { font-size: clamp(16px, 1.2vw, 19px); margin-top: 14px; max-width: 34ch; }
+  .socials { gap: clamp(12px, 1vw, 16px); margin-top: 22px; }
+  .social { width: clamp(52px, 3.6vw, 62px); height: clamp(52px, 3.6vw, 62px); }
+  .social svg { width: clamp(23px, 1.6vw, 27px); height: clamp(23px, 1.6vw, 27px); }
+  .profile__followers { font-size: clamp(15px, 1.1vw, 18px); margin-top: 18px; }
+
+  .links { margin-top: clamp(24px, 2vw, 34px); gap: clamp(12px, 1vw, 16px); }
+  .link { padding: clamp(16px, 1.3vw, 22px) clamp(20px, 1.6vw, 26px); border-radius: 26px; min-height: clamp(82px, 6vw, 104px); }
+  .link__icon { width: clamp(50px, 3.6vw, 60px); height: clamp(50px, 3.6vw, 60px); }
+  .link__icon svg { width: clamp(24px, 1.8vw, 29px); height: clamp(24px, 1.8vw, 29px); }
+  .link__label { font-size: clamp(18px, 1.35vw, 23px); }
+  .link__sub { font-size: clamp(13.5px, 0.95vw, 16px); }
+  .link::after { inset-inline: 26px; }
+
+  .sound { width: clamp(54px, 3.8vw, 64px); height: clamp(54px, 3.8vw, 64px); right: 30px; bottom: 30px; }
+  .sound__icon { width: clamp(24px, 1.7vw, 28px); height: clamp(24px, 1.7vw, 28px); }
+  .toast { font-size: 15px; padding: 13px 20px; }
+}
+
+/* very wide: keep the column readable but let everything grow a little more */
+@media (min-width: 1440px) {
+  .stage { max-width: 940px; }
+  .link__label { font-size: 24px; }
+  .link { min-height: 108px; }
+}
+
+/* ---------- appearance, language and the page-level switches ---------- */
+
+html[data-social="off"] .socials { display: none; }
+html[data-followers="off"] .profile__followers { display: none; }
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after { animation: none !important; transition: none !important; }
+html[data-motion="off"] .bg__video { opacity: 1; }
+
+html[data-appearance="light"] .bg__scrim {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.78) 34%, rgba(255, 255, 255, 0.86) 62%, rgba(255, 255, 255, 0.95) 100%);
+}
+html[data-appearance="light"] .stage { background: rgba(255, 255, 255, 0.6); border-color: rgba(0, 0, 0, 0.08); }
+html[data-appearance="light"] .link,
+html[data-appearance="light"] .social,
+html[data-appearance="light"] .avatar__disc { background: rgba(255, 255, 255, 0.74); border-color: rgba(0, 0, 0, 0.1); }
+html[data-appearance="light"] .link__sub,
+html[data-appearance="light"] .profile__followers { color: rgba(20, 24, 31, 0.62); }
+html[data-appearance="light"] .social svg { fill: #14181f; }
+html[data-appearance="light"] .link__led { opacity: 0.5; }
+
+@media (prefers-color-scheme: light) {
+  html[data-appearance="auto"] .bg__scrim {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.78) 34%, rgba(255, 255, 255, 0.86) 62%, rgba(255, 255, 255, 0.95) 100%);
+  }
+  html[data-appearance="auto"] .stage { background: rgba(255, 255, 255, 0.6); border-color: rgba(0, 0, 0, 0.08); }
+  html[data-appearance="auto"] .link,
+  html[data-appearance="auto"] .social,
+  html[data-appearance="auto"] .avatar__disc { background: rgba(255, 255, 255, 0.74); border-color: rgba(0, 0, 0, 0.1); }
+  html[data-appearance="auto"] .link__sub { color: rgba(20, 24, 31, 0.62); }
+  html[data-appearance="auto"] .social svg { fill: #14181f; }
+}
+
+@media (max-height: 800px) and (max-width: 767px) {
+  .stage { padding-bottom: 46px; }
+  .avatar { width: 70px; height: 70px; margin-bottom: 8px; }
+  .avatar__mono { font-size: 27px; }
+  .profile__name { font-size: clamp(24px, 7.8vw, 31px); }
+  .profile__tagline { margin-top: 7px; font-size: 13px; }
+  .socials { margin-top: 8px; gap: 6px; }
+  .social { width: 40px; height: 40px; }
+  .social::after { inset: -2px; }
+  .social svg { width: 18px; height: 18px; }
+  .profile__followers { margin-top: 6px; font-size: 12px; }
+  .links { gap: 7px; margin-top: 10px; }
+  .link { padding: 7px 12px; }
+  .link__icon { width: 36px; height: 36px; }
+  .link__label { font-size: 14.5px; }
+}
+
+@supports not ((backdrop-filter: blur(4px)) or (-webkit-backdrop-filter: blur(4px))) {
+  .link, .social, .avatar__disc, .toast { background: rgba(15, 21, 33, 0.8); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; animation: none; }
+  .avatar__ring { animation: none; }
+  .link, .link::before, .social, .avatar { transition: none; }
+}
+
+/* ---------- sound toggle ---------- */
+
+.sound {
+  position: fixed;
+  right: 14px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 4;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: linear-gradient(158deg, rgba(30, 40, 58, 0.86), rgba(14, 20, 32, 0.8));
+  box-shadow: 0 14px 28px -16px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  color: #fff;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.18s ease, background 0.25s ease, box-shadow 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sound:active { transform: scale(0.92); }
+
+.sound__icon { width: 21px; height: 21px; grid-area: 1 / 1; transition: opacity 0.2s ease, transform 0.2s ease; }
+
+.sound[data-state="muted"] .sound__on { opacity: 0; transform: scale(0.8); }
+.sound[data-state="muted"] .sound__off { opacity: 1; }
+.sound[data-state="on"] .sound__off { opacity: 0; transform: scale(0.8); }
+.sound[data-state="on"] .sound__on { opacity: 1; }
+
+/* the language control: the same object as the sound button, opposite corner */
+.langsheet {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: flex-end;
+  background: rgba(4, 7, 12, 0.55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.langsheet[hidden] { display: none; }
+.langsheet__box {
+  width: 100%;
+  max-height: 78vh;
+  overflow: auto;
+  padding: 14px 14px calc(18px + env(safe-area-inset-bottom));
+  border-radius: 22px 22px 0 0;
+  background: #0b1018;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f2f5fa;
+  font-family: inherit;
+}
+.langsheet__title { margin: 0 0 10px; font-size: 14px; font-weight: 800; }
+.langsheet__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 13px 4px;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: inherit;
+  font: inherit;
+  font-size: 14.5px;
+  text-align: start;
+  cursor: pointer;
+}
+.langsheet__row[aria-pressed="true"] { font-weight: 800; color: rgb(var(--red)); }
+.langsheet__row small { opacity: 0.55; font-size: 12px; }
+
+.sound[data-state="on"] {
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow:
+    0 16px 30px -14px rgba(0, 0, 0, 0.95),
+    0 0 24px -8px rgba(110, 231, 255, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+@supports not ((backdrop-filter: blur(4px)) or (-webkit-backdrop-filter: blur(4px))) {
+  .sound { background: rgba(15, 21, 33, 0.82); }
+}
+
+/* the card's intro animation animates filter, and an animated filter flattens the card's
+   children, which disables backface-visibility and shows the back face mirrored mid-turn.
+   The turn matters more than the blur-in, so the filter is off. */
+.lg-card{filter:none!important}

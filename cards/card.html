@@ -1,0 +1,170 @@
+<!-- ============================================================
+     LINKS832 — LIQUID GLASS AUTH SURFACE  (card.html)
+     Replaces the old auth card block on the landing.
+     Works with zero JavaScript modules: glass.css + glass.js are
+     enough. glass-react.html upgrades the same markup to React +
+     Framer Motion when its CDN imports resolve.
+     Hooks the landing script still looks for, kept on purpose:
+     #doLogin #inEmail #inPass #doSignup #upName #upEmail #upPass
+     #upPass2 #upDob #upSex #googleBtn #l832Forgot #msg #auth
+     ============================================================ -->
+<div class="lg-bg" aria-hidden="true">
+  <span class="lg-orb lg-orb--1"></span>
+  <span class="lg-orb lg-orb--2"></span>
+  <span class="lg-orb lg-orb--3"></span>
+  <span class="lg-ribbon lg-ribbon--1"></span>
+  <span class="lg-ribbon lg-ribbon--2"></span>
+  <span class="lg-ribbon lg-ribbon--3"></span>
+  <span class="lg-streak lg-streak--1"></span>
+  <span class="lg-streak lg-streak--2"></span>
+  <span class="lg-grain"></span>
+  <span class="lg-vignette"></span>
+</div>
+
+<div class="lg-hero">
+  <div class="lg-mark"><img src="/links832/brand/mark.png" alt="Links832" width="48" height="48" /></div>
+  <div class="lg-wordmark">Links832</div>
+  <div class="lg-kicker" data-lg-t="kicker">تسجيل الدخول</div>
+  <p class="lg-tag" data-lg-t="tag">روابطك. هويتك. مكان واحد.</p>
+</div>
+
+<div id="auth" class="lg-shell">
+  <div class="lg-halo" aria-hidden="true"></div>
+  <div id="lg-root">
+  <div class="lg-lang" id="lgLang" role="group" aria-label="اللغة">
+    <span class="lg-lang__thumb" id="lgThumb" aria-hidden="true"></span>
+    <button type="button" class="lg-lang__btn" data-lg-lang="ar" aria-pressed="true">ع</button>
+    <button type="button" class="lg-lang__btn" data-lg-lang="en" aria-pressed="false">EN</button>
+  </div>
+    <div class="lg-stage" id="lgStage">
+    <div class="lg-card" id="v7card">
+
+      <section class="lg-face lg-face--in" id="v7in" aria-label="تسجيل الدخول">
+        <div class="lg-face__glass" aria-hidden="true"></div>
+        <span class="lg-bracket lg-bracket--tl" aria-hidden="true"></span>
+        <span class="lg-bracket lg-bracket--br" aria-hidden="true"></span>
+        <h2 class="lg-h"><span data-lg-t="welcome1">أهلاً</span> <em data-lg-t="welcome2">رجوع</em></h2>
+        <p class="lg-sub" data-lg-t="welcomeSub">سجّل دخولك وافتح صفحتك وأرقامك.</p>
+
+        <label class="lg-label" for="inEmail" data-lg-t="email">الإيميل</label>
+        <div class="lg-field">
+          <span class="lg-field__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
+          <input id="inEmail" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" dir="ltr" />
+        </div>
+
+        <label class="lg-label" for="inPass" data-lg-t="pass">كلمة السر</label>
+        <div class="lg-field lg-field--pw">
+          <span class="lg-field__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+          <input id="inPass" type="password" autocomplete="current-password" placeholder="••••••••" dir="ltr" />
+          <button type="button" class="lg-eye" data-eye="inPass" aria-label="أظهر كلمة السر" aria-pressed="false">
+            <svg class="lg-eye__off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="lg-eye__on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.73 5.08a10.74 10.74 0 0 1 11.21 6.57 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-1.44 2.49"/><path d="M14.08 14.16a3 3 0 0 1-4.24-4.24"/><path d="M17.48 17.5a10.75 10.75 0 0 1-15.42-5.15 1 1 0 0 1 0-.7 10.75 10.75 0 0 1 4.45-5.14"/><path d="m2 2 20 20"/></svg>
+          </button>
+        </div>
+
+        <div class="lg-row">
+          <label class="lg-check"><input type="checkbox" id="inRemember" checked /><span data-lg-t="remember">تذكرني</span></label>
+          <button type="button" class="lg-forgot" id="l832Forgot" data-lg-t="forgot">نسيت كلمة السر؟</button>
+        </div>
+
+        <p class="lg-formmsg" id="msg" role="status" aria-live="polite"></p>
+        <button type="button" class="lg-cta" id="doLogin">
+          <span class="lg-cta__label"><span data-lg-t="signin">دخول</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lg-arrow"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          <span class="lg-spin" aria-hidden="true"><i></i></span>
+        </button>
+
+        <div class="lg-or"><span data-lg-t="or">أو</span></div>
+
+        <button type="button" class="lg-google" id="googleBtn">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.6 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.2 17.6 9.5 24 9.5Z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-2.8-.4-4.1H24v8.4h12.5c-.3 2.1-1.6 5.2-4.6 7.3l7.6 5.9c4.5-4.2 6.6-10.3 6.6-17.5Z"/><path fill="#FBBC05" d="M10.4 28.7A14.6 14.6 0 0 1 9.6 24c0-1.6.3-3.2.8-4.7l-7.8-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.8-6.1Z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.9l-7.6-5.9c-2 1.4-4.7 2.4-8.3 2.4-6.4 0-11.7-3.7-13.6-9.8l-7.8 6.1C6.5 42.6 14.6 48 24 48Z"/></svg>
+          <span data-lg-t="google">المتابعة بحساب جوجل</span>
+        </button>
+
+        <p class="lg-switch"><span data-lg-t="noAccount">ما عندك حساب؟</span> <button type="button" class="lg-link" data-tab="up" data-lg-t="create">أنشئ حساب</button></p>
+      </section>
+
+      <section class="lg-face lg-face--up" id="v7up" aria-label="حساب جديد">
+        <div class="lg-face__glass" aria-hidden="true"></div>
+        <span class="lg-bracket lg-bracket--tl" aria-hidden="true"></span>
+        <span class="lg-bracket lg-bracket--br" aria-hidden="true"></span>
+        <h2 class="lg-h"><span data-lg-t="regTitle1">أنشئ</span> <em data-lg-t="regTitle2">حسابك</em></h2>
+        <p class="lg-sub" data-lg-t="regSub">اسمك وإيميلك وكلمة سر، وبعدها بتصير جوّا.</p>
+
+        <label class="lg-label" for="upName" data-lg-t="name">اسمك</label>
+        <div class="lg-field">
+          <span class="lg-field__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg></span>
+          <input id="upName" type="text" autocomplete="name" maxlength="40" placeholder="اسمك الكامل" />
+        </div>
+
+        <label class="lg-label" for="upEmail" data-lg-t="email">الإيميل</label>
+        <div class="lg-field">
+          <span class="lg-field__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
+          <input id="upEmail" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" dir="ltr" />
+        </div>
+
+        <label class="lg-label" for="upPass" data-lg-t="passNew">كلمة السر (٨ أحرف على الأقل)</label>
+        <div class="lg-field lg-field--pw">
+          <span class="lg-field__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+          <input id="upPass" type="password" autocomplete="new-password" placeholder="••••••••" dir="ltr" />
+          <button type="button" class="lg-eye" data-eye="upPass" aria-label="أظهر كلمة السر" aria-pressed="false">
+            <svg class="lg-eye__off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="lg-eye__on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.73 5.08a10.74 10.74 0 0 1 11.21 6.57 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-1.44 2.49"/><path d="M14.08 14.16a3 3 0 0 1-4.24-4.24"/><path d="M17.48 17.5a10.75 10.75 0 0 1-15.42-5.15 1 1 0 0 1 0-.7 10.75 10.75 0 0 1 4.45-5.14"/><path d="m2 2 20 20"/></svg>
+          </button>
+        </div>
+
+        <label class="lg-label" for="upPass2" data-lg-t="pass2">أعد كلمة السر</label>
+        <div class="lg-field lg-field--pw">
+          <span class="lg-field__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+          <input id="upPass2" type="password" autocomplete="new-password" placeholder="••••••••" dir="ltr" />
+          <button type="button" class="lg-eye" data-eye="upPass2" aria-label="أظهر كلمة السر" aria-pressed="false">
+            <svg class="lg-eye__off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="lg-eye__on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.73 5.08a10.74 10.74 0 0 1 11.21 6.57 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-1.44 2.49"/><path d="M14.08 14.16a3 3 0 0 1-4.24-4.24"/><path d="M17.48 17.5a10.75 10.75 0 0 1-15.42-5.15 1 1 0 0 1 0-.7 10.75 10.75 0 0 1 4.45-5.14"/><path d="m2 2 20 20"/></svg>
+          </button>
+        </div>
+
+        <div class="lg-two">
+          <div>
+            <label class="lg-label" for="upDob" data-lg-t="dob">تاريخ الميلاد</label>
+            <div class="lg-field lg-field--date" id="dobWrap">
+              <button type="button" class="lg-field__ico lg-date__pick" id="dobPick" aria-label="افتح التقويم" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg></button>
+              <input id="upDob" type="text" inputmode="numeric" autocomplete="bday" dir="ltr" placeholder="DD/MM/YYYY" maxlength="10" />
+              <input id="upDobNative" class="lg-date__native" type="date" tabindex="-1" aria-hidden="true" />
+            </div>
+          </div>
+          <div>
+            <label class="lg-label" for="upSex" data-lg-t="sex">الجنس</label>
+            <div class="lg-field lg-field--sel">
+              <select id="upSex">
+                <option value="" data-lg-t="sexPick">اختار</option>
+                <option value="m" data-lg-t="male">ذكر</option>
+                <option value="f" data-lg-t="female">أنثى</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <p class="lg-formmsg" id="msgUp" role="status" aria-live="polite"></p>
+        <button type="button" class="lg-cta" id="doSignup">
+          <span class="lg-cta__label"><span data-lg-t="createBtn">أنشئ حسابي</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lg-arrow"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          <span class="lg-spin" aria-hidden="true"><i></i></span>
+        </button>
+
+        <div class="lg-or"><span data-lg-t="or">أو</span></div>
+
+        <button type="button" class="lg-google" data-google="1">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.6 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.2 17.6 9.5 24 9.5Z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-2.8-.4-4.1H24v8.4h12.5c-.3 2.1-1.6 5.2-4.6 7.3l7.6 5.9c4.5-4.2 6.6-10.3 6.6-17.5Z"/><path fill="#FBBC05" d="M10.4 28.7A14.6 14.6 0 0 1 9.6 24c0-1.6.3-3.2.8-4.7l-7.8-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.8-6.1Z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.9l-7.6-5.9c-2 1.4-4.7 2.4-8.3 2.4-6.4 0-11.7-3.7-13.6-9.8l-7.8 6.1C6.5 42.6 14.6 48 24 48Z"/></svg>
+          <span data-lg-t="google">المتابعة بحساب جوجل</span>
+        </button>
+
+        <p class="lg-switch"><span data-lg-t="haveAccount">عندك حساب؟</span> <button type="button" class="lg-link" data-tab="in" data-lg-t="login">سجّل دخول</button></p>
+      </section>
+
+      <!-- legacy landing script compatibility: it binds listeners to these two ids at
+           parse time and reads them on every keystroke in #upName. Hidden, never shown,
+           and removable once patch-landing.py drops the old slug block. -->
+      <input type="hidden" id="upSlug" value="" />
+      <span id="slugEcho" hidden></span>
+    </div>
+    </div>
+  </div>
+</div>

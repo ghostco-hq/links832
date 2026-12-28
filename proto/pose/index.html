@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;padding:0;background:#0b0b0c;overflow:hidden;width:100vw;height:100vh}
+iframe{width:390px;height:844px;border:0;transform-origin:top left;position:absolute;left:0;top:0}
+</style></head><body>
+<iframe id="f" src="/proto/pastel/"></iframe>
+<script>
+const q=new URLSearchParams(location.search), theme=q.get("t")||"pastel", pose=q.get("p")||"idle", Z=+(q.get("z")||8);
+const f=document.getElementById("f");
+f.src="/proto/"+theme+"/";
+f.addEventListener("load",()=>{setTimeout(()=>{
+  const d=f.contentDocument, w=f.contentWindow;
+  const m=d.querySelector(".mascot"), links=d.querySelector(".links"), stage=m.parentElement;
+  const rows=[...links.querySelectorAll(".link")], SIZE=64;
+  const s=stage.getBoundingClientRect();
+  const first=rows[0].getBoundingClientRect(), row=rows[2].getBoundingClientRect(), L=links.getBoundingClientRect();
+  m.style.transition="none"; m.querySelector(".mascot__bob").style.animation="none";
+  let x,y;
+  if(pose==="press"){ x=row.left-s.left+row.width/2-SIZE/2; y=row.top-s.top-SIZE-2; m.classList.add("is-hands"); }
+  else { x=L.left-s.left+L.width*0.35-SIZE/2; y=first.top-s.top-SIZE-4; m.classList.remove("is-hands"); }
+  m.style.setProperty("--mx",Math.round(x)+"px"); m.style.setProperty("--my",Math.round(y)+"px");
+  // frame the mascot plus the row edge under it, magnified Z times
+  const b=m.getBoundingClientRect(), sx=w.scrollX, sy=w.scrollY;
+  const left=b.left+sx, top=b.top+sy;
+  const tx=-(left-24)*Z, ty=-(top-10)*Z;
+  f.style.transform="translate("+tx+"px,"+ty+"px) scale("+Z+")";
+  document.title="ready";
+},900)});
+</script><div id="trialBar" style="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#e11d2e;color:#fff;font:700 12px/1.4 system-ui,sans-serif;text-align:center;padding:6px 10px;letter-spacing:0;pointer-events:none">نسخة تجريبية — ليست الموقع الرسمي</div>
+</body></html>

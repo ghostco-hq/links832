@@ -1,0 +1,1654 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#07080b" />
+<title>Links832 — صفحة وحدة لكل روابطك</title>
+<meta name="description" content="صفحة وحدة لكل روابطك، ورابط جاهز تحطه بالبايو، مع أرقام تقول لك من وين إجا الزوار." />
+<style>
+:root{--bg:#07080b;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.10);--fg:#f4f5f7;--dim:#9aa0ab;--red:#e11d2e;--red2:#ff4a5c}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:"Segoe UI",Roboto,"Noto Sans","DejaVu Sans",system-ui,"Noto Naskh Arabic",Arial,sans-serif;font-size:15px;line-height:1.6;-webkit-text-size-adjust:100%;font-feature-settings:"locl" 0}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(70% 45% at 100% 0%,rgba(225,29,46,.22),transparent 60%),radial-gradient(50% 35% at 0% 10%,rgba(255,255,255,.07),transparent 60%)}
+.wrap{max-width:520px;margin:0 auto;padding:26px 16px 50px}
+.brand{display:flex;align-items:center;gap:10px;justify-content:center;margin:10px 0 4px}
+.mark{width:42px;height:42px;border-radius:12px;object-fit:cover;display:block;box-shadow:0 8px 24px rgba(225,29,46,.35)}
+h1{font-size:26px;margin:10px 0 6px;text-align:center;letter-spacing:-.4px}
+.lede{color:var(--dim);text-align:center;margin:0 0 20px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;backdrop-filter:blur(8px)}
+.card h2{font-size:15px;margin:0 0 12px}
+label{display:block;font-size:12.5px;color:var(--dim);margin:10px 0 5px}
+input{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--fg);border-radius:12px;padding:12px;font-family:inherit;font-size:15px}
+input:focus{outline:none;border-color:rgba(225,29,46,.7)}
+.btn{width:100%;background:var(--red);border:1px solid var(--red);color:#fff;border-radius:12px;padding:13px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;margin-top:14px}
+.btn.gbtn{background:#fff;color:#111;border-color:#fff;font-weight:700;margin-top:0}
+.btn.ghost{background:rgba(255,255,255,.07);border-color:var(--line);color:var(--fg);font-weight:500}
+.btn:disabled{opacity:.6}
+.tabs{display:flex;gap:6px;margin:0 0 6px}
+.tabs button{flex:1;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--fg);border-radius:12px;padding:9px;font-family:inherit;font-size:13.5px;cursor:pointer}
+.tabs button.on{background:rgba(225,29,46,.2);border-color:rgba(225,29,46,.6)}
+.err{color:#ff8d99;font-size:13px;margin:10px 0 0;min-height:18px}
+.ok{color:#3ecf8e;font-size:13px;margin:10px 0 0}
+.hint{font-size:11.5px;color:var(--dim);margin:8px 0 0;line-height:1.7}
+.feat{display:grid;gap:8px;margin:18px 0 0}
+.feat div{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;color:var(--dim)}
+.feat b{color:var(--fg);font-weight:600}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--red);margin-top:8px;flex:0 0 auto}
+footer{text-align:center;color:var(--dim);font-size:11.5px;margin-top:22px}
+a{color:var(--fg)}
+.hidden{display:none!important}
+</style>
+<link rel="stylesheet" href="/links832/cards/glass.css" />
+<style>.lg-card{filter:none!important}.lg-face{will-change:auto!important}</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="brand"><img class="mark" src="/links832/brand/mark.png" alt="Links832" width="42" height="42" /></div>
+  <h1>Links832</h1>
+  <p class="lede">صفحة وحدة لكل روابطك على <bdi dir="ltr">ghostco-hq.github.io/links832</bdi>، ورابط جاهز تحطه بالبايو.</p>
+
+  <div class="feat">
+    <div><span class="dot"></span><span><b>صفحتك الخاصة</b> على <bdi dir="ltr">ghostco-hq.github.io/links832/</bdi><span style="color:#fff">اسمك</span> — مثال: <bdi dir="ltr">ghostco-hq.github.io/links832/hicazi832</bdi>. صورة، تعريف، وروابط مرتّبة.</span></div>
+    <div><span class="dot"></span><span><b>أرقامك</b>: زوار، نقرات، من وين إجوا، وأي رابط بينقر عليه أكتر.</span></div>
+    <div><span class="dot"></span><span><b>روابط حملات</b> لكل بوست، لتضبط أي منشور جاب الزوار.</span></div>
+  </div>
+
+  <div id="signedin" class="card hidden">
+    <h2>أنت داخل باسم <span id="whoami"></span></h2>
+    <button class="btn" id="goDash">افتح صفحتي وأرقامي</button>
+    <button class="btn ghost" id="signout">تسجيل خروج</button>
+  </div>
+
+  <!-- ============================================================
+     LINKS832 — LIQUID GLASS AUTH SURFACE  (card.html)
+     Replaces the old auth card block on the landing.
+     Works with zero JavaScript modules: glass.css + glass.js are
+     enough. glass-react.html upgrades the same markup to React +
+     Framer Motion when its CDN imports resolve.
+     Hooks the landing script still looks for, kept on purpose:
+     #doLogin #inEmail #inPass #doSignup #upName #upEmail #upPass
+     #upPass2 #upDob #upSex #googleBtn #l832Forgot #msg #auth
+     ============================================================ -->
+<div class="lg-bg" aria-hidden="true">
+  <span class="lg-orb lg-orb--1"></span>
+  <span class="lg-orb lg-orb--2"></span>
+  <span class="lg-orb lg-orb--3"></span>
+  <span class="lg-ribbon lg-ribbon--1"></span>
+  <span class="lg-ribbon lg-ribbon--2"></span>
+  <span class="lg-ribbon lg-ribbon--3"></span>
+  <span class="lg-streak lg-streak--1"></span>
+  <span class="lg-streak lg-streak--2"></span>
+  <span class="lg-grain"></span>
+  <span class="lg-vignette"></span>
+</div>
+
+<div class="lg-hero">
+  <div class="lg-mark"><img src="/links832/brand/mark.png" alt="Links832" width="48" height="48" /></div>
+  <div class="lg-wordmark">Links832</div>
+  <div class="lg-kicker" data-lg-t="kicker">تسجيل الدخول</div>
+  <p class="lg-tag" data-lg-t="tag">روابطك. هويتك. مكان واحد.</p>
+</div>
+
+<div id="auth" class="lg-shell">
+  <div class="lg-halo" aria-hidden="true"></div>
+  <div id="lg-root">
+  <div class="lg-lang" id="lgLang" role="group" aria-label="اللغة">
+    <span class="lg-lang__thumb" id="lgThumb" aria-hidden="true"></span>
+    <button type="button" class="lg-lang__btn" data-lg-lang="ar" aria-pressed="true">ع</button>
+    <button type="button" class="lg-lang__btn" data-lg-lang="en" aria-pressed="false">EN</button>
+  </div>
+    <div class="lg-stage" id="lgStage">
+    <div class="lg-card" id="v7card">
+
+      <section class="lg-face lg-face--in" id="v7in" aria-label="تسجيل الدخول">
+        <div class="lg-face__glass" aria-hidden="true"></div>
+        <span class="lg-bracket lg-bracket--tl" aria-hidden="true"></span>
+        <span class="lg-bracket lg-bracket--br" aria-hidden="true"></span>
+        <h2 class="lg-h"><span data-lg-t="welcome1">أهلاً</span> <em data-lg-t="welcome2">رجوع</em></h2>
+        <p class="lg-sub" data-lg-t="welcomeSub">سجّل دخولك وافتح صفحتك وأرقامك.</p>
+
+        <label class="lg-label" for="inEmail" data-lg-t="email">الإيميل</label>
+        <div class="lg-field">
+          <span class="lg-field__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
+          <input id="inEmail" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" dir="ltr" />
+        </div>
+
+        <label class="lg-label" for="inPass" data-lg-t="pass">كلمة السر</label>
+        <div class="lg-field lg-field--pw">
+          <span class="lg-field__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+          <input id="inPass" type="password" autocomplete="current-password" placeholder="••••••••" dir="ltr" />
+          <button type="button" class="lg-eye" data-eye="inPass" aria-label="أظهر كلمة السر" aria-pressed="false">
+            <svg class="lg-eye__off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="lg-eye__on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.73 5.08a10.74 10.74 0 0 1 11.21 6.57 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-1.44 2.49"/><path d="M14.08 14.16a3 3 0 0 1-4.24-4.24"/><path d="M17.48 17.5a10.75 10.75 0 0 1-15.42-5.15 1 1 0 0 1 0-.7 10.75 10.75 0 0 1 4.45-5.14"/><path d="m2 2 20 20"/></svg>
+          </button>
+        </div>
+
+        <div class="lg-row">
+          <label class="lg-check"><input type="checkbox" id="inRemember" checked /><span data-lg-t="remember">تذكرني</span></label>
+          <button type="button" class="lg-forgot" id="l832Forgot" data-lg-t="forgot">نسيت كلمة السر؟</button>
+        </div>
+
+        <p class="lg-formmsg" id="msg" role="status" aria-live="polite"></p>
+        <button type="button" class="lg-cta" id="doLogin">
+          <span class="lg-cta__label"><span data-lg-t="signin">دخول</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lg-arrow"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          <span class="lg-spin" aria-hidden="true"><i></i></span>
+        </button>
+
+        <div class="lg-or"><span data-lg-t="or">أو</span></div>
+
+        <button type="button" class="lg-google" id="googleBtn">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.6 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.2 17.6 9.5 24 9.5Z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-2.8-.4-4.1H24v8.4h12.5c-.3 2.1-1.6 5.2-4.6 7.3l7.6 5.9c4.5-4.2 6.6-10.3 6.6-17.5Z"/><path fill="#FBBC05" d="M10.4 28.7A14.6 14.6 0 0 1 9.6 24c0-1.6.3-3.2.8-4.7l-7.8-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.8-6.1Z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.9l-7.6-5.9c-2 1.4-4.7 2.4-8.3 2.4-6.4 0-11.7-3.7-13.6-9.8l-7.8 6.1C6.5 42.6 14.6 48 24 48Z"/></svg>
+          <span data-lg-t="google">المتابعة بحساب جوجل</span>
+        </button>
+
+        <p class="lg-switch"><span data-lg-t="noAccount">ما عندك حساب؟</span> <button type="button" class="lg-link" data-tab="up" data-lg-t="create">أنشئ حساب</button></p>
+      </section>
+
+      <section class="lg-face lg-face--up" id="v7up" aria-label="حساب جديد">
+        <div class="lg-face__glass" aria-hidden="true"></div>
+        <span class="lg-bracket lg-bracket--tl" aria-hidden="true"></span>
+        <span class="lg-bracket lg-bracket--br" aria-hidden="true"></span>
+        <h2 class="lg-h"><span data-lg-t="regTitle1">أنشئ</span> <em data-lg-t="regTitle2">حسابك</em></h2>
+        <p class="lg-sub" data-lg-t="regSub">اسمك وإيميلك وكلمة سر، وبعدها بتصير جوّا.</p>
+
+        <label class="lg-label" for="upName" data-lg-t="name">اسمك</label>
+        <div class="lg-field">
+          <span class="lg-field__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg></span>
+          <input id="upName" type="text" autocomplete="name" maxlength="40" placeholder="اسمك الكامل" />
+        </div>
+
+        <label class="lg-label" for="upEmail" data-lg-t="email">الإيميل</label>
+        <div class="lg-field">
+          <span class="lg-field__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
+          <input id="upEmail" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" dir="ltr" />
+        </div>
+
+        <label class="lg-label" for="upPass" data-lg-t="passNew">كلمة السر (٨ أحرف على الأقل)</label>
+        <div class="lg-field lg-field--pw">
+          <span class="lg-field__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+          <input id="upPass" type="password" autocomplete="new-password" placeholder="••••••••" dir="ltr" />
+          <button type="button" class="lg-eye" data-eye="upPass" aria-label="أظهر كلمة السر" aria-pressed="false">
+            <svg class="lg-eye__off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="lg-eye__on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.73 5.08a10.74 10.74 0 0 1 11.21 6.57 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-1.44 2.49"/><path d="M14.08 14.16a3 3 0 0 1-4.24-4.24"/><path d="M17.48 17.5a10.75 10.75 0 0 1-15.42-5.15 1 1 0 0 1 0-.7 10.75 10.75 0 0 1 4.45-5.14"/><path d="m2 2 20 20"/></svg>
+          </button>
+        </div>
+
+        <label class="lg-label" for="upPass2" data-lg-t="pass2">أعد كلمة السر</label>
+        <div class="lg-field lg-field--pw">
+          <span class="lg-field__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+          <input id="upPass2" type="password" autocomplete="new-password" placeholder="••••••••" dir="ltr" />
+          <button type="button" class="lg-eye" data-eye="upPass2" aria-label="أظهر كلمة السر" aria-pressed="false">
+            <svg class="lg-eye__off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="lg-eye__on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.73 5.08a10.74 10.74 0 0 1 11.21 6.57 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-1.44 2.49"/><path d="M14.08 14.16a3 3 0 0 1-4.24-4.24"/><path d="M17.48 17.5a10.75 10.75 0 0 1-15.42-5.15 1 1 0 0 1 0-.7 10.75 10.75 0 0 1 4.45-5.14"/><path d="m2 2 20 20"/></svg>
+          </button>
+        </div>
+
+        <div class="lg-two">
+          <div>
+            <label class="lg-label" for="upDob" data-lg-t="dob">تاريخ الميلاد</label>
+            <div class="lg-field lg-field--date" id="dobWrap">
+              <button type="button" class="lg-field__ico lg-date__pick" id="dobPick" aria-label="افتح التقويم" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg></button>
+              <input id="upDob" type="text" inputmode="numeric" autocomplete="bday" dir="ltr" placeholder="DD/MM/YYYY" maxlength="10" />
+              <input id="upDobNative" class="lg-date__native" type="date" tabindex="-1" aria-hidden="true" />
+            </div>
+          </div>
+          <div>
+            <label class="lg-label" for="upSex" data-lg-t="sex">الجنس</label>
+            <div class="lg-field lg-field--sel">
+              <select id="upSex">
+                <option value="" data-lg-t="sexPick">اختار</option>
+                <option value="m" data-lg-t="male">ذكر</option>
+                <option value="f" data-lg-t="female">أنثى</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <p class="lg-formmsg" id="msgUp" role="status" aria-live="polite"></p>
+        <button type="button" class="lg-cta" id="doSignup">
+          <span class="lg-cta__label"><span data-lg-t="createBtn">أنشئ حسابي</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lg-arrow"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          <span class="lg-spin" aria-hidden="true"><i></i></span>
+        </button>
+
+        <div class="lg-or"><span data-lg-t="or">أو</span></div>
+
+        <button type="button" class="lg-google" data-google="1">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.6 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.2 17.6 9.5 24 9.5Z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-2.8-.4-4.1H24v8.4h12.5c-.3 2.1-1.6 5.2-4.6 7.3l7.6 5.9c4.5-4.2 6.6-10.3 6.6-17.5Z"/><path fill="#FBBC05" d="M10.4 28.7A14.6 14.6 0 0 1 9.6 24c0-1.6.3-3.2.8-4.7l-7.8-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.8-6.1Z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.9l-7.6-5.9c-2 1.4-4.7 2.4-8.3 2.4-6.4 0-11.7-3.7-13.6-9.8l-7.8 6.1C6.5 42.6 14.6 48 24 48Z"/></svg>
+          <span data-lg-t="google">المتابعة بحساب جوجل</span>
+        </button>
+
+        <p class="lg-switch"><span data-lg-t="haveAccount">عندك حساب؟</span> <button type="button" class="lg-link" data-tab="in" data-lg-t="login">سجّل دخول</button></p>
+      </section>
+
+      <!-- legacy landing script compatibility: it binds listeners to these two ids at
+           parse time and reads them on every keystroke in #upName. Hidden, never shown,
+           and removable once patch-landing.py drops the old slug block. -->
+      <input type="hidden" id="upSlug" value="" />
+      <span id="slugEcho" hidden></span>
+    </div>
+    </div>
+  </div>
+</div>
+
+  <footer>Links832</footer>
+</div>
+
+<script>
+(function(){
+  var API = "https://dost-links-stats.hshshhjdjdj47.workers.dev";
+  var K = "dl_sess";
+  var $ = function(id){ return document.getElementById(id); };
+  function tok(){ try{ return localStorage.getItem(K)||""; }catch(e){ return ""; } }
+  function setTok(t){ try{ t? localStorage.setItem(K,t) : localStorage.removeItem(K); }catch(e){} }
+  function say(t, ok){ var m=$("msg"); m.textContent=t||""; m.className=ok?"ok":"err"; }
+  function post(path, body, withAuth){
+    var h = { "content-type":"application/json" };
+    if(withAuth && tok()) h.authorization = "Bearer "+tok();
+    return fetch(API+path, {method:"POST", headers:h, body:JSON.stringify(body||{})})
+      .then(function(r){ return r.json().then(function(j){ j.__status=r.status; return j; }); });
+  }
+
+  (function(){
+    var m=/(?:^#|&)s=([^&]+)/.exec(location.hash||"");
+    if(m){ try{ localStorage.setItem(K, decodeURIComponent(m[1])); }catch(e){}
+      try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){}
+      location.replace("/links832/me/"); return; }
+    var e=new URLSearchParams(location.search).get("e");
+    if(e){ say(decodeURIComponent(e)); }
+  })();
+
+  // already signed in?
+  if(tok()){
+    fetch(API+"/api/me",{headers:{authorization:"Bearer "+tok()}}).then(function(r){ return r.ok? r.json(): null; }).then(function(d){
+      if(!d){ setTok(""); return; }
+      $("auth").classList.add("hidden");
+      $("signedin").classList.remove("hidden");
+      $("whoami").textContent = (d.user && (d.user.name||d.user.email)) || "";
+      $("goDash").onclick = function(){ location.href = d.page ? "/links832/me/" : "/links832/me/?new=1"; };
+    });
+  }
+  $("signout").onclick = function(){ post("/api/auth/logout",{},true).then(function(){ setTok(""); location.reload(); }); };
+
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.onclick = function(){
+      document.querySelectorAll(".tabs button").forEach(function(x){ x.classList.remove("on"); });
+      b.classList.add("on");
+      var tab = b.getAttribute("data-tab");
+      $("tab-in").classList.toggle("hidden", tab!=="in");
+      $("tab-up").classList.toggle("hidden", tab!=="up");
+      say("");
+    };
+  });
+
+  $("googleBtn").onclick = function(){ location.href = API + "/auth/google"; };
+
+  $("doLogin").onclick = function(){
+    var email=$("inEmail").value.trim(), pass=$("inPass").value;
+    if(!email||!pass){ say("عبّي الإيميل وكلمة السر"); return; }
+    this.disabled=true; say("...");
+    var call = (window.L832SignIn ? window.L832SignIn(email, pass) : Promise.resolve({ok:false,error:"ما وصل بلوك الدخول"}));
+    call.then(function(r){
+      $("doLogin").disabled=false;
+      if(r && r.ok){ if(r.codeRequired) return; location.href="/links832/me/"; return; }
+      say((r && r.error) || "ما زبط الدخول");
+    }).catch(function(){ $("doLogin").disabled=false; say("ما في اتصال، جرّب كمان مرة"); });
+  };
+
+  var slugTouched=false;
+  $("upSlug").addEventListener("input",function(){
+    slugTouched=true;
+    var v=this.value.toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,30);
+    this.value=v; $("slugEcho").textContent = v || "اسمك";
+  });
+  $("upName").addEventListener("input",function(){
+    if(slugTouched) return;
+    var v=this.value.toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,30);
+    $("upSlug").value=v; $("slugEcho").textContent = v || "اسمك";
+  });
+
+  $("doSignup").onclick = function(){
+    var name=$("upName").value.trim(), email=$("upEmail").value.trim(),
+        pass=$("upPass").value, slug=$("upSlug").value.trim().toLowerCase(),
+        dob=$("upDob").value, sex=$("upSex").value;
+    if(!email||!pass||!slug){ say("عبّي الاسم والإيميل وكلمة السر والعنوان"); return; }
+    if(pass.length<8){ say("كلمة السر لازم ٨ أحرف على الأقل"); return; }
+    if(!dob){ say("اكتب تاريخ ميلادك"); return; }
+    if(!sex){ say("اختار ذكر أو أنثى"); return; }
+    this.disabled=true; say("...");
+    post("/api/auth/signup",{email:email,password:pass,name:name,dob:dob,sex:sex}).then(function(d){
+      if(!d.token){ $("doSignup").disabled=false; say(d.error||"ما زبط إنشاء الحساب"); return; }
+      setTok(d.token);
+      return post("/api/page/create",{slug:slug,name:name},true).then(function(p){
+        $("doSignup").disabled=false;
+        if(p.ok){ location.href="/links832/me/"; }
+        else { say(p.error||"ما زبط حجز العنوان"); }
+      });
+    }).catch(function(){ $("doSignup").disabled=false; say("ما في اتصال، جرّب كمان مرة"); });
+  };
+})();
+</script>
+<script>
+/* opened with #up: land on the signup tab, not the login tab */
+(function(){
+  function openSignup(){
+    if (location.hash !== "#up") return;
+    var b = document.querySelector('.tabs button[data-tab="up"]');
+    if (b) b.click();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", openSignup);
+  else openSignup();
+  window.addEventListener("hashchange", openSignup);
+})();
+</script>
+<!-- ============================================================
+     L832 OTP INPUT - six boxes, one digit each, Links832 glass surface.
+     Self-contained: one style block, one script block, no dependencies.
+
+     Use it wherever a code is typed (sign-in verify, password reset,
+     delete confirm):
+         var otp = L832Otp.mount(document.getElementById("slot"), {
+           lang: "ar",                  // or "en"
+           onComplete: function (code) { /* post it */ }
+         });
+         otp.fail();                    // back to the row, shake, red, keeps the digits
+         otp.value();                   // current digits
+         otp.clear();                   // empty it, drop any error
+         otp.focus();                   // focus, caret on the next empty box
+
+     Behaviour: one hidden input holds the whole code (so paste, SMS autofill
+     and one-time-code autofill all work), the boxes are painted from it.
+     Typing advances, backspace steps back, arrows/Home/End move, paste fills.
+
+     The sixth digit does not just restyle the row: the six boxes travel out of
+     the row into a 3 by 2 grid (FLIP: measure, transform, release), the red
+     connector draws itself between them in grid order while they travel, and
+     onComplete fires only after the grid has settled.
+     Removing a digit or failing returns them to the row with the same easing.
+     prefers-reduced-motion: no travel, the grid appears at once, the connector
+     fades in, and onComplete fires straight away.
+     ============================================================ -->
+<style>
+  /* L832 OTP — six boxes, one digit each, on the Links832 glass surface.
+     Colours come from the glass tokens; geometry and timing are untouched. */
+  .l832-otp{--red:#E51B32;--ink:#ffffff;--grey:#8D929C;--hair:rgba(255,255,255,.15);--fill:rgba(255,255,255,.05);--soft:rgba(255,255,255,.03);
+    --gap:7px;--w:44px;--h:54px;--dur:520ms;--ease:cubic-bezier(.2,.7,.25,1);
+    position:relative;direction:ltr;display:block;width:100%;max-width:100%;color:var(--ink)}
+  .l832-otp__stage{position:relative;width:100%;height:54px}
+  .l832-otp__row{position:relative;display:flex;direction:ltr;gap:var(--gap);justify-content:flex-start}
+  .l832-otp--ar .l832-otp__row{justify-content:flex-end}
+  .l832-otp--grid .l832-otp__row{display:grid;direction:ltr;grid-template-columns:repeat(3,var(--w));
+    grid-auto-rows:var(--h);gap:var(--gap);justify-content:center;width:100%}
+  .l832-otp__slot{position:relative;width:var(--w);height:var(--h);border-radius:14px;background:var(--fill);
+    border:1px solid var(--hair);box-sizing:border-box;display:flex;align-items:center;justify-content:center;
+    font-family:'Courier New',Courier,Menlo,Consolas,monospace;font-size:23px;color:var(--ink);line-height:1;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.1);
+    transition:box-shadow .18s ease,border-color .18s ease,background-color .18s ease;
+    will-change:transform;cursor:text}
+  .l832-otp__slot[data-on="1"]{border-color:rgba(255,255,255,.5);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.34),0 0 0 3px rgba(229,27,50,.18),0 0 22px -8px rgba(229,27,50,.95)}
+  .l832-otp__slot[data-bad="1"]{border-color:var(--red);
+    box-shadow:inset 0 0 0 1px var(--red),0 0 0 3px rgba(229,27,50,.16)}
+  .l832-otp--grid .l832-otp__slot{border-color:rgba(255,255,255,.38)}
+  .l832-otp__d{position:relative;z-index:3;display:inline-block}
+  .l832-otp__wire{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2;opacity:0}
+  .l832-otp--grid .l832-otp__wire{opacity:1}
+  .l832-otp__seg{position:absolute;left:0;top:0;height:2px;width:0;border-radius:2px;transform-origin:0 50%;will-change:transform;
+    background:linear-gradient(90deg,rgba(255,255,255,.85),rgba(229,27,50,.9));
+    box-shadow:0 0 10px rgba(229,27,50,.65)}
+  .l832-otp--shake .l832-otp__row{animation:l832shake .38s ease}
+  @keyframes l832shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}
+    60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+  .l832-otp__in{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;background:transparent;
+    font-size:16px;caret-color:transparent;cursor:text;z-index:4}
+  .l832-otp__timer{margin:10px 0 0;font-size:12px;line-height:1.6;color:var(--grey);text-align:start;
+    font-family:'Courier New',Courier,Menlo,Consolas,monospace;letter-spacing:.2px;display:none}
+  .l832-otp__timer[data-on="1"]{display:block}
+  .l832-otp__timer[data-low="1"]{color:#FF5A6B}
+  .l832-otp__timer bdi{unicode-bidi:isolate}
+  .l832-otp__again{margin-top:12px;padding:9px 14px;border-radius:11px;border:1px solid rgba(229,27,50,.5);
+    background:rgba(229,27,50,.14);color:#fff;font:inherit;font-size:13px;font-weight:700;display:none;
+    width:fit-content;margin-right:auto;cursor:pointer;transition:background-color .18s,border-color .18s}
+  .l832-otp__again:hover{background:rgba(229,27,50,.24);border-color:rgba(229,27,50,.7)}
+  .l832-otp--ar .l832-otp__again{margin-right:0;margin-left:auto}
+  .l832-otp--ar .l832-otp__err{text-align:right}
+  .l832-otp--en .l832-otp__err{text-align:left}
+  .l832-otp[data-dead="1"] .l832-otp__again{display:block}
+  .l832-otp[data-dead="1"] .l832-otp__slot{opacity:.42}
+  .l832-otp[data-dead="1"] .l832-otp__in{pointer-events:none}
+  .l832-otp__err{margin:12px 0 0;font-family:inherit;font-size:13px;line-height:1.7;color:#FF5A6B;
+    text-align:start;display:none}
+  .l832-otp[data-err="1"] .l832-otp__err{display:block}
+  @media (max-width:400px){
+    .l832-otp{--gap:6px;--w:40px;--h:50px}
+    .l832-otp__stage{height:50px}
+    .l832-otp__slot{font-size:20px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .l832-otp{--dur:1ms}
+    .l832-otp__stage{transition:none}
+    .l832-otp__slot{transition:none}
+  }
+</style>
+<script>
+(function () {
+  function cubicBezier(p1x, p1y, p2x, p2y) {
+    function cx(t) { return 3 * p1x * t * (1 - t) * (1 - t) + 3 * p2x * t * t * (1 - t) + t * t * t; }
+    function cy(t) { return 3 * p1y * t * (1 - t) * (1 - t) + 3 * p2y * t * t * (1 - t) + t * t * t; }
+    function dx(t) { return 3 * p1x * (1 - t) * (1 - t) + 6 * (p2x - p1x) * t * (1 - t) + 3 * (1 - p2x) * t * t; }
+    return function (x) {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      var t = x, i, e, d;
+      for (i = 0; i < 8; i++) {
+        e = cx(t) - x;
+        if (Math.abs(e) < 1e-5) break;
+        d = dx(t);
+        if (Math.abs(d) < 1e-6) break;
+        t -= e / d;
+      }
+      t = Math.max(0, Math.min(1, t));
+      return cy(t);
+    };
+  }
+
+  function mount(host, opts) {
+    opts = opts || {};
+    var len = opts.length || 6;
+    var lang = String(opts.lang || "ar").toLowerCase() === "en" ? "en" : "ar";
+    var DUR = 520;
+    var EASE = cubicBezier(0.2, 0.7, 0.25, 1);
+    var reduced = false;
+    try { reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { }
+
+    host.innerHTML = "";
+    host.className = "l832-otp " + (lang === "ar" ? "l832-otp--ar" : "l832-otp--en");
+    host.setAttribute("dir", "ltr");
+
+    var stage = document.createElement("div");
+    stage.className = "l832-otp__stage";
+    var row = document.createElement("div");
+    row.className = "l832-otp__row";
+    var wire = document.createElement("div");
+    wire.className = "l832-otp__wire";
+    wire.setAttribute("aria-hidden", "true");
+    var segs = [];
+    for (var k = 0; k < len - 1; k++) {
+      var trio = [];
+      for (var q3 = 0; q3 < 3; q3++) {
+        var sg = document.createElement("div");
+        sg.className = "l832-otp__seg";
+        wire.appendChild(sg);
+        trio.push(sg);
+      }
+      segs.push(trio);
+    }
+    var slots = [];
+    for (var i = 0; i < len; i++) {
+      var s = document.createElement("div");
+      s.className = "l832-otp__slot";
+      s.setAttribute("data-i", String(i));
+      var d = document.createElement("span");
+      d.className = "l832-otp__d";
+      s.appendChild(d);
+      row.appendChild(s);
+      slots.push(s);
+    }
+    stage.appendChild(wire);
+    stage.appendChild(row);
+
+    var input = document.createElement("input");
+    input.className = "l832-otp__in";
+    input.type = "text";
+    input.inputMode = "numeric";
+    input.autocomplete = "one-time-code";
+    input.setAttribute("autocapitalize", "off");
+    input.setAttribute("spellcheck", "false");
+    input.setAttribute("aria-label", lang === "en" ? "Verification code" : "كود التحقق");
+    var timer = document.createElement("p");
+    timer.className = "l832-otp__timer";
+    timer.setAttribute("dir", lang === "en" ? "ltr" : "rtl");
+    timer.setAttribute("aria-live", "off");
+    var again = document.createElement("button");
+    again.type = "button";
+    again.className = "l832-otp__again";
+    again.textContent = lang === "en" ? "Send a new code" : "أرسل كود جديد";
+    var err = document.createElement("p");
+    err.className = "l832-otp__err";
+    err.setAttribute("role", "status");
+    host.appendChild(stage);
+    host.appendChild(input);
+    host.appendChild(timer);
+    host.appendChild(again);
+    host.appendChild(err);
+
+    var digits = [];
+    var caret = 0;
+    var busy = false;
+    var errored = false;
+    var focused = false;
+    var mode = "row";
+    var deadline = 0;
+    var tick = null;
+    var onExpire = null;
+    var onResend = null;
+    var animating = false;
+    var gen = 0;
+    var ERR = lang === "en"
+      ? "That code isn't right. Check the email and try again."
+      : "الكود غير صحيح. تأكد من الإيميل وجرّب مرة ثانية.";
+
+    function clearError() {
+      errored = false;
+      host.removeAttribute("data-err");
+      err.textContent = "";
+      for (var i = 0; i < len; i++) slots[i].setAttribute("data-bad", "0");
+    }
+    function fmt(sec) {
+      var m = Math.floor(sec / 60), r = sec % 60;
+      return m + ":" + (r < 10 ? "0" : "") + r;
+    }
+    function stopTick() { if (tick) { clearInterval(tick); tick = null; } }
+    function renderTick() {
+      var left = Math.max(0, Math.round((deadline - Date.now()) / 1000));
+      if (left <= 0) {
+        stopTick();
+        host.setAttribute("data-dead", "1");
+        try { input.disabled = true; } catch (e) {}
+        timer.setAttribute("data-low", "1");
+        timer.textContent = lang === "en" ? "code expired" : "انتهى الكود";
+        if (onExpire) { try { onExpire(); } catch (e) {} }
+        return;
+      }
+      timer.setAttribute("data-low", left <= 30 ? "1" : "0");
+      timer.innerHTML = (lang === "en" ? "expires in " : "ينتهي بعد ") +
+        '<bdi dir="ltr">' + fmt(left) + "</bdi>";
+    }
+    function countdown(seconds, opts2) {
+      opts2 = opts2 || {};
+      stopTick();
+      host.removeAttribute("data-dead");
+      try { input.disabled = false; } catch (e) {}
+      onExpire = opts2.onExpire || null;
+      onResend = opts2.onResend || null;
+      if (opts2.resendLabel) again.textContent = opts2.resendLabel;
+      var secs = Math.max(0, Number(seconds) || 0);
+      deadline = Date.now() + secs * 1000;
+      timer.setAttribute("data-on", "1");
+      renderTick();
+      if (!host.hasAttribute("data-dead")) tick = setInterval(renderTick, 1000);
+      return secs;
+    }
+
+    function paint() {
+      for (var i = 0; i < len; i++) {
+        slots[i].querySelector(".l832-otp__d").textContent = digits[i] || "";
+        slots[i].setAttribute("data-on", i === caret && focused ? "1" : "0");
+      }
+    }
+    function focusAt(i) {
+      caret = Math.max(0, Math.min(len - 1, i));
+      try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
+      paint();
+    }
+
+    // --- geometry -------------------------------------------------------
+    function rects() {
+      var base = stage.getBoundingClientRect();
+      var out = [];
+      for (var i = 0; i < len; i++) {
+        var r = slots[i].getBoundingClientRect();
+        out.push({ l: r.left - base.left, t: r.top - base.top, w: r.width, h: r.height });
+      }
+      return out;
+    }
+    function gridHeight() {
+      var gap = parseFloat(getComputedStyle(row).rowGap || getComputedStyle(row).gap) || 8;
+      var h = slots[0].getBoundingClientRect().height || 56;
+      return h * 2 + gap;
+    }
+    function rowHeight() {
+      return slots[0].getBoundingClientRect().height || 56;
+    }
+    function segPoints(a, b) {
+      var acx = a.l + a.w / 2, acy = a.t + a.h / 2;
+      var bcx = b.l + b.w / 2, bcy = b.t + b.h / 2;
+      var dx = bcx - acx, dy = bcy - acy;
+      var t = Math.min(1, Math.abs(dy) / (a.h * 0.75));
+      var hA = { x: dx > 0 ? a.l + a.w : a.l, y: acy };
+      var hB = { x: dx > 0 ? b.l : b.l + b.w, y: bcy };
+      var vA = { x: acx, y: dy > 0 ? a.t + a.h : a.t };
+      var vB = { x: bcx, y: dy > 0 ? b.t : b.t + b.h };
+      return {
+        a: { x: hA.x + (vA.x - hA.x) * t, y: hA.y + (vA.y - hA.y) * t },
+        b: { x: hB.x + (vB.x - hB.x) * t, y: hB.y + (vB.y - hB.y) * t }
+      };
+    }
+    function putSeg(el, x1, y1, x2, y2) {
+      var dx = x2 - x1, dy = y2 - y1;
+      var len = Math.sqrt(dx * dx + dy * dy);
+      if (len < 0.6) { el.style.opacity = "0"; return; }
+      var ang = Math.atan2(dy, dx) * 180 / Math.PI;
+      el.style.width = len.toFixed(2) + "px";
+      el.style.transform = "translate(" + x1.toFixed(2) + "px," + (y1 - 1).toFixed(2) + "px) rotate(" +
+        ang.toFixed(2) + "deg)";
+      el.style.opacity = "1";
+    }
+    function drawWire(rs, q) {
+      var n = segs.length;
+      for (var i = 0; i < n; i++) {
+        var pt = segPoints(rs[i], rs[i + 1]);
+        // only the gap that crosses from one row to the next gets a line; between
+        // two boxes sitting in the same row the gap stays clean
+        var acy0 = rs[i].t + rs[i].h / 2, bcy0 = rs[i + 1].t + rs[i + 1].h / 2;
+        if (Math.abs(acy0 - bcy0) < rs[i].h * 0.5) {
+          for (var z = 0; z < 3; z++) segs[i][z].style.opacity = "0";
+          continue;
+        }
+        var midY = (pt.a.y + pt.b.y) / 2;
+        var local = Math.max(0, Math.min(1, q * n - i));
+        var trio = segs[i];
+        // the drawn portion of this gap, from a to b
+        var pieces = [
+          [pt.a.x, pt.a.y, pt.a.x, midY],
+          [pt.a.x, midY, pt.b.x, midY],
+          [pt.b.x, midY, pt.b.x, pt.b.y]
+        ];
+        var total = 0, lens = [];
+        for (var k = 0; k < 3; k++) {
+          var dx = pieces[k][2] - pieces[k][0], dy = pieces[k][3] - pieces[k][1];
+          var L = Math.sqrt(dx * dx + dy * dy);
+          lens.push(L); total += L;
+        }
+        var want = total * local, run = 0;
+        for (k = 0; k < 3; k++) {
+          var el = trio[k];
+          var take = Math.max(0, Math.min(lens[k], want - run));
+          run += lens[k];
+          if (lens[k] < 0.6 || take < 0.6) { el.style.opacity = "0"; continue; }
+          var f = take / lens[k];
+          putSeg(el, pieces[k][0], pieces[k][1],
+            pieces[k][0] + (pieces[k][2] - pieces[k][0]) * f,
+            pieces[k][1] + (pieces[k][3] - pieces[k][1]) * f);
+        }
+      }
+    }
+
+    // --- travel ---------------------------------------------------------
+    function travel(target, after) {
+      if (animating || mode === target) { if (after) after(); return; }
+      var from = rects();
+      var toGrid = target === "grid";
+      host.classList.toggle("l832-otp--grid", toGrid);
+      var to = rects();
+      var targetH = toGrid ? gridHeight() : rowHeight();
+      var fromH = stage.getBoundingClientRect().height || rowHeight();
+      stage.style.height = fromH + "px";
+      var off = [];
+      for (var i = 0; i < len; i++) {
+        off.push({ x: from[i].l - to[i].l, y: from[i].t - to[i].t });
+        slots[i].style.transform = "translate3d(" + off[i].x + "px," + off[i].y + "px,0)";
+      }
+      void row.offsetHeight;
+      var q0 = toGrid ? 0 : 1, q1 = toGrid ? 1 : 0;
+      if (reduced) {
+        for (i = 0; i < len; i++) slots[i].style.transform = "";
+        drawWire(to, q1);
+        mode = target;
+        if (after) setTimeout(after, 30);
+        return;
+      }
+      animating = true;
+      var myGen = ++gen;
+      var t0 = null;
+      var finished = false;
+      var timer = null;
+      // stagger so the six read as settling one after another, and give every box a
+      // vertical leg first and a horizontal leg second: the paths never cross.
+      var STAG = 0;   // all six move together: staggered starts made boxes overlap mid-flight
+      var SPAN = DUR;
+      var TOTAL = DUR + STAG * (len - 1);
+      function step(now) {
+        if (finished || myGen !== gen) { if (timer) { clearInterval(timer); timer = null; } return true; }
+        if (t0 === null) t0 = now;
+        var p = Math.min(1, (now - t0) / TOTAL);
+        var cur = [];
+        for (var j = 0; j < len; j++) {
+          var local = (now - t0 - j * STAG) / SPAN;
+          local = Math.max(0, Math.min(1, local));
+          var ey = EASE(Math.min(1, local / 0.6));
+          var ex = EASE(Math.max(0, Math.min(1, (local - 0.4) / 0.6)));
+          var ky = 1 - ey, kx = 1 - ex;
+          slots[j].style.transform = "translate3d(" + (off[j].x * kx).toFixed(2) + "px," + (off[j].y * ky).toFixed(2) + "px,0)";
+          cur.push({ l: to[j].l + off[j].x * kx, t: to[j].t + off[j].y * ky, w: to[j].w, h: to[j].h });
+        }
+        stage.style.height = (fromH + (targetH - fromH) * EASE(p)).toFixed(2) + "px";
+        var qp = Math.max(0, Math.min(1, (p - 0.08) / 0.92));
+        drawWire(cur, q0 + (q1 - q0) * qp);
+        if (p < 1) return false;
+        finished = true;
+        if (timer) { clearInterval(timer); timer = null; }
+        for (j = 0; j < len; j++) slots[j].style.transform = "";
+        stage.style.height = targetH + "px";
+        animating = false;
+        mode = target;
+        if (after) { var fn = after; after = null; try { fn(); } catch (e) {} }
+        return true;
+      }
+      function loop() {
+        if (finished || myGen !== gen) return;
+        requestAnimationFrame(function (now) {
+          if (step(now)) return;
+          loop();
+        });
+      }
+      // rAF pauses in a background tab and in some embedded webviews; this keeps
+      // the travel finishing (and onComplete firing) instead of freezing mid-way.
+      timer = setInterval(function () { step(performance.now()); }, 50);
+      loop();
+    }
+
+    function complete() {
+      if (busy || mode === "grid") return;
+      busy = true;
+      travel("grid", function () {
+        if (digits.length < len) { busy = false; travel("row"); return; }
+        if (reduced) { busy = false; if (opts.onComplete) opts.onComplete(digits.join("")); return; }
+        setTimeout(function () {
+          busy = false;
+          if (digits.length === len && opts.onComplete) opts.onComplete(digits.join(""));
+        }, 140);
+      });
+    }
+    function backToRow() {
+      if (mode === "grid" || animating) travel("row");
+      busy = false;
+    }
+    function take(text) {
+      var clean = String(text || "").replace(/\D/g, "").slice(0, len);
+      digits = clean.split("");
+      caret = Math.min(digits.length, len - 1);
+      paint();
+      if (digits.length === len) complete();
+      else backToRow();
+    }
+    function shake() {
+      host.classList.add("l832-otp--shake");
+      setTimeout(function () { host.classList.remove("l832-otp--shake"); }, 420);
+    }
+    function fail(msg) {
+      errored = true;
+      for (var i = 0; i < len; i++) slots[i].setAttribute("data-bad", "1");
+      err.textContent = msg || ERR;
+      host.setAttribute("data-err", "1");
+      focusAt(digits.length ? digits.length - 1 : 0);
+      busy = false;
+      if (mode === "grid" || animating) travel("row", shake);
+      else shake();
+    }
+
+    input.addEventListener("input", function () {
+      if (errored) {
+        var typed = String(input.value || "").slice(-1);
+        clearError();
+        digits = [];
+        caret = 0;
+        input.value = "";
+        take(typed);
+        input.value = digits.join("");
+        return;
+      }
+      take(input.value);
+      input.value = digits.join("");
+    });
+    input.addEventListener("paste", function (e) {
+      var t = (e.clipboardData || window.clipboardData);
+      if (!t) return;
+      e.preventDefault();
+      clearError();
+      take(t.getData("text"));
+      input.value = digits.join("");
+    });
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Backspace") {
+        e.preventDefault();
+        if (errored) clearError();
+        if (digits.length) digits.pop();
+        caret = Math.max(0, digits.length);
+        input.value = digits.join("");
+        paint();
+        if (digits.length < len) backToRow();
+      } else if (e.key === "ArrowLeft") { e.preventDefault(); focusAt(caret - 1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); focusAt(caret + 1); }
+      else if (e.key === "Home") { e.preventDefault(); focusAt(0); }
+      else if (e.key === "End") { e.preventDefault(); focusAt(digits.length ? digits.length - 1 : 0); }
+    });
+    input.addEventListener("focus", function () { focused = true; paint(); });
+    input.addEventListener("blur", function () { focused = false; paint(); });
+    again.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (onResend) { try { onResend(); } catch (err2) {} }
+    });
+    host.addEventListener("click", function (e) {
+      var x = e.clientX, hit = -1;
+      for (var i = 0; i < len; i++) {
+        var r = slots[i].getBoundingClientRect();
+        if (x >= r.left && x <= r.right) { hit = i; break; }
+      }
+      if (hit < 0) hit = Math.min(digits.length, len - 1);
+      focusAt(hit);
+    });
+
+    // keep the wire glued to the boxes if the viewport changes (rotation, keyboard)
+    window.addEventListener("resize", function () {
+      if (mode !== "grid" || animating) return;
+      drawWire(rects(), 1);
+      stage.style.height = gridHeight() + "px";
+    });
+
+    stage.style.height = "";
+    paint();
+    stage.style.height = rowHeight() + "px";
+
+    return {
+      value: function () { return digits.join(""); },
+      clear: function () {
+        clearError(); digits = []; caret = 0; input.value = "";
+        busy = false; paint(); backToRow();
+      },
+      fail: fail,
+      error: function (msg) { fail(msg); },
+      focus: function () { focusAt(Math.min(digits.length, len - 1)); },
+      // countdown from the server's expiry, in seconds remaining
+      countdown: countdown,
+      stopCountdown: function () { stopTick(); timer.removeAttribute("data-on"); host.removeAttribute("data-dead"); try { input.disabled = false; } catch (e) {} },
+      // test only: park the travel at a given progress (0 = row, 1 = settled grid)
+      debugAt: function (p) {
+        gen++; animating = false;
+        p = Math.max(0, Math.min(1, Number(p) || 0));
+        host.classList.remove("l832-otp--grid");
+        for (var z = 0; z < len; z++) slots[z].style.transform = "";
+        void row.offsetHeight;
+        var from = rects();
+        host.classList.add("l832-otp--grid");
+        void row.offsetHeight;
+        var to = rects();
+        var e = EASE(p), k = 1 - e;
+        for (var i = 0; i < len; i++) {
+          slots[i].style.transform = "translate3d(" + ((from[i].l - to[i].l) * k).toFixed(2) + "px," +
+            ((from[i].t - to[i].t) * k).toFixed(2) + "px,0)";
+        }
+        stage.style.transition = "none";
+        stage.style.height = (rowHeight() + (gridHeight() - rowHeight()) * e) + "px";
+        var cur = [];
+        for (i = 0; i < len; i++) cur.push({ l: to[i].l + (from[i].l - to[i].l) * k, t: to[i].t + (from[i].t - to[i].t) * k, w: to[i].w, h: to[i].h });
+        drawWire(cur, Math.max(0, Math.min(1, (p - 0.08) / 0.92)));
+        wire.style.opacity = "1";
+        mode = "grid";
+      }
+    };
+  }
+  window.L832Otp = { mount: mount };
+})();
+</script>
+<!-- ============================================================
+     SIGN-IN WITH A CODE  (glass card, six-box input, live countdown)
+     Needs the OTP component once in the page: paste the contents of
+     8-otp-component.html (its <style> and <script>) before this snippet.
+     Your existing sign-in form keeps its email and password fields and its
+     button; instead of posting to /api/auth/login itself, the button calls:
+         L832SignIn(email, password)
+     The code sheet appears after the password is accepted. On success the
+     token is written to localStorage dl_sess and the page reloads.
+     Nothing changes when the relay is off: the call returns {ok:true} straight away.
+     Paste at the end of <body>, after the panel script.
+     ============================================================ -->
+<script>
+(function () {
+  var API = "https://dost-links-stats.hshshhjdjdj47.workers.dev";
+  var K = "dl_sess";
+  var T = {
+    ar: {
+      title: "كود الدخول",
+      sub: "بعتنا كود من ست أرقام على إيميلك. اكتبه هون.",
+      resend: "أرسل كود جديد",
+      wrong: "الكود غلط",
+      offline: "ما في اتصال",
+      expired: "انتهى الكود",
+      maybe: "بعتنا الكود، بس ما قدرنا نتأكد إنه وصل. إذا ما وصلك، اطلب كود جديد."
+    },
+    en: {
+      title: "Sign-in code",
+      sub: "We sent a six-digit code to your email. Type it here.",
+      resend: "Send a new code",
+      wrong: "That code is wrong",
+      offline: "No connection",
+      expired: "Code expired",
+      maybe: "We sent the code but could not confirm delivery. If it does not arrive, ask for a new one."
+    }
+  };
+  function lang() { return (document.documentElement.lang || "ar").toLowerCase().indexOf("en") === 0 ? "en" : "ar"; }
+  function tok() { try { return localStorage.getItem(K) || ""; } catch (e) { return ""; } }
+  function post(path, body) {
+    return fetch(API + path, {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: "Bearer " + tok() },
+      body: JSON.stringify(body || {})
+    }).then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j || {} }; }, function () { return { status: r.status, body: {} }; }); });
+  }
+
+  // one white sheet, one six-box input, one countdown
+  function sheet(opts) {
+    var old = document.getElementById("l832code");
+    if (old) old.remove();
+    var L = T[opts.lang || lang()] || T.ar;
+    var wrap = document.createElement("div");
+    wrap.id = "l832code";
+    wrap.setAttribute("dir", (opts.lang || lang()) === "en" ? "ltr" : "rtl");
+    wrap.className = "l832-sheet";
+    wrap.innerHTML =
+      '<div class="l832-sheet__card">' +
+        '<h2 class="l832-sheet__title">' + L.title + '</h2>' +
+        '<p class="l832-sheet__sub">' + L.sub + '</p>' +
+        (opts.maybeDelivered ? '<p class="l832-sheet__warn">' + (L.maybe || "") + '</p>' : '') +
+        '<div id="l832codeSlot"></div>' +
+        '<p id="l832codeMsg" class="l832-sheet__msg"></p>' +
+        (opts.password ? '<input id="l832pwIn" type="password" autocomplete="new-password" placeholder="' + (opts.pwPlaceholder || "") + '" class="l832-sheet__input" />' : '') +
+        '<button id="l832codeGo" class="l832-sheet__cta" type="button">' + (opts.goLabel || "تأكيد") + '</button>' +
+        '<div class="l832-sheet__row">' +
+          '<button id="l832codeBack" class="l832-sheet__back" type="button">' + (opts.backLabel || "رجوع") + '</button>' +
+          '<button id="l832codeAgain" class="l832-sheet__again" type="button">' + L.resend + '</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(wrap);
+
+    var msg = wrap.querySelector("#l832codeMsg");
+    var go = wrap.querySelector("#l832codeGo");
+    var again = wrap.querySelector("#l832codeAgain");
+    var otp = window.L832Otp.mount(wrap.querySelector("#l832codeSlot"), {
+      lang: opts.lang || lang(),
+      onComplete: function (code) { submit(code); }
+    });
+    var busy = false;
+    function submit(code) {
+      if (busy) return;
+      var pw = opts.password ? wrap.querySelector("#l832pwIn").value : "";
+      if (opts.password && pw.length < 8) { msg.textContent = opts.pwShort || "كلمة السر لازم ٨ أحرف على الأقل"; otp.fail(); return; }
+      busy = true; go.disabled = true; msg.textContent = "";
+      opts.onCode(code, pw, function (err) {
+        busy = false; go.disabled = false;
+        msg.textContent = "";
+        otp.fail(err || L.wrong);          // keeps the countdown running
+      }, function () {
+        busy = false;
+        otp.stopCountdown();
+        wrap.remove();
+        if (opts.onDone) opts.onDone();
+      });
+    }
+    go.onclick = function () {
+      var v = otp.value();
+      if (!v || v.length < 6) { msg.textContent = opts.needCode || "اكتب الكود"; return; }
+      submit(v);
+    };
+    wrap.querySelector("#l832codeBack").onclick = function () { otp.stopCountdown(); wrap.remove(); };
+    again.onclick = function () {
+      msg.textContent = "";
+      again.style.display = "none";
+      go.disabled = true;
+      opts.onResend(function (res) {
+        go.disabled = false;
+        if (!res || !res.ok) { again.style.display = "block"; msg.textContent = (res && res.error) || L.offline; return; }
+        startTimer(res.expiresIn);
+      });
+    };
+    function startTimer(secs) {
+      var s = parseInt(secs, 10) || 180;
+      otp.countdown(s, {
+        resendLabel: L.resend,
+        onResend: function () { again.style.display = "block"; msg.textContent = L.expired; }
+      });
+    }
+    startTimer(opts.expiresIn);
+    setTimeout(function () { otp.focus(); }, 60);
+    return { close: function () { otp.stopCountdown(); wrap.remove(); } };
+  }
+
+
+  /* ---------- the sign-in challenge, in one place ----------
+     POST /api/auth/login            -> {codeRequired, ticket, expiresIn, maybeDelivered?} or {token}
+     POST /api/auth/login/verify     -> {token} | 400 الكود غلط | 400 ما في طلب معلّق | 400 انتهت صلاحية | 429 | 403
+     POST /api/auth/challenge/resend -> {ticket, expiresIn} | {wait, ticket, expiresIn} | 400 ما في طلب معلّق
+     Only /verify creates a session. A ticket is single use, and a resend replaces it.
+     Change the shape here, not at the call sites. */
+  var CH = {
+    verify: function (ticket, code) { return post("/api/auth/login/verify", { ticket: ticket, code: code }); },
+    resend: function (ticket) { return post("/api/auth/challenge/resend", { ticket: ticket }); },
+    open: function (ticket, expiresIn, opts) {
+      opts = opts || {};
+      var L = T[opts.lang || lang()] || T.ar;
+      var cur = { ticket: ticket };
+      return sheet({
+        expiresIn: expiresIn,
+        lang: opts.lang,
+        maybeDelivered: !!opts.maybeDelivered,
+        goLabel: opts.goLabel || "تأكيد الدخول",
+        onCode: function (code, _pw, fail, done) {
+          CH.verify(cur.ticket, code).then(function (v) {
+            var b = (v && v.body) || {};
+            if (b.token) {
+              try { localStorage.setItem(K, b.token); } catch (e) {}
+              done();
+              if (opts.onDone) opts.onDone(b);
+              else location.href = "/links832/me/";
+              return;
+            }
+            fail(b.error || L.wrong);
+          }).catch(function () { fail(L.offline); });
+        },
+        onResend: function (cb) {
+          CH.resend(cur.ticket).then(function (r) {
+            var b = (r && r.body) || {};
+            if (b.ticket) {
+              cur.ticket = b.ticket;
+              cb({ ok: true, expiresIn: b.wait || b.expiresIn });
+              return;
+            }
+            cb({ ok: false, error: b.error });
+          }).catch(function () { cb({ ok: false }); });
+        }
+      });
+    }
+  };
+  window.L832Challenge = CH;
+
+  window.L832SignIn = function (email, password) {
+    return post("/api/auth/login", { email: email, password: password }).then(function (r) {
+      if (r.body && r.body.token) {
+        try { localStorage.setItem(K, r.body.token); } catch (e) {}
+        return { ok: true };
+      }
+      if (r.body && r.body.codeRequired) {
+        if (!r.body.ticket) return { ok: false, error: (r.body && r.body.error) || "ما وصل طلب التأكيد" };
+        CH.open(r.body.ticket, r.body.expiresIn, {
+          goLabel: "تأكيد الدخول",
+          maybeDelivered: r.body.maybeDelivered === true
+        });
+        return { ok: true, codeRequired: true };
+      }
+      return { ok: false, error: (r.body && r.body.error) || "ما زبط الدخول" };
+    });
+  };
+})();
+</script>
+<!-- ============================================================
+     FORGOT PASSWORD  (glass card, six-box input, live countdown)
+     Needs the OTP component once in the page: paste the contents of
+     8-otp-component.html (its <style> and <script>) before this snippet.
+     Adds a link under the sign-in form and the whole two-step flow.
+     The link: <button id="l832Forgot" type="button">نسيت كلمة السر؟</button>,
+     or call L832Forgot() from your own link.
+     Step 1 asks for the email, step 2 asks for the code and the new password.
+     On success the token is written to dl_sess and the page reloads.
+     Answers the 503 honestly when the relay is off.
+     Paste at the end of <body>, after the panel script.
+     ============================================================ -->
+<script>
+(function () {
+  var API = "https://dost-links-stats.hshshhjdjdj47.workers.dev";
+  var K = "dl_sess";
+  function tok() { try { return localStorage.getItem(K) || ""; } catch (e) { return ""; } }
+  function post(path, body) {
+    return fetch(API + path, {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: "Bearer " + tok() },
+      body: JSON.stringify(body || {})
+    }).then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j || {} }; }, function () { return { status: r.status, body: {} }; }); });
+  }
+
+  function open(html) {
+    var old = document.getElementById("l832fp");
+    if (old) old.remove();
+    var d = document.createElement("div");
+    d.id = "l832fp";
+    d.setAttribute("dir", "rtl");
+    d.className = "l832-sheet";
+    d.innerHTML = '<div class="l832-sheet__card">' + html + '</div>';
+    document.body.appendChild(d);
+    return d;
+  }
+
+  window.L832Forgot = function (emailHint) {
+    var d = open(
+      '<h2 class="l832-sheet__title">نسيت كلمة السر</h2>' +
+      '<p class="l832-sheet__sub">اكتب إيميل حسابك، وبنبعت كود من ست أرقام.</p>' +
+      '<input id="l832fpEmail" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" dir="ltr" class="l832-sheet__input" />' +
+      '<button id="l832fpGo" type="button" class="l832-sheet__cta">ابعت الكود</button>' +
+      '<p id="l832fpMsg" class="l832-sheet__msg"></p>' +
+      '<div style="display:flex;justify-content:flex-start"><button id="l832fpBack" type="button" class="l832-sheet__back">رجوع</button></div>'
+    );
+    if (emailHint) d.querySelector("#l832fpEmail").value = emailHint;
+    var msg = d.querySelector("#l832fpMsg");
+    d.querySelector("#l832fpBack").onclick = function () { d.remove(); };
+    d.querySelector("#l832fpGo").onclick = function () {
+      var btn = this;
+      var email = d.querySelector("#l832fpEmail").value.trim();
+      if (!email) { msg.textContent = "اكتب إيميلك"; return; }
+      btn.disabled = true; msg.textContent = "";
+      post("/api/auth/forgot", { email: email }).then(function (r) {
+        btn.disabled = false;
+        if (r.status === 503) { msg.textContent = (r.body && r.body.error) || "مش مفعّلة بعد"; return; }
+        if (!r.body || !r.body.ticket) {
+          msg.textContent = "إذا في حساب بهالإيميل، رح يوصلك كود. إذا ما وصلك، راجع الإدارة.";
+          return;
+        }
+        step2(r.body.ticket, email, r.body.expiresIn);
+      }).catch(function () { btn.disabled = false; msg.textContent = "ما في اتصال"; });
+    };
+
+    function step2(ticket, email, expiresIn) {
+      var d2 = open(
+        '<h2 class="l832-sheet__title">الكود وكلمة السر الجديدة</h2>' +
+        '<p class="l832-sheet__sub">بعتنا كود من ست أرقام على ' + String(email).replace(/</g, "") + '.</p>' +
+        '<div id="l832fpSlot"></div>' +
+        '<input id="l832fpPw" type="password" autocomplete="new-password" placeholder="كلمة السر الجديدة" class="l832-sheet__input" />' +
+        '<button id="l832fpOk" type="button" class="l832-sheet__cta">احفظ</button>' +
+        '<p id="l832fpMsg2" class="l832-sheet__msg"></p>' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px">' +
+          '<button id="l832fpBack2" type="button" class="l832-sheet__back">رجوع</button>' +
+          '<button id="l832fpAgain" type="button" class="l832-sheet__again">أرسل كود جديد</button>' +
+        '</div>'
+      );
+      var m2 = d2.querySelector("#l832fpMsg2");
+      var ok = d2.querySelector("#l832fpOk");
+      var again = d2.querySelector("#l832fpAgain");
+      var otp = window.L832Otp.mount(d2.querySelector("#l832fpSlot"), {
+        lang: "ar",
+        onComplete: function (code) { submit(code); }
+      });
+      var busy = false;
+      function submit(code) {
+        if (busy) return;
+        var pw = d2.querySelector("#l832fpPw").value;
+        if (pw.length < 8) { m2.textContent = "كلمة السر لازم ٨ أحرف على الأقل"; return; }
+        busy = true; ok.disabled = true; m2.textContent = "";
+        post("/api/auth/forgot/verify", { ticket: ticket, code: code, password: pw }).then(function (v) {
+          if (v.body && v.body.token) {
+            try { localStorage.setItem(K, v.body.token); } catch (e) {}
+            otp.stopCountdown();
+            location.reload();
+            return;
+          }
+          busy = false; ok.disabled = false;
+          var e = (v.body && v.body.error) || "ما زبط، جرّب كمان مرة.";
+          m2.textContent = ""; otp.fail(e);
+        }).catch(function () { busy = false; ok.disabled = false; m2.textContent = ""; otp.fail("ما في اتصال"); });
+      }
+      ok.onclick = function () {
+        var v = otp.value();
+        if (!v || v.length < 6) { m2.textContent = "اكتب الكود"; return; }
+        submit(v);
+      };
+      d2.querySelector("#l832fpBack2").onclick = function () { otp.stopCountdown(); d2.remove(); window.L832Forgot(email); };
+      again.onclick = function () {
+        again.style.display = "none"; m2.textContent = "";
+        post("/api/auth/forgot", { email: email }).then(function (r) {
+          if (r.body && r.body.ticket) {
+            ticket = r.body.ticket;
+            startTimer(r.body.expiresIn);
+          } else { again.style.display = "block"; m2.textContent = "ما في اتصال"; }
+        }).catch(function () { again.style.display = "block"; m2.textContent = "ما في اتصال"; });
+      };
+      function startTimer(secs) {
+        otp.countdown(parseInt(secs, 10) || 180, {
+          resendLabel: "أرسل كود جديد",
+          onResend: function () { again.style.display = "block"; m2.textContent = "انتهى الكود"; }
+        });
+      }
+      startTimer(expiresIn);
+      setTimeout(function () { otp.focus(); }, 60);
+    }
+  };
+  var link = document.getElementById("l832Forgot");
+  if (link) link.onclick = function () { window.L832Forgot(""); };
+})();
+</script>
+<script src="/links832/cards/glass.js"></script>
+<!-- ============================================================
+     LINKS832 — glass auth, React layer (glass-react.html)
+     Loads React 18, ReactDOM, Framer Motion and htm as ES modules
+     from a CDN, then takes over #lg-root. lucide icons are inlined
+     as SVG (the paths are lucide's), so the icons need no network.
+     If any import fails the module never runs: the static card from
+     card.html stays exactly as it is and keeps working.
+     ============================================================ -->
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.3.1",
+    "react/jsx-runtime": "https://esm.sh/react@18.3.1/jsx-runtime",
+    "react-dom": "https://esm.sh/react-dom@18.3.1",
+    "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+    "framer-motion": "https://esm.sh/framer-motion@11.11.17?external=react,react-dom",
+    "htm": "https://esm.sh/htm@3.1.1"
+  }
+}
+</script>
+<script type="module">
+import React, { useState, useMemo, useEffect } from "react";
+import { createRoot } from "react-dom/client";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import htm from "htm";
+
+const html = htm.bind(React.createElement);
+const A = window.L832Auth;
+const root = document.getElementById("lg-root");
+if (A && root) boot();
+
+/* ---------- icons: lucide paths, inline ---------- */
+const Ico = ({ d, size = 17 }) => html`
+  <svg viewBox="0 0 24 24" width=${size} height=${size} fill="none" stroke="currentColor"
+       stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICON = {
+  mail: html`<rect key="a" width="20" height="16" x="2" y="4" rx="2"/><path key="b" d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>`,
+  lock: html`<rect key="a" width="18" height="11" x="3" y="11" rx="2"/><path key="b" d="M7 11V7a5 5 0 0 1 10 0v4"/>`,
+  user: html`<circle key="a" cx="12" cy="8" r="5"/><path key="b" d="M20 21a8 8 0 0 0-16 0"/>`,
+  cal: html`<path key="a" d="M8 2v4"/><path key="b" d="M16 2v4"/><rect key="c" width="18" height="18" x="3" y="4" rx="2"/><path key="d" d="M3 10h18"/>`,
+  eye: html`<path key="a" d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle key="b" cx="12" cy="12" r="3"/>`,
+  eyeOff: html`<path key="a" d="M10.73 5.08a10.74 10.74 0 0 1 11.21 6.57 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-1.44 2.49"/><path key="b" d="M14.08 14.16a3 3 0 0 1-4.24-4.24"/><path key="c" d="M17.48 17.5a10.75 10.75 0 0 1-15.42-5.15 1 1 0 0 1 0-.7 10.75 10.75 0 0 1 4.45-5.14"/><path key="d" d="m2 2 20 20"/>`,
+  arrow: html`<path key="a" d="M5 12h14"/><path key="b" d="m12 5 7 7-7 7"/>`
+};
+
+function GoogleG() {
+  return html`<svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true">
+    <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.6 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.2 17.6 9.5 24 9.5Z"/>
+    <path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-2.8-.4-4.1H24v8.4h12.5c-.3 2.1-1.6 5.2-4.6 7.3l7.6 5.9c4.5-4.2 6.6-10.3 6.6-17.5Z"/>
+    <path fill="#FBBC05" d="M10.4 28.7A14.6 14.6 0 0 1 9.6 24c0-1.6.3-3.2.8-4.7l-7.8-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.8-6.1Z"/>
+    <path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.9l-7.6-5.9c-2 1.4-4.7 2.4-8.3 2.4-6.4 0-11.7-3.7-13.6-9.8l-7.8 6.1C6.5 42.6 14.6 48 24 48Z"/>
+  </svg>`;
+}
+
+const Field = ({ id, icon, label, cls, children }) => html`
+  <label class="lg-label" for=${id}>${label}</label>
+  <div class=${"lg-field" + (cls ? " is-bad" : "")}>
+    <span class="lg-field__ico"><${Ico} d=${icon} /></span>
+    ${children}
+  </div>`;
+
+function boot() {
+  document.documentElement.setAttribute("data-lg-react", "1");
+
+  function App() {
+    const reduce = useReducedMotion();
+    const [mode, setMode] = useState(location.hash === "#up" ? "register" : "login");
+    const [lang, setLangState] = useState(A.lang());
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [name, setName] = useState("");
+    const [confirm, setConfirm] = useState("");
+    const [dob, setDob] = useState("");
+    const [dobText, setDobText] = useState("");
+    const natRef = React.useRef(null);
+    const [sex, setSex] = useState("");
+    const [show, setShow] = useState(false);
+    const [remember, setRemember] = useState(true);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState("");
+    const [badField, setBadField] = useState("");
+    const [cardH, setCardH] = useState(0);
+    const inRef = React.useRef(null);
+    const upRef = React.useRef(null);
+    const t = useMemo(() => {
+      const d = {};
+      ["kicker","tag","welcome1","welcome2","welcomeSub","email","pass","remember","forgot","signin","or",
+       "google","noAccount","create","regTitle1","regTitle2","regSub","name","passNew","pass2","dob","sex",
+       "sexPick","male","female","datePh","createBtn","haveAccount","login","eNeed","eSignup","eShort","eMatch","eDob",
+       "eSex","eDobBad","eLogin","eSignupFail","eConn"].forEach(k => { d[k] = A.t(k); });
+      return d;
+    }, [lang]);
+
+    useEffect(() => { A.applyLang(lang); }, [lang]);
+    React.useLayoutEffect(() => {
+      const measure = () => {
+        const f = mode === "login" ? inRef.current : upRef.current;
+        if (!f) return;
+        const cs = getComputedStyle(f);
+        const pad = parseFloat(cs.paddingBottom) || 0;
+        const top = f.getBoundingClientRect().top;
+        let bottom = 0;
+        Array.prototype.forEach.call(f.children, ch => {
+          if (ch.classList.contains("lg-face__glass") || ch.classList.contains("lg-bracket")) return;
+          const r = ch.getBoundingClientRect();
+          if (r.height > 0 && r.bottom - top > bottom) bottom = r.bottom - top;
+        });
+        if (bottom > 0) setCardH(Math.ceil(bottom + pad));
+      };
+      const t = setTimeout(measure, 60);
+      window.addEventListener("resize", measure);
+      return () => { clearTimeout(t); window.removeEventListener("resize", measure); };
+    }, [mode, lang]);
+    useEffect(() => {
+      if (!error) return;
+      const m = document.getElementById("msg");
+      if (m) { try { m.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" }); } catch (e) {} }
+    }, [error]);
+    useEffect(() => { const b = document.getElementById("inRemember"); if (b) b.checked = remember; }, [remember]);
+
+    const [thumbX, setThumbX] = useState(0);
+    const [thumbW, setThumbW] = useState(0);
+    const [dragging, setDragging] = useState(false);
+    const [turning, setTurning] = useState(false);
+    const [turned, setTurned] = useState(location.hash === "#up");
+    const cardRef = React.useRef(null);
+    const dragRef = React.useRef({ active: false, startX: 0, baseX: 0, moved: false, lo: 0, hi: 0 });
+
+    const pillRef = React.useRef(null);
+    const placeThumb = React.useCallback((l, animate) => {
+      const pill = document.getElementById("lgLang");
+      if (!pill) return;
+      const btns = [...pill.querySelectorAll("[data-lg-lang]")];
+      const b = btns.find(x => x.getAttribute("data-lg-lang") === l) || btns[0];
+      if (!b) return;
+      setThumbW(b.offsetWidth);
+      setThumbX(b.offsetLeft);
+      return animate;
+    }, []);
+    const pickLang = l => {
+      try { localStorage.setItem("lg_lang", l); } catch (e) {}
+      setLangState(l);
+      setTimeout(() => placeThumb(l), 0);
+    };
+    useEffect(() => { const t = setTimeout(() => placeThumb(lang), 80); return () => clearTimeout(t); }, [lang, placeThumb]);
+    useEffect(() => {
+      setTurning(true);
+      setTurned(false);
+      let raf = 0, t0 = performance.now();
+      const watch = () => {
+        const el = cardRef.current;
+        if (!el) { setTurned(mode !== "login"); return; }
+        const m = getComputedStyle(el).transform;
+        let a = 1;
+        if (m && m !== "none") {
+          const nums = m.slice(m.indexOf("(") + 1, m.indexOf(")")).split(",");
+          a = Math.max(-1, Math.min(1, parseFloat(nums[0]) || 1));
+        }
+        const deg = Math.acos(a) * 180 / Math.PI;
+        if (deg >= 88 || performance.now() - t0 > 1500) { setTurned(mode !== "login"); return; }
+        raf = requestAnimationFrame(watch);
+      };
+      if (reduce) setTurned(mode !== "login"); else raf = requestAnimationFrame(watch);
+      const t = setTimeout(() => setTurning(false), 980);
+      return () => { clearTimeout(t); cancelAnimationFrame(raf); };
+    }, [mode]);
+    const onDown = e => {
+      const pill = document.getElementById("lgLang");
+      const btns = [...pill.querySelectorAll("[data-lg-lang]")];
+      const xs = btns.map(b => b.offsetLeft);
+      const d = dragRef.current;
+      d.active = true; d.moved = false; d.startX = e.clientX;
+      const cur = btns.find(b => b.getAttribute("data-lg-lang") === lang);
+      d.baseX = cur ? cur.offsetLeft : 0;
+      d.lo = Math.min(...xs); d.hi = Math.max(...xs);
+      setDragging(true);
+      try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
+    };
+    const onMove = e => {
+      const d = dragRef.current;
+      if (!d.active) return;
+      const dx = e.clientX - d.startX;
+      if (Math.abs(dx) > 4) d.moved = true;
+      setThumbX(Math.max(d.lo, Math.min(d.hi, d.baseX + dx)));
+    };
+    const onUp = e => {
+      const d = dragRef.current;
+      if (!d.active) return;
+      d.active = false; setDragging(false);
+      if (!d.moved) { placeThumb(lang); return; }
+      const pill = document.getElementById("lgLang");
+      const btns = [...pill.querySelectorAll("[data-lg-lang]")];
+      let best = btns[0], bestD = Infinity;
+      btns.forEach(b => {
+        const r = b.getBoundingClientRect();
+        const dist = Math.abs(r.left + r.width / 2 - e.clientX);
+        if (dist < bestD) { bestD = dist; best = b; }
+      });
+      pickLang(best.getAttribute("data-lg-lang"));
+    };
+    const onCancel = () => { dragRef.current.active = false; setDragging(false); placeThumb(lang); };
+
+    const onDobType = e => {
+      const d = String(e.target.value).replace(/[^\d]/g, "").slice(0, 8);
+      setDobText(d.length > 4 ? d.slice(0, 2) + "/" + d.slice(2, 4) + "/" + d.slice(4)
+        : d.length > 2 ? d.slice(0, 2) + "/" + d.slice(2) : d);
+      setBadField("");
+    };
+    const onDobBlur = () => {
+      const iso = A.isoFromText(dobText);
+      if (!dobText) { setDob(""); return; }
+      if (A.isoValid(iso)) { setDob(iso); setDobText(A.isoToText(iso)); }
+      else setDob("");
+    };
+
+    const fail = (msg, field) => { setError(msg); setBadField(field || ""); };
+    const clearBad = () => setBadField("");
+    const isLogin = mode === "login";
+    const dur = reduce ? 0 : 0.42;
+    const ease = [0.22, 0.68, 0.24, 1];
+    const item = {
+      hidden: { opacity: 0, y: reduce ? 0 : 12 },
+      show: { opacity: 1, y: 0, transition: { duration: dur, ease } }
+    };
+
+    async function submit(e) {
+      e.preventDefault();
+      setError(""); clearBad();
+      if (!email.trim()) { fail(t.eNeed, "inEmail"); return; }
+      if (!password) { fail(t.eNeed, "inPass"); return; }
+      setLoading(true);
+      try {
+        if (isLogin) {
+          const r = await A.signIn(email.trim(), password);
+          if (r && r.ok) { if (r.codeRequired) { setLoading(false); return; } A.goPanel(); return; }
+          fail((r && r.error) || t.eLogin, "inPass");
+        } else {
+          if (!name.trim()) { fail(t.eSignup, "upName"); setLoading(false); return; }
+          const pwErr = A.passwordProblem(password);
+          if (pwErr) { fail(pwErr, "upPass"); setLoading(false); return; }
+          if (password !== confirm) { fail(t.eMatch, "upPass2"); setLoading(false); return; }
+          const dobIso = dob || A.isoFromText(dobText);
+          if (!dobIso || !A.isoValid(dobIso)) { fail(dobText ? t.eDobBad : t.eDob, "upDob"); setLoading(false); return; }
+          if (!sex) { fail(t.eSex, "upSex"); setLoading(false); return; }
+          const r = await A.signUp({ name: name.trim(), email: email.trim(), password, dob: dobIso, sex });
+          if (r && r.ok) { location.href = "/links832/me/?new=1"; return; }
+          fail((r && r.error) || t.eSignupFail, "");
+        }
+      } catch (err) {
+        setError(t.eConn);
+      }
+      setLoading(false);
+    }
+
+    const cta = (id, label) => html`
+      <${motion.button} type="button" id=${id} class=${"lg-cta" + (loading ? " is-loading" : "")}
+        disabled=${loading} onClick=${submit} whileTap=${reduce ? {} : { scale: 0.994, y: 1 }}>
+        <span class="lg-cta__label">${label}
+          <svg class="lg-arrow" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON.arrow}</svg>
+        </span>
+        <span class="lg-spin"><i></i></span>
+      <//>`;
+
+    const google = html`
+      <button type="button" class="lg-google" id=${isLogin ? "googleBtn" : undefined}
+        data-google=${isLogin ? undefined : "1"} onClick=${() => A.google()}>
+        <${GoogleG} /><span>${t.google}</span>
+      </button>`;
+
+    const loginPane = html`
+      <${motion.div} key="login" class="lg-pane" initial="hidden" animate="show"
+        variants=${{ show: { transition: { staggerChildren: reduce ? 0 : 0.05 } } }}>
+        <${motion.h2} class="lg-h" variants=${item}>${t.welcome1} <em>${t.welcome2}</em><//>
+        <${motion.p} class="lg-sub" variants=${item}>${t.welcomeSub}<//>
+        <${motion.div} variants=${item}>
+          <${Field} id="inEmail" icon=${ICON.mail} label=${t.email} cls=${badField === "inEmail"}>
+            <input id="inEmail" type="email" inputMode="email" autoComplete="email" dir="ltr"
+              placeholder="name@example.com" value=${email} onInput=${e => setEmail(e.target.value)} />
+          <//>
+        <//>
+        <${motion.div} variants=${item}>
+          <label class="lg-label" for="inPass">${t.pass}</label>
+          <div class=${"lg-field lg-field--pw" + (badField === "inPass" ? " is-bad" : "")}>
+            <span class="lg-field__ico"><${Ico} d=${ICON.lock} /></span>
+            <input id="inPass" type=${show ? "text" : "password"} autoComplete="current-password" dir="ltr"
+              placeholder="••••••••" value=${password} onInput=${e => setPassword(e.target.value)} />
+            <button type="button" class=${"lg-eye" + (show ? " is-on" : "")} aria-pressed=${show ? "true" : "false"}
+              aria-label=${lang === "en" ? "Show password" : "أظهر كلمة السر"} onClick=${() => setShow(!show)}>
+              <svg class="lg-eye__off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                   stroke-linecap="round" stroke-linejoin="round">${ICON.eye}</svg>
+              <svg class="lg-eye__on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                   stroke-linecap="round" stroke-linejoin="round">${ICON.eyeOff}</svg>
+            </button>
+          </div>
+        <//>
+        <${motion.div} class="lg-row" variants=${item}>
+          <label class="lg-check">
+            <input type="checkbox" id="inRemember" checked=${remember}
+              onChange=${e => { setRemember(e.target.checked); A.setRemember(e.target.checked); }} />
+            <span>${t.remember}</span>
+          </label>
+          <button type="button" class="lg-forgot" id="l832Forgot" onClick=${() => A.forgot()}>${t.forgot}</button>
+        <//>
+        <${motion.p} class="lg-formmsg" id="msg" role="status" aria-live="polite" variants=${item}>${error}<//>
+        <${motion.div} variants=${item}>${cta("doLogin", t.signin)}<//>
+        <${motion.div} class="lg-or" variants=${item}><span>${t.or}</span><//>
+        <${motion.div} variants=${item}>${google}<//>
+        <${motion.p} class="lg-switch" variants=${item}>${t.noAccount}
+          <button type="button" class="lg-link" onClick=${() => setMode("register")}>${t.create}</button>
+        <//>
+      <//>`;
+
+    const regPane = html`
+      <${motion.div} key="register" class="lg-pane" initial="hidden" animate="show"
+        variants=${{ show: { transition: { staggerChildren: reduce ? 0 : 0.04 } } }}>
+        <${motion.h2} class="lg-h" variants=${item}>${t.regTitle1} <em>${t.regTitle2}</em><//>
+        <${motion.p} class="lg-sub" variants=${item}>${t.regSub}<//>
+        <${motion.div} variants=${item}>
+          <${Field} id="upName" icon=${ICON.user} label=${t.name} cls=${badField === "upName"}>
+            <input id="upName" type="text" autoComplete="name" maxLength="40" placeholder=${lang === "en" ? "Your full name" : "اسمك الكامل"}
+              value=${name} onInput=${e => setName(e.target.value)} />
+          <//>
+        <//>
+        <${motion.div} variants=${item}>
+          <${Field} id="upEmail" icon=${ICON.mail} label=${t.email} cls=${badField === "upEmail"}>
+            <input id="upEmail" type="email" inputMode="email" autoComplete="email" dir="ltr" placeholder="name@example.com"
+              value=${email} onInput=${e => setEmail(e.target.value)} />
+          <//>
+        <//>
+        <${motion.div} variants=${item}>
+          <label class="lg-label" for="upPass">${t.passNew}</label>
+          <div class=${"lg-field lg-field--pw" + (badField === "upPass" ? " is-bad" : "")}>
+            <span class="lg-field__ico"><${Ico} d=${ICON.lock} /></span>
+            <input id="upPass" type="password" autoComplete="new-password" dir="ltr" placeholder="••••••••"
+              value=${password} onInput=${e => setPassword(e.target.value)} />
+            <button type="button" class=${"lg-eye" + (show ? " is-on" : "")} aria-pressed=${show ? "true" : "false"}
+              aria-label=${lang === "en" ? "Show password" : "أظهر كلمة السر"} onClick=${() => setShow(!show)}>
+              <svg class="lg-eye__off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                   stroke-linecap="round" stroke-linejoin="round">${ICON.eye}</svg>
+              <svg class="lg-eye__on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                   stroke-linecap="round" stroke-linejoin="round">${ICON.eyeOff}</svg>
+            </button>
+          </div>
+        <//>
+        <${motion.div} variants=${item}>
+          <label class="lg-label" for="upPass2">${t.pass2}</label>
+          <div class=${"lg-field lg-field--pw" + (badField === "upPass2" ? " is-bad" : "")}>
+            <span class="lg-field__ico"><${Ico} d=${ICON.lock} /></span>
+            <input id="upPass2" type="password" autoComplete="new-password" dir="ltr" placeholder="••••••••"
+              value=${confirm} onInput=${e => setConfirm(e.target.value)} />
+            <button type="button" class=${"lg-eye" + (show ? " is-on" : "")} aria-pressed=${show ? "true" : "false"}
+              aria-label=${lang === "en" ? "Show password" : "أظهر كلمة السر"} onClick=${() => setShow(!show)}>
+              <svg class="lg-eye__off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                   stroke-linecap="round" stroke-linejoin="round">${ICON.eye}</svg>
+              <svg class="lg-eye__on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                   stroke-linecap="round" stroke-linejoin="round">${ICON.eyeOff}</svg>
+            </button>
+          </div>
+        <//>
+        <${motion.div} class="lg-two" variants=${item}>
+          <div>
+            <label class="lg-label" for="upDob">${t.dob}</label>
+            <div class=${"lg-field lg-field--date" + (dobText ? "" : " is-empty") + (badField === "upDob" ? " is-bad" : "")}>
+              <button type="button" class="lg-field__ico lg-date__pick" aria-label=${lang === "en" ? "Open the calendar" : "افتح التقويم"}
+                onClick=${() => { const n = natRef.current; if (!n) return; try { n.showPicker ? n.showPicker() : n.click(); } catch (e) { try { n.click(); } catch (e2) {} } }}>
+                <${Ico} d=${ICON.cal} />
+              </button>
+              <input id="upDob" type="text" inputMode="numeric" autoComplete="bday" dir="ltr" placeholder="DD/MM/YYYY"
+                maxLength="10" value=${dobText} onInput=${onDobType} onBlur=${onDobBlur} />
+              <input ref=${natRef} class="lg-date__native" type="date" tabIndex="-1" aria-hidden="true" value=${dob}
+                onChange=${e => { const v = e.target.value; setDob(v); setDobText(v ? A.isoToText(v) : ""); setBadField(""); }} />
+            </div>
+          </div>
+          <div>
+            <label class="lg-label" for="upSex">${t.sex}</label>
+            <div class=${"lg-field lg-field--sel" + (badField === "upSex" ? " is-bad" : "")}>
+              <select id="upSex" value=${sex} onChange=${e => setSex(e.target.value)}>
+                <option value="">${t.sexPick}</option>
+                <option value="m">${t.male}</option>
+                <option value="f">${t.female}</option>
+              </select>
+            </div>
+          </div>
+        <//>
+        <${motion.p} class="lg-formmsg" id="msgUp" role="status" aria-live="polite" variants=${item}>${error}<//>
+        <${motion.div} variants=${item}>${cta("doSignup", t.createBtn)}<//>
+        <${motion.div} class="lg-or" variants=${item}><span>${t.or}</span><//>
+        <${motion.div} variants=${item}>${google}<//>
+        <${motion.p} class="lg-switch" variants=${item}>${t.haveAccount}
+          <button type="button" class="lg-link" onClick=${() => setMode("login")}>${t.login}</button>
+        <//>
+      <//>`;
+
+    const faces = html`
+      <${motion.div} class="lg-face lg-face--in" id="v7in" ref=${inRef} aria-hidden=${!isLogin}>
+        <div class="lg-face__glass"></div>
+        <span class="lg-bracket lg-bracket--tl"></span>
+        <span class="lg-bracket lg-bracket--br"></span>
+        ${loginPane}
+      <//>
+      <${motion.div} class="lg-face lg-face--up" id="v7up" ref=${upRef} aria-hidden=${isLogin}>
+        <div class="lg-face__glass"></div>
+        <span class="lg-bracket lg-bracket--tl"></span>
+        <span class="lg-bracket lg-bracket--br"></span>
+        ${regPane}
+      <//>`;
+
+    return html`
+      <div class=${"lg-lang" + (dragging ? " is-drag" : "")} id="lgLang" role="group" aria-label="اللغة"
+        onPointerDown=${onDown} onPointerMove=${onMove} onPointerUp=${onUp} onPointerCancel=${onCancel}>
+        <span class="lg-lang__thumb" id="lgThumb" aria-hidden="true"
+          style=${{ width: thumbW, transform: "translateX(" + thumbX + "px)" }}></span>
+        <button type="button" class="lg-lang__btn" data-lg-lang="ar" aria-pressed=${lang === "ar" ? "true" : "false"}
+          onClick=${() => pickLang("ar")}>ع</button>
+        <button type="button" class="lg-lang__btn" data-lg-lang="en" aria-pressed=${lang === "en" ? "true" : "false"}
+          onClick=${() => pickLang("en")}>EN</button>
+      </div>
+      <div id="lgStage" class=${"lg-stage" + (turning ? " is-turning" : "")}>
+        <${motion.div} class=${"lg-card" + (isLogin ? "" : " is-up") + (turned ? " is-turned" : "")} id="v7card" ref=${cardRef}
+          dir=${lang === "en" ? "ltr" : "rtl"} style=${{ height: cardH ? cardH + "px" : "auto" }}
+          animate=${{ rotateY: isLogin ? 0 : -180 }}
+          initial=${{ rotateY: isLogin ? 0 : -180 }}
+          transition=${{ duration: reduce ? 0 : 0.95, ease: [0.32, 0.06, 0.22, 1] }}>
+          ${faces}
+        <//>
+      </div>`;
+  }
+
+  const r = createRoot(root);
+  r.render(html`<${App} />`);
+  window.addEventListener("hashchange", () => {});
+}
+</script>
+</body>
+</html>

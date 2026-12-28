@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#07080b" />
+<title>تحليلات الصفحة</title>
+<style>
+:root{
+  --bg:#07080b; --card:rgba(255,255,255,.045); --line:rgba(255,255,255,.10);
+  --fg:#f4f5f7; --dim:#9aa0ab; --red:#e11d2e; --red2:#ff4a5c; --ok:#3ecf8e;
+  --r:18px; --pad:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--fg);
+  font-family:"Segoe UI",Roboto,"Noto Sans","DejaVu Sans",system-ui,"Noto Naskh Arabic",Arial,sans-serif;
+  font-feature-settings:"locl" 0;
+  font-size:15px; line-height:1.5; -webkit-text-size-adjust:100%;
+  padding-bottom:40px;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(60% 40% at 100% 0%, rgba(225,29,46,.20), transparent 60%),
+    radial-gradient(50% 35% at 0% 10%, rgba(255,255,255,.07), transparent 60%);
+}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px}
+header.top{padding:18px 0 8px}
+h1{font-size:19px;margin:0;letter-spacing:-.2px}
+.sub{color:var(--dim);font-size:12.5px;margin:3px 0 0;font-variant-numeric:tabular-nums}
+.card{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+  padding:var(--pad); margin:12px 0; backdrop-filter:blur(8px);
+}
+.card h2{font-size:14px;margin:0 0 10px;font-weight:600;color:#fff;display:flex;align-items:center;gap:8px}
+.card h2 .hint{font-weight:400;font-size:11.5px;color:var(--dim)}
+.ranges{display:flex;gap:6px;overflow-x:auto;padding:6px 0 2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.ranges::-webkit-scrollbar{display:none}
+.ranges button,.seg button{
+  flex:0 0 auto; background:rgba(255,255,255,.06); color:var(--fg); border:1px solid var(--line);
+  border-radius:999px; padding:7px 13px; font-size:13px; font-family:inherit; cursor:pointer;
+}
+.ranges button.on{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+.seg{display:flex;gap:6px;margin:0 0 10px}
+.seg button{padding:5px 11px;font-size:12px}
+.seg button.on{background:rgba(225,29,46,.22);border-color:rgba(225,29,46,.6);color:#fff}
+.tzrow{display:flex;align-items:center;gap:8px;color:var(--dim);font-size:12px;margin:4px 0 0}
+.tzrow select{
+  background:rgba(255,255,255,.06);color:var(--fg);border:1px solid var(--line);
+  border-radius:10px;padding:5px 8px;font-family:inherit;font-size:12px;
+}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.kpi .k{font-size:11.5px;color:var(--dim);margin:0 0 6px}
+.kpi .v{font-size:26px;font-weight:700;letter-spacing:-.5px;font-variant-numeric:tabular-nums;line-height:1.1}
+.kpi .m{font-size:11px;color:var(--dim);margin-top:5px}
+.kpi.hero .v{color:#fff}
+.kpi.red .v{color:var(--red2)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.07);font-size:13.5px}
+.row:last-child{border-bottom:0}
+.row .n{font-variant-numeric:tabular-nums;color:var(--dim);font-size:12.5px;white-space:nowrap}
+.bar{height:6px;border-radius:6px;background:rgba(255,255,255,.10);overflow:hidden;margin-top:6px}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--red2));border-radius:6px}
+.lbl{display:flex;align-items:center;gap:7px;min-width:0}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--red);flex:0 0 auto}
+.muted{color:var(--dim)}
+.chart{width:100%;height:150px;display:block}
+.hours{display:grid;grid-template-columns:repeat(24,1fr);gap:2px;align-items:end;height:76px}
+.hours i{display:block;background:rgba(255,255,255,.13);border-radius:3px 3px 0 0;min-height:2px}
+.hours i.hot{background:linear-gradient(180deg,var(--red2),var(--red))}
+.haxis{display:flex;justify-content:space-between;color:var(--dim);font-size:10px;margin-top:4px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:4px}
+.days div{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:10px;padding:6px 2px;text-align:center}
+.days .d{font-size:10.5px;color:var(--dim)}
+.days .c{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:right;padding:7px 4px;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:middle}
+th{color:var(--dim);font-weight:500;font-size:11.5px}
+td.num,th.num{text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tw{overflow-x:auto}
+.empty{text-align:center;color:var(--dim);padding:26px 14px;line-height:1.8}
+.empty b{color:var(--fg);display:block;margin-bottom:6px;font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{
+  background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--fg);
+  border-radius:12px;padding:9px 13px;font-family:inherit;font-size:13px;cursor:pointer;
+}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+.camp{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.camp input,.camp select{
+  background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--fg);
+  border-radius:12px;padding:10px;font-family:inherit;font-size:13px;width:100%;
+}
+.campout{
+  font-size:12px;color:var(--dim);word-break:break-all;background:rgba(0,0,0,.35);
+  border:1px solid var(--line);border-radius:12px;padding:10px;min-height:40px;
+}
+.note{font-size:11.5px;color:var(--dim);margin:8px 0 0;line-height:1.7}
+footer{color:var(--dim);font-size:11px;text-align:center;margin:18px 0 0}
+@media (min-width:720px){
+  .kpis{grid-template-columns:repeat(4,1fr)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .two>.card{margin:12px 0}
+}
+@media print{
+  body{background:#fff;color:#000}
+  body::before{display:none}
+  .card{border:1px solid #ddd;background:#fff;break-inside:avoid}
+  .ranges,.seg,.btns,.tzrow,.camp{display:none!important}
+  .kpi .v{color:#000}
+  .hours i{background:#bbb}
+  .hours i.hot{background:#e11d2e}
+  header.top{padding-top:0}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <h1>تحليلات الصفحة</h1>
+  <p class="sub" id="whoami">ghostco-hq.github.io/links832</p>
+</div></header>
+<main class="wrap">
+  <div class="ranges" id="ranges">
+    <button data-days="1">اليوم</button>
+    <button data-days="7" class="on">٧ أيام</button>
+    <button data-days="30">٣٠ يوم</button>
+    <button data-days="90">٩٠ يوم</button>
+    <button data-days="0">الكل</button>
+  </div>
+  <div class="tzrow">
+    <span>التوقيت:</span>
+    <select id="tz">
+      <option value="3" selected>إسطنبول / دمشق (UTC+3)</option>
+      <option value="2">القاهرة / بيروت (UTC+2)</option>
+      <option value="1">تونس / الجزائر (UTC+1)</option>
+      <option value="0">UTC</option>
+      <option value="-5">نيويورك (UTC-5)</option>
+    </select>
+    <span id="updated" class="muted"></span>
+  </div>
+
+  <section class="card empty" id="empty" hidden>
+    <b>ما في بيانات بعد</b>
+    كل زيارة أو ضغطة على رابط من صفحتك بتنزل هنا لحالها. أول ما حدا يفتح الصفحة رح تشوفها.
+  </section>
+
+  <div id="dash" hidden>
+    <div class="kpis" id="kpis"></div>
+
+    <section class="card">
+      <h2>الزيارات والنقرات <span class="hint" id="chartHint"></span></h2>
+      <div class="seg" id="gran">
+        <button data-g="day" class="on">يومي</button>
+        <button data-g="week">أسبوعي</button>
+        <button data-g="month">شهري</button>
+      </div>
+      <div id="chart"></div>
+    </section>
+
+    <div class="two">
+      <section class="card">
+        <h2>قنوات الوصول <span class="hint">من وين إجا الزائر</span></h2>
+        <div id="sources"></div>
+      </section>
+      <section class="card">
+        <h2>الأجهزة</h2>
+        <div id="devices"></div>
+        <h2 style="margin-top:14px">المتصفحات</h2>
+        <div id="browsers"></div>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>أداء الروابط <span class="hint" id="topLink"></span></h2>
+      <div class="tw" id="links"></div>
+    </section>
+
+    <div class="two">
+      <section class="card">
+        <h2>الدول</h2>
+        <div id="countries"></div>
+      </section>
+      <section class="card">
+        <h2>المدن <span class="hint">تقريبي من الـ IP</span></h2>
+        <div id="cities"></div>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>ساعات الذروة <span class="hint" id="peakHint"></span></h2>
+      <div class="hours" id="hours"></div>
+      <div class="haxis"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>
+      <h2 style="margin-top:16px">أيام النشاط</h2>
+      <div class="days" id="days"></div>
+    </section>
+
+    <section class="card">
+      <h2>جديد مقابل عائد</h2>
+      <div id="retention"></div>
+    </section>
+
+    <section class="card">
+      <h2>حملات UTM <span class="hint">روابط مخصّصة لكل بوست</span></h2>
+      <div id="campaigns"></div>
+      <div class="camp">
+        <input id="campName" placeholder="اسم الحملة، مثال: بوست تيك توك ١٢" maxlength="60" />
+        <select id="campSrc">
+          <option value="tiktok">تيك توك</option>
+          <option value="instagram">إنستغرام</option>
+          <option value="youtube">يوتيوب</option>
+          <option value="telegram">تيليجرام</option>
+          <option value="whatsapp">واتساب</option>
+        </select>
+        <div class="campout" id="campOut">اكتب اسم الحملة واختار المنصة، بيطلعلك رابط جاهز.</div>
+        <div class="btns">
+          <button class="btn" id="campMake">صنّع الرابط</button>
+          <button class="btn pri" id="campCopy" hidden>انسخ</button>
+        </div>
+        <p class="note">نصيحة: معظم التطبيقات (تيك توك، إنستغرام، واتساب) بتخفي مصدر الزائر، فبيطلع "مباشر". لما تستخدم رابط حملة، المصدر بيوصل صح ١٠٠٪.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>تصدير</h2>
+      <div class="btns">
+        <button class="btn" id="csv">تنزيل Excel (CSV)</button>
+        <button class="btn" id="pdf">طباعة / PDF</button>
+        <button class="btn" id="refresh">تحديث</button>
+      </div>
+      <p class="note">الملف بيحتوي ملخّص يومي، الروابط، المصادر، الدول والأجهزة للفترة المختارة.</p>
+    </section>
+  </div>
+  <footer>بدون كوكيز تتبّع وبدون تخزين IP — الدولة والمدينة بتنقرأ من الطلب نفسه.</footer>
+</main>
+<script>
+(function(){
+  var K="dl_key";
+  var h=location.hash||"";
+  var m=/(?:^#|&)k=([^&]+)/.exec(h);
+  if(m){try{localStorage.setItem(K,decodeURIComponent(m[1]));}catch(e){}
+    try{history.replaceState(null,"",location.pathname+location.search);}catch(e){location.hash="";}}
+  var t="";try{t=localStorage.getItem(K)||"";}catch(e){}
+  var sl="";try{var q=new URLSearchParams(location.search).get("slug")||"";if(/^[a-z0-9][a-z0-9-]{1,29}$/.test(q))sl=q;}catch(e){}
+  window.DL_CFG={api:"https://dost-links-stats.hshshhjdjdj47.workers.dev",token:t,slug:sl};
+  if(!t)window.DL_NO_KEY=1;
+})();
+</script>
+<script>
+(function(){
+  if(window.DL_NO_KEY){
+    var m=document.getElementById("empty");m.hidden=false;document.getElementById("dash").hidden=true;
+    m.querySelector("b").textContent="افتح الرابط الخاص";
+    m.lastChild.textContent=" الدخول لهاد الرابط بيصير من اللينك الخاص يلي وصلك.";
+    return;
+  }
+  var S={days:7,tz:3,gran:"day",data:null};
+  var CFG=window.DL_CFG||{},API=CFG.api||"",TOKEN=CFG.token||"",SLUG=CFG.slug||"";
+  function hdrs(){var h={};if(TOKEN)h["authorization"]="Bearer "+TOKEN;return h;}
+  var $=function(id){return document.getElementById(id);};
+  var el=function(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;};
+  var nf=function(n){return (n||0).toLocaleString("en-US");};
+  var pct=function(a,b){return b?Math.round(a*1000/b)/10:0;};
+  var SRC={tiktok:"تيك توك",instagram:"إنستغرام",youtube:"يوتيوب",telegram:"تيليجرام",whatsapp:"واتساب",google:"جوجل",search:"محركات بحث",facebook:"فيسبوك",twitter:"إكس / تويتر",snapchat:"سناب شات",direct:"مباشر",other:"أخرى"};
+  var DEV={android:"أندرويد",iphone:"آيفون",windows:"ويندوز",mac:"ماك",tablet:"تابلت",linux:"لينكس",other:"أخرى"};
+  var BRW={chrome:"كروم",firefox:"فايرفوكس",safari:"سفاري",edge:"إيدج",opera:"أوبرا",samsung:"سامسونج",other:"أخرى"};
+  var C={SY:"سوريا",TR:"تركيا",SA:"السعودية",EG:"مصر",IQ:"العراق",JO:"الأردن",LB:"لبنان",AE:"الإمارات",KW:"الكويت",QA:"قطر",BH:"البحرين",OM:"عُمان",YE:"اليمن",PS:"فلسطين",DZ:"الجزائر",MA:"المغرب",TN:"تونس",LY:"ليبيا",SD:"السودان",MR:"موريتانيا",DE:"ألمانيا",US:"أمريكا",FR:"فرنسا",NL:"هولندا",GB:"بريطانيا",CA:"كندا",SE:"السويد",AT:"النمسا",BE:"بلجيكا",IT:"إيطاليا",ES:"إسبانيا",IN:"الهند",PK:"باكستان",NG:"نيجيريا",ID:"إندونيسيا",MY:"ماليزيا",AZ:"أذربيجان",GE:"جورجيا",RU:"روسيا",UA:"أوكرانيا",BR:"البرازيل",AU:"أستراليا"};
+  var WD=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+  var WD_ORDER=[6,0,1,2,3,4,5];
+
+  function num(t){var s=el("span",null,t);s.setAttribute("dir","ltr");s.style.unicodeBidi="isolate";s.style.display="inline-block";return s;}
+  function parts(arr){var f=document.createDocumentFragment();arr.forEach(function(p){f.appendChild(typeof p==="number"?num(String(p)):el("span",null,p));});return f;}
+  function rows(host,items,opt){
+    host.textContent="";
+    if(!items.length){host.appendChild(el("p","muted","ما في بيانات للفترة هاي."));return;}
+    var max=opt&&opt.max||1;
+    items.forEach(function(it){
+      var r=el("div","row");
+      var l=el("div","lbl");
+      if(opt&&opt.dot)l.appendChild(el("span","dot"));
+      var nm=el("span",null,it.name);
+      nm.style.cssText="overflow:hidden;text-overflow:ellipsis;white-space:nowrap";
+      l.appendChild(nm);
+      r.appendChild(l);
+      var n=el("span","n");n.appendChild(parts(it.value));r.appendChild(n);
+      host.appendChild(r);
+      if(opt&&opt.bar!==false){
+        var b=el("div","bar");var i=el("i");
+        i.style.width=Math.max(2,Math.round((it.raw||0)*100/Math.max(1,max)))+"%";
+        b.appendChild(i);host.appendChild(b);
+      }
+    });
+  }
+
+  function kpis(d){
+    var t=d.totals;
+    var box=$("kpis");box.textContent="";
+    var cards=[
+      {k:"الزيارات",v:nf(t.views),m:t.views?"مجموع فتحات الصفحة":"",cls:"hero"},
+      {k:"زوار فريدين",v:nf(t.visitors),m:t.views?("من أصل "+nf(t.allVisitors)+" زائر مسجّل"):"",cls:""},
+      {k:"النقرات",v:nf(t.clicks),m:t.clicks?("من "+nf(t.clickers)+" زائر ضغط"):"",cls:"red"},
+      {k:"نسبة التحويل",v:t.conversion+"%",m:"زوار ضغطوا رابط واحد على الأقل",cls:""}
+    ];
+    cards.forEach(function(c){
+      var k=el("div","kpi "+c.cls);
+      k.appendChild(el("p","k",c.k));
+      k.appendChild(el("div","v",c.v));
+      if(c.m)k.appendChild(el("div","m",c.m));
+      box.appendChild(k);
+    });
+  }
+
+  function buckets(series,gran){
+    if(gran==="day")return series.map(function(r){return {key:r.day,label:r.day.slice(5),views:r.views,clicks:r.clicks};});
+    var map={},order=[];
+    series.forEach(function(r){
+      var d=new Date(r.day+"T00:00:00Z"),key;
+      if(gran==="month"){key=r.day.slice(0,7);}
+      else{
+        var dow=d.getUTCDay(); // 0 Sun
+        var back=(dow+1)%7; // week starts Saturday
+        var s=new Date(d.getTime()-back*86400000);
+        key=s.toISOString().slice(0,10);
+      }
+      if(!map[key]){map[key]={key:key,views:0,clicks:0};order.push(key);}
+      map[key].views+=r.views;map[key].clicks+=r.clicks;
+    });
+    order.sort();
+    return order.map(function(k){
+      var o=map[k];
+      return {key:k,label:gran==="month"?k:k.slice(5),views:o.views,clicks:o.clicks};
+    });
+  }
+
+  function chart(d){
+    var host=$("chart");host.textContent="";
+    var bs=buckets(d.series,S.gran);
+    if(!bs.length){host.appendChild(el("p","muted","ما في زيارات بالفترة هاي."));return;}
+    if(bs.length>31)bs=bs.slice(bs.length-31);
+    var W=Math.max(320,host.clientWidth||320),H=150,pad=18;
+    var max=1;bs.forEach(function(b){max=Math.max(max,b.views,b.clicks);});
+    var n=bs.length,avail=W-pad*2,bw=Math.min(avail/n,46),gap=Math.min(6,bw*0.25),w=Math.max(2,(bw-gap)/2),x0=pad+Math.max(0,(avail-bw*n)/2);
+    var svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+    svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.setAttribute("class","chart");
+    svg.setAttribute("preserveAspectRatio","none");
+    for(var i=0;i<bs.length;i++){
+      var b=bs[i],x=x0+i*bw;
+      var hv=Math.max(1,(b.views/max)*(H-34));
+      var hc=Math.max(0,(b.clicks/max)*(H-34));
+      var r1=document.createElementNS("http://www.w3.org/2000/svg","rect");
+      r1.setAttribute("x",x);r1.setAttribute("y",H-20-hv);r1.setAttribute("width",w);r1.setAttribute("height",hv);
+      r1.setAttribute("rx","3");r1.setAttribute("fill","rgba(255,255,255,.28)");
+      svg.appendChild(r1);
+      if(hc>0){
+        var r2=document.createElementNS("http://www.w3.org/2000/svg","rect");
+        r2.setAttribute("x",x+w+1);r2.setAttribute("y",H-20-hc);r2.setAttribute("width",w);r2.setAttribute("height",hc);
+        r2.setAttribute("rx","3");r2.setAttribute("fill","#e11d2e");
+        svg.appendChild(r2);
+      }
+      if(n<=12||i%Math.ceil(n/8)===0){
+        var t=document.createElementNS("http://www.w3.org/2000/svg","text");
+        t.setAttribute("x",x+bw/2);t.setAttribute("y",H-6);t.setAttribute("fill","#9aa0ab");
+        t.setAttribute("font-size","9");t.setAttribute("text-anchor","middle");
+        t.textContent=b.label;
+        svg.appendChild(t);
+      }
+    }
+    host.appendChild(svg);
+    var legend=el("p","note","العمود الرمادي: زيارات · العمود الأحمر: نقرات");
+    host.appendChild(legend);
+  }
+
+  function render(d){
+    S.data=d;
+    var has=d.totals.views||d.totals.clicks;
+    $("empty").hidden=!!has;$("dash").hidden=false;
+    $("updated").textContent="آخر تحديث "+new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
+    kpis(d);
+    chart(d);
+    var smax=Math.max.apply(null,d.sources.map(function(s){return s.views;}).concat([1]));
+    rows($("sources"),d.sources.map(function(s){return {name:SRC[s.source]||s.source,value:[nf(s.views)," زيارة · ",nf(s.visitors)," زائر"],raw:s.views};}),{max:smax,dot:true});
+    var dmax=Math.max.apply(null,d.devices.map(function(x){return x.views;}).concat([1]));
+    rows($("devices"),d.devices.map(function(x){return {name:DEV[x.device]||x.device,value:[nf(x.visitors)," زائر"],raw:x.views};}),{max:dmax,dot:true});
+    var bmax=Math.max.apply(null,(d.browsers||[]).map(function(x){return x.views;}).concat([1]));
+    rows($("browsers"),(d.browsers||[]).map(function(x){return {name:BRW[x.browser]||x.browser,value:[nf(x.visitors)," زائر"],raw:x.views};}),{max:bmax,dot:true});
+
+    var top=d.links.filter(function(l){return l.clicks>0;})[0];
+    $("topLink").textContent=top?("الأعلى: "+(top.label||top.brand)+" ("+nf(top.clicks)+")"):"";
+    var lh=$("links");lh.textContent="";
+    if(!d.links.length){lh.appendChild(el("p","muted","ما في نقرات بالفترة هاي."));}
+    else{
+      var tb=el("table");
+      var hd=el("tr");
+      ["الرابط","النقرات","زوار","النسبة"].forEach(function(t,i){var th=el("th",i?"num":"",t);hd.appendChild(th);});
+      var thead=el("thead");thead.appendChild(hd);tb.appendChild(thead);
+      var tbody=el("tbody");
+      var cmax=Math.max.apply(null,d.links.map(function(l){return l.clicks;}).concat([0]));
+      d.links.forEach(function(l){
+        var tr=el("tr");
+        var td=el("td");td.appendChild(el("div",null,l.label||l.brand||"رابط"));
+        var b=el("div","bar");var i=el("i");i.style.width=(cmax>0?Math.max(3,Math.round(l.clicks*100/cmax)):0)+"%";b.appendChild(i);
+        td.appendChild(b);tr.appendChild(td);
+        tr.appendChild(el("td","num",nf(l.clicks)));
+        tr.appendChild(el("td","num",nf(l.visitors)));
+        tr.appendChild(el("td","num",pct(l.clicks,d.totals.clicks)+"%"));
+        tbody.appendChild(tr);
+      });
+      tb.appendChild(tbody);lh.appendChild(tb);
+    }
+
+    var cmax2=Math.max.apply(null,d.countries.map(function(x){return x.views;}).concat([1]));
+    rows($("countries"),d.countries.map(function(x){return {name:(C[x.country]||x.country)+" ("+x.country+")",value:[nf(x.visitors)," زائر"],raw:x.views};}),{max:cmax2,dot:true});
+    var cmax3=Math.max.apply(null,d.cities.map(function(x){return x.views;}).concat([1]));
+    rows($("cities"),d.cities.map(function(x){return {name:x.city+" — "+(C[x.country]||x.country),value:[nf(x.views)," زيارة"],raw:x.views};}),{max:cmax3,bar:false});
+
+    var hh=[],hmax=1;
+    for(var h=0;h<24;h++){
+      var f=d.hours.filter(function(x){return x.h===h;})[0];
+      hh.push(f?f.views:0);hmax=Math.max(hmax,f?f.views:0);
+    }
+    var hb=$("hours");hb.textContent="";
+    var peak=0;
+    hh.forEach(function(v,i){if(v>hh[peak])peak=i;var e=el("i");e.style.height=Math.max(2,Math.round(v*100/hmax))+"%";if(v===hmax&&v>0)e.className="hot";e.title=("0"+i).slice(-2)+":00 — "+v;hb.appendChild(e);});
+    $("peakHint").textContent=d.totals.views?(("0"+peak).slice(-2)+":00 · "+nf(hmax)+" زيارة"):"";
+
+    var dw={};d.weekdays.forEach(function(x){dw[x.w]=x.views;});
+    var db=$("days");db.textContent="";
+    WD_ORDER.forEach(function(w){
+      var v=dw[w]||0,c=el("div");
+      c.appendChild(el("div","d",WD[w]));
+      c.appendChild(el("div","c",nf(v)));
+      db.appendChild(c);
+    });
+
+    var t=d.totals,total=(t.newVisitors+t.returning)||1;
+    var rb=$("retention");rb.textContent="";
+    [["زوار جدد",t.newVisitors],["زوار عائدون",t.returning]].forEach(function(p){
+      var r=el("div","row");
+      var lb=el("div","lbl");lb.appendChild(el("span",null,p[0]+" · "));lb.appendChild(num(pct(p[1],total)+"%"));
+      r.appendChild(lb);
+      r.appendChild(el("span","n",nf(p[1])));
+      rb.appendChild(r);
+      var b=el("div","bar");var i=el("i");i.style.width=Math.max(2,Math.round(p[1]*100/total))+"%";b.appendChild(i);rb.appendChild(b);
+    });
+    rb.appendChild(el("p","note","الزائر العائد هو نفس الجهاز اللي زار الصفحة قبل بداية الفترة المختارة."));
+
+    var cb=$("campaigns");cb.textContent="";
+    if(!d.campaigns.length){cb.appendChild(el("p","muted","ما في حملات مسجّلة بعد. صنّع رابط من تحت وحطّه ببوستك."));}
+    else{
+      var tb2=el("table"),hd2=el("tr");
+      ["الحملة","المصدر","زيارات","نقرات"].forEach(function(t,i){hd2.appendChild(el("th",i>1?"num":"",t));});
+      var th2=el("thead");th2.appendChild(hd2);tb2.appendChild(th2);
+      var tb2b=el("tbody");
+      d.campaigns.forEach(function(c){
+        var tr=el("tr");
+        tr.appendChild(el("td",null,c.campaign));
+        tr.appendChild(el("td",null,SRC[c.source]||c.source));
+        tr.appendChild(el("td","num",nf(c.views)));
+        tr.appendChild(el("td","num",nf(c.clicks)));
+        tb2b.appendChild(tr);
+      });
+      tb2.appendChild(tb2b);cb.appendChild(tb2);
+    }
+  }
+
+  function load(){
+    fetch(API+"/api/stats?days="+S.days+"&tz="+S.tz+(SLUG?"&slug="+encodeURIComponent(SLUG):""),{credentials:TOKEN?"omit":"same-origin",cache:"no-store",headers:hdrs()})
+      .then(function(r){if(!r.ok)throw new Error("bad");return r.json();})
+      .then(render)
+      .catch(function(){
+        $("empty").hidden=false;$("dash").hidden=true;
+        $("empty").querySelector("b").textContent=TOKEN?"الرابط الخاص ما عاد شغّال":"ما قدرت أجيب البيانات";
+        $("empty").lastChild.textContent=TOKEN?" افتح آخر رابط خاص وصلك.":" جرّب تحديث الصفحة.";
+      });
+  }
+
+  $("ranges").addEventListener("click",function(e){
+    var b=e.target.closest("button");if(!b)return;
+    [].forEach.call(this.querySelectorAll("button"),function(x){x.classList.remove("on");});
+    b.classList.add("on");S.days=Number(b.getAttribute("data-days"));load();
+  });
+  $("gran").addEventListener("click",function(e){
+    var b=e.target.closest("button");if(!b)return;
+    [].forEach.call(this.querySelectorAll("button"),function(x){x.classList.remove("on");});
+    b.classList.add("on");S.gran=b.getAttribute("data-g");if(S.data)chart(S.data);
+  });
+  $("tz").addEventListener("change",function(){S.tz=Number(this.value);load();});
+  $("refresh").addEventListener("click",load);
+  $("csv").addEventListener("click",function(){
+    var url=API+"/api/export.csv?days="+S.days+"&tz="+S.tz+(SLUG?"&slug="+encodeURIComponent(SLUG):"");
+    if(!TOKEN){location.href=url;return;}
+    fetch(url,{headers:hdrs(),cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("bad");return r.blob();}).then(function(b){
+      var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="links-analytics.csv";document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+    }).catch(function(){alert("ما قدرت أنزّل الملف. جرّب تحديث الصفحة.");});
+  });
+  $("pdf").addEventListener("click",function(){window.print();});
+
+  function on(id,evt,fn){var e=$(id);if(e)e.addEventListener(evt,fn);}
+  function build(){
+    if(!$("campName"))return;
+    var name=($("campName").value||"").trim();
+    var src=$("campSrc").value;
+    var slug=name.toLowerCase().replace(/[^a-z0-9\u0600-\u06FF]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"post";
+    var u="https://ghostco-hq.github.io/links832/"+(SLUG?SLUG+"/":"")+"?utm_source="+encodeURIComponent(src)+"&utm_medium=social&utm_campaign="+encodeURIComponent(slug);
+    $("campOut").textContent=u;
+    $("campCopy").hidden=false;
+    $("campCopy").setAttribute("data-url",u);
+  }
+  on("campMake","click",build);
+  on("campName","keydown",function(e){if(e.key==="Enter")build();});
+  on("campCopy","click",function(){
+    var u=this.getAttribute("data-url")||$("campOut").textContent;
+    var done=function(){var b=$("campCopy");b.textContent="تم النسخ";setTimeout(function(){b.textContent="انسخ";},1500);};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,done);}
+    else{var t=document.createElement("textarea");t.value=u;document.body.appendChild(t);t.select();try{document.execCommand("copy");}catch(e){}document.body.removeChild(t);done();}
+  });
+  window.addEventListener("resize",function(){if(S.data)chart(S.data);});
+  load();
+})();
+</script>
+</body>
+</html>

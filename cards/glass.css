@@ -1,0 +1,523 @@
+/* ============================================================
+   Links832 — Liquid Glass auth surface  (glass.css)
+   Login + register card, hero lockup, animated background,
+   the three code sheets and the six-box code input.
+   Namespaced: .lg-* (card experience), .l832-sheet / .l832-otp.
+   Loaded on the landing and in the panel. No build step.
+   ============================================================ */
+:root{
+  --lg-black:#08090D;
+  --lg-graphite:#17191F;
+  --lg-red:#E51B32;
+  --lg-red-lift:#FF4A5C;
+  --lg-white:#FFFFFF;
+  --lg-silver:#8D929C;
+  --lg-hair:rgba(255,255,255,.14);
+  --lg-hair-soft:rgba(255,255,255,.08);
+  --lg-glass:rgba(255,255,255,.055);
+  --lg-ease:cubic-bezier(.2,.7,.25,1);
+  --lg-ease-out:cubic-bezier(.22,.68,.24,1);
+}
+
+/* ---------------- animated environment ---------------- */
+.lg-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  background:
+    radial-gradient(130% 90% at 50% -20%, #171a22 0%, #0c0d13 42%, #08090D 78%, #05060a 100%);
+  contain:paint}
+.lg-orb{position:absolute;display:block;border-radius:50%;filter:blur(54px);will-change:transform}
+.lg-orb--1{width:86vw;height:86vw;top:-26vw;inset-inline-start:-30vw;opacity:.62;
+  background:radial-gradient(circle at 50% 50%, rgba(229,27,50,.75), rgba(229,27,50,.16) 55%, rgba(229,27,50,0) 72%);
+  animation:lgDrift1 26s ease-in-out infinite alternate}
+.lg-orb--2{width:64vw;height:64vw;top:38vh;inset-inline-end:-24vw;opacity:.5;
+  background:radial-gradient(circle at 50% 50%, rgba(229,27,50,.6), rgba(180,20,40,.18) 58%, rgba(229,27,50,0) 74%);
+  animation:lgDrift2 34s ease-in-out infinite alternate}
+.lg-orb--3{width:78vw;height:78vw;bottom:-34vw;inset-inline-start:6vw;opacity:.42;
+  background:radial-gradient(circle at 50% 50%, rgba(120,16,32,.9), rgba(90,12,26,.2) 60%, rgba(0,0,0,0) 76%);
+  animation:lgDrift3 40s ease-in-out infinite alternate}
+.lg-ribbon{position:absolute;left:-40%;width:180%;height:13vh;border-radius:50%;
+  filter:blur(20px);mix-blend-mode:screen;opacity:.55;will-change:transform;
+  background:linear-gradient(90deg,rgba(229,27,50,0) 0%,rgba(229,27,50,.55) 34%,rgba(255,120,130,.72) 50%,rgba(229,27,50,.5) 66%,rgba(229,27,50,0) 100%)}
+.lg-ribbon--1{top:4vh;animation:lgRibbon1 24s linear infinite}
+.lg-ribbon--2{top:56vh;height:9vh;opacity:.34;
+  background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.16) 42%,rgba(255,140,150,.3) 52%,rgba(255,255,255,0) 100%);
+  animation:lgRibbon2 33s linear infinite}
+.lg-ribbon--3{top:78vh;height:7vh;opacity:.26;animation:lgRibbon1 41s linear infinite reverse}
+.lg-streak{position:absolute;left:-30%;width:160%;height:2px;border-radius:2px;opacity:.55;mix-blend-mode:screen;
+  background:linear-gradient(90deg,rgba(229,27,50,0) 0%,rgba(255,120,132,.95) 46%,rgba(255,255,255,.85) 52%,rgba(255,120,132,.9) 58%,rgba(229,27,50,0) 100%);
+  filter:blur(2.5px);box-shadow:0 0 34px 6px rgba(229,27,50,.35);will-change:transform}
+.lg-streak--1{top:38vh;transform:rotate(-19deg);animation:lgStreak 19s ease-in-out infinite alternate}
+.lg-streak--2{top:64vh;transform:rotate(-14deg);opacity:.4;animation:lgStreak 27s ease-in-out infinite alternate-reverse}
+@keyframes lgStreak{0%{transform:rotate(-19deg) translate3d(-9%,0,0)}100%{transform:rotate(-19deg) translate3d(9%,0,0)}}
+.lg-grain{position:absolute;inset:0;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='.55'/></svg>")}
+.lg-vignette{position:absolute;inset:0;
+  background:radial-gradient(120% 78% at 50% 0%, rgba(0,0,0,0) 38%, rgba(0,0,0,.62) 100%)}
+@keyframes lgDrift1{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(6vw,4vh,0) scale(1.08)}}
+@keyframes lgDrift2{0%{transform:translate3d(0,0,0) scale(1.04)}100%{transform:translate3d(-7vw,-5vh,0) scale(.94)}}
+@keyframes lgDrift3{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(5vw,-6vh,0) scale(1.1)}}
+@keyframes lgRibbon1{0%{transform:rotate(-17deg) translate3d(-14%,0,0)}100%{transform:rotate(-17deg) translate3d(14%,0,0)}}
+@keyframes lgRibbon2{0%{transform:rotate(-13deg) translate3d(13%,0,0)}100%{transform:rotate(-13deg) translate3d(-13%,0,0)}}
+
+/* ---------------- hero lockup ---------------- */
+.lg-hero{position:relative;z-index:1;text-align:center;padding:10px 16px 2px}
+.lg-mark{width:48px;height:48px;margin:0 auto 12px;border-radius:15px;padding:1px;
+  background:linear-gradient(160deg,rgba(255,255,255,.42),rgba(255,255,255,.06) 60%,rgba(229,27,50,.35));
+  box-shadow:0 14px 34px -12px rgba(229,27,50,.55), inset 0 1px 0 rgba(255,255,255,.45)}
+.lg-mark img{width:100%;height:100%;border-radius:14px;object-fit:cover;display:block}
+.lg-wordmark{font-size:27px;font-weight:800;letter-spacing:-.7px;line-height:1.1;color:#fff}
+.lg-kicker{margin-top:7px;font-size:11px;font-weight:700;letter-spacing:.02em;color:var(--lg-silver)}
+[dir="ltr"] .lg-kicker{letter-spacing:.26em;text-transform:uppercase;font-size:10.5px}
+.lg-tag{margin:9px 0 0;font-size:12.5px;line-height:1.7;color:var(--lg-silver)}
+
+/* ---------------- card shell ---------------- */
+.lg-shell{position:relative;z-index:1;width:100%;margin:20px auto 0;max-width:404px;padding:0 16px}
+.lg-halo{position:absolute;inset-inline:0;top:6%;width:auto;height:78%;
+  pointer-events:none;z-index:0;filter:blur(46px);
+  background:radial-gradient(50% 50% at 50% 50%, rgba(229,27,50,.42), rgba(229,27,50,.08) 58%, rgba(229,27,50,0) 74%);
+  animation:lgHalo 9s ease-in-out infinite}
+@keyframes lgHalo{0%,100%{opacity:.72;transform:scale(1)}50%{opacity:1;transform:scale(1.04)}}
+
+.lg-card{position:relative;box-sizing:border-box;z-index:1;border-radius:26px;color-scheme:dark;
+  background:
+    linear-gradient(158deg,rgba(255,255,255,.105) 0%,rgba(255,255,255,.032) 44%,rgba(255,255,255,.062) 100%),
+    rgba(8,9,13,.34);
+  -webkit-backdrop-filter:blur(34px) saturate(175%);
+  backdrop-filter:blur(34px) saturate(175%);
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:
+    0 44px 96px -44px rgba(0,0,0,.95),
+    0 1px 0 rgba(255,255,255,.14) inset,
+    0 -40px 70px -50px rgba(229,27,50,.75) inset;
+  overflow:hidden;
+  transition:height .5s var(--lg-ease-out)}
+.lg-card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.02) 16%,rgba(255,255,255,0) 74%,rgba(255,255,255,.05));opacity:.85}
+.lg-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;mix-blend-mode:screen;
+  background:
+    radial-gradient(110% 58% at 92% -10%,rgba(229,27,50,.24),rgba(229,27,50,0) 60%),
+    radial-gradient(90% 52% at 2% 114%,rgba(229,27,50,.14),rgba(229,27,50,0) 62%)}
+.lg-card.is-up{/* face switch */}
+
+.lg-bracket{position:absolute;width:28px;height:28px;pointer-events:none;z-index:2;opacity:.55}
+.lg-bracket--tl{top:-8px;inset-inline-start:-8px;border-inline-start:1px solid rgba(255,255,255,.4);border-top:1px solid rgba(255,255,255,.4);border-start-start-radius:7px}
+.lg-bracket--br{bottom:-8px;inset-inline-end:-8px;border-inline-end:1px solid rgba(255,255,255,.4);border-bottom:1px solid rgba(255,255,255,.4);border-end-end-radius:7px}
+
+.lg-lang{position:absolute;top:11px;inset-inline-end:11px;z-index:5;display:flex;gap:1px;padding:2px;border-radius:9px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);opacity:.75;transition:opacity .2s}
+.lg-lang:hover{opacity:1}
+.lg-lang__btn{border:0;background:transparent;color:var(--lg-silver);font:inherit;font-size:10px;font-weight:800;
+  letter-spacing:.04em;padding:3px 6px;border-radius:7px;cursor:pointer;line-height:1}
+.lg-lang__btn[aria-pressed="true"]{background:rgba(229,27,50,.22);color:#fff;box-shadow:0 0 0 1px rgba(229,27,50,.5) inset}
+
+/* ---------------- faces ---------------- */
+.lg-face{position:absolute;top:0;inset-inline:0;padding:24px 20px 18px;color:#fff;z-index:1;
+  transition:none;transform-origin:50% 50%}
+/* face visibility is driven by the 3D rotate below, not by a cross-fade */
+
+.lg-pane{position:relative;padding:24px 20px 18px;color:#fff;z-index:1}
+@media (max-width:380px){.lg-pane{padding:20px 16px 16px}}
+.lg-h{font-size:21px;font-weight:800;letter-spacing:-.4px;margin:0;line-height:1.25}
+.lg-h em{font-style:normal;color:#FF5A6B;text-shadow:0 0 22px rgba(229,27,50,.55)}
+.lg-sub{margin:7px 0 16px;font-size:12.5px;line-height:1.7;color:var(--lg-silver)}
+
+.lg-label{display:block;font-size:11.5px;font-weight:600;letter-spacing:.01em;color:var(--lg-silver);
+  margin:12px 0 6px;transition:color .22s var(--lg-ease)}
+.lg-field{position:relative;display:flex;align-items:center;border-radius:14px;
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));
+  border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
+  transition:border-color .22s,box-shadow .26s,background-color .22s}
+.lg-field:focus-within{border-color:rgba(229,27,50,.72);background:rgba(255,255,255,.072);
+  box-shadow:0 0 0 3px rgba(229,27,50,.15),0 0 26px -8px rgba(229,27,50,.85)}
+.lg-field__ico{display:flex;align-items:center;justify-content:center;width:40px;flex:0 0 auto;color:var(--lg-silver);transition:color .22s}
+.lg-field__ico svg{width:17px;height:17px;display:block}
+.lg-field:focus-within .lg-field__ico{color:var(--lg-red-lift)}
+.lg-field input,.lg-field select{flex:1 1 auto;min-width:0;width:100%;background:transparent;border:0;outline:none;
+  color:#fff;font:inherit;font-size:15px;height:50px;padding:0 12px 0 2px;-webkit-appearance:none;appearance:none}
+[dir="ltr"] .lg-field input,[dir="ltr"] .lg-field select{padding:0 2px 0 12px}
+.lg-field input::placeholder{color:rgba(141,146,156,.7)}
+.lg-field select{color:#fff;cursor:pointer}
+.lg-field select option{background:#15161d;color:#fff}
+.lg-field--sel::after{content:"";position:absolute;inset-inline-end:15px;top:50%;width:0;height:0;pointer-events:none;
+  border-left:4.5px solid transparent;border-right:4.5px solid transparent;border-top:5px solid var(--lg-silver);
+  transform:translateY(-1px)}
+.lg-card[dir="rtl"] .lg-field--pw input{padding-left:44px;padding-right:12px}
+.lg-card[dir="ltr"] .lg-field--pw input{padding-right:44px;padding-left:12px}
+.lg-card[dir="rtl"] .lg-eye{right:auto;left:6px}
+.lg-card[dir="ltr"] .lg-eye{left:auto;right:6px}
+.lg-eye{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;
+  display:flex;align-items:center;justify-content:center;border:0;border-radius:10px;background:transparent;
+  color:var(--lg-silver);cursor:pointer;transition:color .18s,background-color .18s}
+.lg-eye svg{width:17px;height:17px;display:block}
+.lg-eye:hover{color:#fff;background:rgba(255,255,255,.07)}
+.lg-eye .lg-eye__on{display:none}
+.lg-eye.is-on .lg-eye__on{display:block}
+.lg-eye.is-on .lg-eye__off{display:none}
+
+.lg-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 0}
+.lg-check{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--lg-silver);cursor:pointer;user-select:none}
+.lg-check input{-webkit-appearance:none;appearance:none;flex:0 0 auto;width:18px;height:18px;margin:0;border-radius:6px;
+  border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.05);position:relative;cursor:pointer;transition:background-color .18s,border-color .18s,box-shadow .18s}
+.lg-check input:checked{border-color:rgba(255,255,255,.4);
+  background:linear-gradient(160deg,#ff3448,#c21326);box-shadow:0 0 16px -3px rgba(229,27,50,.9)}
+.lg-check input:checked::after{content:"";position:absolute;inset-inline-start:5.5px;top:2px;width:5px;height:9px;
+  border:solid #fff;border-width:0 2px 2px 0;transform:rotate(42deg)}
+.lg-forgot{background:none;border:0;padding:0;color:var(--lg-red-lift);font:inherit;font-size:12.5px;font-weight:600;
+  cursor:pointer;text-underline-offset:3px;transition:color .18s}
+.lg-forgot:hover{color:#fff;text-decoration:underline}
+
+.lg-cta{position:relative;width:100%;height:50px;margin-top:18px;border-radius:14px;cursor:pointer;overflow:hidden;
+  border:1px solid rgba(255,255,255,.16);color:#fff;font:inherit;font-size:15px;font-weight:800;letter-spacing:.01em;
+  background:linear-gradient(160deg,#f0273c 0%,var(--lg-red) 44%,#b01126 100%);
+  box-shadow:0 16px 36px -16px rgba(229,27,50,.95), inset 0 1px 0 rgba(255,255,255,.4);
+  transition:transform .16s var(--lg-ease),box-shadow .24s,filter .24s}
+.lg-cta::after{content:"";position:absolute;top:-10%;inset-inline-start:-60%;width:45%;height:120%;
+  background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.34),rgba(255,255,255,0));
+  transform:skewX(-18deg);transition:inset-inline-start .62s var(--lg-ease)}
+.lg-cta:hover::after{inset-inline-start:118%}
+.lg-cta:active{transform:translateY(1px) scale(.994);box-shadow:0 8px 20px -14px rgba(229,27,50,.9), inset 0 1px 0 rgba(255,255,255,.3)}
+.lg-cta:focus-visible{outline:2px solid rgba(255,255,255,.85);outline-offset:3px}
+.lg-cta[disabled]{cursor:default;filter:saturate(.7) brightness(.88)}
+.lg-cta__label{display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:opacity .18s}
+.lg-cta__label svg{width:17px;height:17px}
+.lg-cta.is-loading .lg-cta__label{opacity:0}
+.lg-spin{position:absolute;inset:0;display:none;align-items:center;justify-content:center}
+.lg-cta.is-loading .lg-spin{display:flex}
+.lg-spin i{width:19px;height:19px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;
+  animation:lgSpin .7s linear infinite}
+@keyframes lgSpin{to{transform:rotate(360deg)}}
+
+.lg-or{display:flex;align-items:center;gap:12px;margin:18px 0 12px;color:rgba(141,146,156,.85);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+.lg-or::before,.lg-or::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.16),rgba(255,255,255,0))}
+.lg-google{width:100%;height:48px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;
+  border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.055);color:#fff;
+  font:inherit;font-size:14px;font-weight:600;transition:background-color .22s,border-color .22s,transform .16s}
+.lg-google svg{width:18px;height:18px;flex:0 0 auto}
+.lg-google:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28)}
+.lg-google:active{transform:translateY(1px)}
+.lg-switch{margin:14px 0 0;text-align:center;font-size:12.5px;color:var(--lg-silver)}
+.lg-link{background:none;border:0;padding:2px 4px;color:var(--lg-red-lift);font:inherit;font-weight:800;cursor:pointer;transition:color .18s}
+.lg-link:hover{color:#fff}
+.lg-hint{margin:8px 0 0;font-size:11px;line-height:1.7;color:rgba(141,146,156,.85)}
+.lg-hint bdi{color:#fff}
+
+.lg-formmsg{margin:12px 0 0;font-size:12.5px;font-weight:600;line-height:1.7;color:#FF5A6B;text-align:start}
+.lg-formmsg:empty{display:none}
+.lg-formmsg.ok{color:#57d99f}
+.lg-field.is-bad{border-color:rgba(229,27,50,.85);box-shadow:0 0 0 3px rgba(229,27,50,.16)}
+.lg-msg{margin:14px 2px 0;min-height:17px;text-align:center;font-size:12.5px;line-height:1.7;color:var(--lg-red-lift)}
+#msg.lg-msg{margin-top:14px}
+#msg.ok,.lg-msg.ok{color:#57d99f}
+#msg.err,.lg-msg.err{color:var(--lg-red-lift)}
+
+/* card entrance + staggered children */
+/* the entry animation lives on the flat stage, never on the 3D card: any animation on
+   the preserve-3d element makes Chrome paint the back face instead of culling it */
+.lg-stage{animation:lgCardIn .72s var(--lg-ease-out) both}
+@keyframes lgCardIn{from{opacity:0}to{opacity:1}}
+.lg-face > *{animation:lgRowIn .58s var(--lg-ease-out) both}
+.lg-face > *:nth-child(1){animation-delay:.10s}
+.lg-face > *:nth-child(2){animation-delay:.14s}
+.lg-face > *:nth-child(3){animation-delay:.18s}
+.lg-face > *:nth-child(4){animation-delay:.22s}
+.lg-face > *:nth-child(5){animation-delay:.26s}
+.lg-face > *:nth-child(6){animation-delay:.30s}
+.lg-face > *:nth-child(7){animation-delay:.34s}
+.lg-face > *:nth-child(8){animation-delay:.38s}
+.lg-face > *:nth-child(9){animation-delay:.42s}
+.lg-face > *:nth-child(10){animation-delay:.46s}
+.lg-face > *:nth-child(11){animation-delay:.50s}
+.lg-face > *:nth-child(12){animation-delay:.54s}
+.lg-face > *:nth-child(n+13){animation-delay:.58s}
+@keyframes lgRowIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---------------- code sheets ---------------- */
+.l832-sheet{position:fixed;inset:0;z-index:10000;display:flex;align-items:flex-start;justify-content:center;box-sizing:border-box;
+  padding:18px;overflow:auto;
+  background:rgba(4,5,9,.58);
+  -webkit-backdrop-filter:blur(16px) saturate(130%);
+  backdrop-filter:blur(16px) saturate(130%);
+  animation:lgFade .22s linear both}
+@keyframes lgFade{from{opacity:0}to{opacity:1}}
+.l832-sheet__card{position:relative;box-sizing:border-box;width:100%;min-width:0;max-width:364px;margin-top:8vh;padding:24px 20px 18px;border-radius:24px;
+  color:#fff;color-scheme:dark;
+  background:linear-gradient(158deg,rgba(255,255,255,.105) 0%,rgba(255,255,255,.032) 46%,rgba(255,255,255,.06) 100%),rgba(11,12,17,.74);
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 44px 96px -44px rgba(0,0,0,.95), 0 1px 0 rgba(255,255,255,.16) inset, 0 -36px 64px -48px rgba(229,27,50,.8) inset;
+  -webkit-backdrop-filter:blur(26px) saturate(160%);
+  backdrop-filter:blur(26px) saturate(160%);
+  animation:lgSheetIn .42s var(--lg-ease-out) both}
+@keyframes lgSheetIn{from{opacity:0;transform:translateY(16px) scale(.975)}to{opacity:1;transform:none}}
+.l832-sheet__title{margin:0 0 6px;font-size:19px;line-height:1.35;font-weight:800;color:#fff}
+.l832-sheet__sub{margin:0 0 16px;font-size:13px;line-height:1.75;color:var(--lg-silver)}
+.l832-sheet__warn{margin:0 0 14px;font-size:12.5px;line-height:1.7;color:var(--lg-red-lift)}
+.l832-sheet__msg{margin:10px 0 0;min-height:18px;font-size:12.5px;line-height:1.7;color:var(--lg-red-lift)}
+.l832-sheet__cta{width:100%;height:50px;margin-top:16px;border-radius:14px;border:1px solid rgba(255,255,255,.16);
+  color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer;
+  background:linear-gradient(160deg,#f0273c 0%,var(--lg-red) 44%,#b01126 100%);
+  box-shadow:0 16px 34px -16px rgba(229,27,50,.9), inset 0 1px 0 rgba(255,255,255,.36);
+  transition:transform .16s var(--lg-ease),filter .2s}
+.l832-sheet__cta:active{transform:translateY(1px) scale(.995)}
+.l832-sheet__cta[disabled]{filter:saturate(.7) brightness(.88);cursor:default}
+.l832-sheet__row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.l832-sheet__back,.l832-sheet__again{border:0;background:none;font:inherit;font-size:13px;cursor:pointer;padding:8px 2px}
+.l832-sheet__back{color:var(--lg-silver)}
+.l832-sheet__back:hover{color:#fff}
+.l832-sheet__again{color:var(--lg-red-lift);font-weight:700;display:none}
+.l832-sheet__again:hover{color:#fff}
+.l832-sheet__field{position:relative;display:flex;align-items:center;margin-top:10px;border-radius:14px;
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.115);transition:border-color .22s,box-shadow .22s}
+.l832-sheet__field:focus-within{border-color:rgba(229,27,50,.72);box-shadow:0 0 0 3px rgba(229,27,50,.15)}
+.l832-sheet__field input{flex:1 1 auto;min-width:0;background:transparent;border:0;outline:none;color:#fff;
+  font:inherit;font-size:14.5px;height:48px;padding:0 12px}
+.l832-sheet__field input::placeholder{color:rgba(141,146,156,.7)}
+.l832-sheet__input{width:100%;box-sizing:border-box;height:48px;border-radius:14px;padding:0 12px;
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));
+  border:1px solid rgba(255,255,255,.12);color:#fff;font:inherit;font-size:14.5px;outline:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07);transition:border-color .22s,box-shadow .22s}
+.l832-sheet__input::placeholder{color:rgba(141,146,156,.7)}
+.l832-sheet__input:focus{border-color:rgba(229,27,50,.72);box-shadow:0 0 0 3px rgba(229,27,50,.15)}
+.l832-sheet__input[dir="ltr"]{text-align:left}
+
+/* ---------------- six-box code input ---------------- */
+.l832-otp{--red:#E51B32;--ink:#ffffff;--grey:#8D929C;--hair:rgba(255,255,255,.15);--fill:rgba(255,255,255,.05);--soft:rgba(255,255,255,.03);
+  --gap:8px;--w:46px;--h:56px;--dur:520ms;--ease:cubic-bezier(.2,.7,.25,1);
+  position:relative;direction:ltr;display:block;width:100%;max-width:100%;color:var(--ink)}
+.l832-otp__stage{position:relative;width:100%;height:56px}
+.l832-otp__row{position:relative;display:flex;direction:ltr;gap:var(--gap);justify-content:flex-start}
+.l832-otp--ar .l832-otp__row{justify-content:flex-end}
+.l832-otp--grid .l832-otp__row{display:grid;direction:ltr;grid-template-columns:repeat(3,var(--w));
+  grid-auto-rows:var(--h);gap:var(--gap);justify-content:center;width:100%}
+.l832-otp__slot{position:relative;width:var(--w);height:var(--h);border-radius:14px;background:var(--fill);
+  border:1px solid var(--hair);box-sizing:border-box;display:flex;align-items:center;justify-content:center;
+  font-family:'Courier New',Courier,Menlo,Consolas,monospace;font-size:23px;color:var(--ink);line-height:1;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1);
+  transition:box-shadow .18s ease,border-color .18s ease,background-color .18s ease;
+  will-change:transform;cursor:text}
+.l832-otp__slot[data-on="1"]{border-color:rgba(255,255,255,.5);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.34),0 0 0 3px rgba(229,27,50,.18),0 0 22px -8px rgba(229,27,50,.95)}
+.l832-otp__slot[data-bad="1"]{border-color:var(--red);
+  box-shadow:inset 0 0 0 1px var(--red),0 0 0 3px rgba(229,27,50,.16)}
+.l832-otp--grid .l832-otp__slot{border-color:rgba(255,255,255,.38)}
+.l832-otp__d{position:relative;z-index:3;display:inline-block}
+.l832-otp__wire{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2;opacity:0}
+.l832-otp--grid .l832-otp__wire{opacity:1}
+.l832-otp__seg{position:absolute;left:0;top:0;height:2px;width:0;border-radius:2px;transform-origin:0 50%;will-change:transform;
+  background:linear-gradient(90deg,rgba(255,255,255,.85),rgba(229,27,50,.9));
+  box-shadow:0 0 10px rgba(229,27,50,.65)}
+.l832-otp--shake .l832-otp__row{animation:l832shake .38s ease}
+@keyframes l832shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}
+  60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.l832-otp__in{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;background:transparent;
+  font-size:16px;caret-color:transparent;cursor:text;z-index:4}
+.l832-otp__timer{margin:10px 0 0;font-size:12px;line-height:1.6;color:var(--grey);text-align:start;
+  font-family:'Courier New',Courier,Menlo,Consolas,monospace;letter-spacing:.2px;display:none}
+.l832-otp__timer[data-on="1"]{display:block}
+.l832-otp__timer[data-low="1"]{color:#FF5A6B}
+.l832-otp__timer bdi{unicode-bidi:isolate}
+.l832-otp__again{margin-top:12px;padding:9px 14px;border-radius:11px;border:1px solid rgba(229,27,50,.5);
+  background:rgba(229,27,50,.14);color:#fff;font:inherit;font-size:13px;font-weight:700;display:none;
+  width:fit-content;margin-right:auto;cursor:pointer;transition:background-color .18s,border-color .18s}
+.l832-otp__again:hover{background:rgba(229,27,50,.24);border-color:rgba(229,27,50,.7)}
+.l832-otp--ar .l832-otp__again{margin-right:0;margin-left:auto}
+.l832-otp--ar .l832-otp__err{text-align:right}
+.l832-otp--en .l832-otp__err{text-align:left}
+.l832-otp[data-dead="1"] .l832-otp__again{display:block}
+.l832-otp[data-dead="1"] .l832-otp__slot{opacity:.42}
+.l832-otp[data-dead="1"] .l832-otp__in{pointer-events:none}
+.l832-otp__err{margin:12px 0 0;font-family:inherit;font-size:13px;line-height:1.7;color:#FF5A6B;
+  text-align:start;display:none}
+.l832-otp[data-err="1"] .l832-otp__err{display:block}
+@media (max-width:400px){
+  .l832-otp{--gap:6px;--w:42px;--h:52px}
+  .l832-otp__stage{height:52px}
+  .l832-otp__slot{font-size:21px}
+}
+
+/* ---------------- landing page polish (only when the glass card is present) ---------------- */
+html{overflow-x:hidden}
+body.lg-auth{background:#08090D;overflow-x:hidden}
+body.lg-auth::before{display:none}
+body.lg-auth .wrap{display:flex;flex-direction:column;max-width:520px;padding:10px 16px 44px}
+body.lg-auth.has-hero .brand,body.lg-auth.has-hero h1,body.lg-auth.has-hero .lede{display:none}
+body.lg-auth .lg-bg{order:0}
+body.lg-auth .lg-hero{order:1}
+body.lg-auth #auth{order:2}
+body.lg-auth #signedin{order:2;width:100%}
+body.lg-auth .feat{order:3;gap:10px;margin-top:24px}
+body.lg-auth footer{order:4;color:rgba(141,146,156,.7)}
+body.lg-auth .feat div{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:11px 13px;backdrop-filter:blur(8px)}
+body.lg-auth .feat .dot{background:var(--lg-red);box-shadow:0 0 10px rgba(229,27,50,.8)}
+body.lg-auth #signedin{background:linear-gradient(158deg,rgba(255,255,255,.1),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.14);
+  border-radius:22px;padding:20px;backdrop-filter:blur(24px) saturate(150%);color:#fff;box-shadow:0 34px 80px -40px rgba(0,0,0,.9)}
+body.lg-auth #signedin h2{font-size:15px;font-weight:700;margin:0 0 14px}
+body.lg-auth #signedin .btn{background:linear-gradient(160deg,#f0273c,var(--lg-red) 45%,#b01126);border:1px solid rgba(255,255,255,.16);
+  border-radius:14px;height:48px;font-weight:800;color:#fff;box-shadow:0 14px 32px -16px rgba(229,27,50,.9)}
+body.lg-auth #signedin .btn.ghost{background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.16);box-shadow:none;font-weight:600}
+
+/* ---------------- responsive + motion preferences ---------------- */
+@media (max-width:380px){
+  .lg-face{padding:20px 16px 18px}
+  .lg-h{font-size:19.5px}
+  .lg-field input,.lg-field select{height:48px;font-size:14.5px}
+  .lg-cta,.l832-sheet__cta{height:48px}
+  .l832-sheet__card{padding:20px 16px 16px;border-radius:22px}
+}
+@media (min-width:560px){
+  .lg-h{font-size:23px}
+  .lg-face{padding:28px 24px 26px}
+  .lg-wordmark{font-size:30px}
+}
+@media (prefers-reduced-motion:reduce){
+  .lg-bg *,.lg-halo,.lg-stage,.lg-card,.lg-face > *{animation:none!important}
+  .lg-card,.lg-face,.l832-sheet,.l832-sheet__card{transition:opacity .18s linear!important;animation:none!important}
+  /* the faces must keep their 3D placement: resetting the transforms would stack
+     both faces on top of each other. Only the turn itself is switched off. */
+  .lg-card,.lg-card.is-up{transition:none!important;transform-style:preserve-3d}
+  .lg-stage.is-turning::after{display:none}
+  .lg-cta::after{display:none}
+}
+
+/* ---------------- small extras ---------------- */
+.lg-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lg-two .lg-label{margin-top:12px}
+.lg-card[dir="rtl"] .lg-arrow{transform:scaleX(-1)}
+.lg-face .lg-label:first-of-type{margin-top:14px}
+.lg-field--sel select{padding-inline-end:30px}
+.lg-field input[type="date"]::-webkit-calendar-picker-indicator{opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.lg-field input[type="date"]{position:relative}
+.lg-card [aria-hidden="true"]{pointer-events:none}
+
+/* ============================================================
+   3D FLIP CARD  (appended layer — overrides the flat face swap)
+   One card in 3D space, two faces back to back, rotateY on the
+   parent. The glass itself lives on a per-face layer, because a
+   backdrop-filter on the rotating element would flatten the 3D
+   context and both faces would paint at once.
+   ============================================================ */
+.lg-stage{position:relative;perspective:1400px;perspective-origin:50% 38%;z-index:1;width:100%}
+.lg-card{background:none;border:0;box-shadow:none;overflow:visible;height:0;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  transform-style:preserve-3d;will-change:transform;
+  transition:transform 950ms cubic-bezier(.32,.06,.22,1), height 560ms var(--lg-ease-out)}
+.lg-card::before,.lg-card::after{display:none}
+.lg-card.is-up{transform:rotateY(-180deg)}
+
+/* overflow MUST stay visible here: a clip on a rotated face makes Chrome paint the
+   back face anyway (the cull is ignored) and the card shows a mirrored face */
+.lg-face{position:absolute;inset:0;border-radius:26px;overflow:visible;opacity:1;
+  padding:24px 20px 18px;color:#fff;
+  -webkit-backface-visibility:hidden;backface-visibility:hidden;
+  transform-style:flat;transition:none}
+.lg-face--up{transform:rotateY(180deg)}
+.lg-card:not(.is-up) .lg-face--up{opacity:1;transform:rotateY(180deg);pointer-events:none}
+.lg-card.is-up .lg-face--in{opacity:1;transform:none;pointer-events:none}
+.lg-card.is-up .lg-face--up{opacity:1;transform:rotateY(180deg);pointer-events:auto}
+/* backface-visibility does the culling now that no animation, filter or clip sits on the
+   faces. is-turned (set from the matrix at the halfway point) only decides which face
+   takes a tap mid-turn, so a tap never lands on the face that is not painted. */
+.lg-card:not(.is-turned) .lg-face--up{pointer-events:none}
+.lg-card.is-turned .lg-face--in{pointer-events:none}
+.lg-card.is-turned .lg-face--up{pointer-events:auto}
+
+.lg-face__glass{position:absolute;inset:0;border-radius:inherit;z-index:0;pointer-events:none;
+  background:
+    linear-gradient(158deg,rgba(255,255,255,.105) 0%,rgba(255,255,255,.032) 44%,rgba(255,255,255,.062) 100%),
+    rgba(8,9,13,.34);
+  -webkit-backdrop-filter:blur(34px) saturate(175%);
+  backdrop-filter:blur(34px) saturate(175%);
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 44px 96px -44px rgba(0,0,0,.95),0 1px 0 rgba(255,255,255,.14) inset,0 -40px 70px -50px rgba(229,27,50,.75) inset}
+.lg-face__glass::before{content:"";position:absolute;inset:0;border-radius:inherit;
+  background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.02) 16%,rgba(255,255,255,0) 74%,rgba(255,255,255,.05));opacity:.85}
+.lg-face__glass::after{content:"";position:absolute;inset:0;border-radius:inherit;mix-blend-mode:screen;
+  background:radial-gradient(110% 58% at 92% -10%,rgba(229,27,50,.24),rgba(229,27,50,0) 60%),
+             radial-gradient(90% 52% at 2% 114%,rgba(229,27,50,.14),rgba(229,27,50,0) 62%)}
+.lg-face > *:not(.lg-face__glass):not(.lg-bracket){position:relative;z-index:1}
+
+/* the red edge that runs round the card while it turns */
+.lg-stage.is-turning::after{content:"";position:absolute;inset:-8px;border-radius:34px;pointer-events:none;z-index:3;
+  background:radial-gradient(58% 58% at 50% 50%,rgba(229,27,50,.3),rgba(229,27,50,0) 72%);
+  filter:blur(26px);animation:lgTurn 950ms ease-in-out both}
+@keyframes lgTurn{0%{opacity:0;transform:scale(.98)}38%{opacity:.95;transform:scale(1.01)}100%{opacity:0;transform:scale(1.02)}}
+
+/* ---------------- draggable language switch ---------------- */
+.lg-lang{position:absolute;top:10px;inset-inline-end:12px;z-index:6;display:flex;align-items:center;gap:0;
+  padding:3px;border-radius:12px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
+  background:rgba(12,13,18,.55);border:1px solid rgba(255,255,255,.12);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:.9;transition:opacity .2s}
+.lg-lang:hover{opacity:1}
+.lg-lang.is-drag{cursor:grabbing;opacity:1}
+.lg-lang__thumb{position:absolute;top:3px;bottom:3px;left:0;border-radius:9px;width:0;
+  background:linear-gradient(160deg,rgba(240,39,60,.5),rgba(178,17,38,.55));
+  box-shadow:0 0 0 1px rgba(229,27,50,.6) inset,0 0 16px -5px rgba(229,27,50,.95);
+  transition:transform .3s var(--lg-ease),width .3s var(--lg-ease)}
+.lg-lang.is-drag .lg-lang__thumb{transition:none}
+.lg-lang__btn{position:relative;z-index:1;border:0;background:none;color:var(--lg-silver);font:inherit;
+  font-size:10px;font-weight:800;letter-spacing:.04em;padding:4px 9px;border-radius:9px;cursor:pointer;line-height:1}
+.lg-lang__btn[aria-pressed="true"]{color:#fff}
+
+/* ---------------- date field: our own placeholder, native picker kept ---------------- */
+.lg-field--date{position:relative}
+.lg-field--date .lg-date__ph{position:absolute;inset-inline-start:40px;top:50%;transform:translateY(-50%);
+  color:rgba(141,146,156,.72);font-size:15px;line-height:1;pointer-events:none;z-index:1;white-space:nowrap;
+  display:none}
+.lg-field--date.is-empty .lg-date__ph{display:block}
+.lg-field--date.is-empty input{color:transparent}
+.lg-field--date input[type="date"]::-webkit-datetime-edit{color:inherit}
+.lg-field--date.is-empty input[type="date"]::-webkit-datetime-edit{color:transparent}
+
+/* ---------------- desktop: everything scales with the viewport ---------------- */
+@media (min-width:560px){
+  body.lg-auth .wrap{max-width:min(760px,94vw)}
+  .lg-shell{max-width:clamp(404px,30vw + 160px,620px)}
+  .lg-face{padding:clamp(24px,1.1vw + 18px,36px) clamp(20px,1.1vw + 14px,34px) clamp(18px,.8vw + 12px,28px)}
+  .lg-h{font-size:clamp(21px,.55vw + 16px,30px)}
+  .lg-sub{font-size:clamp(12.5px,.35vw + 10.5px,15.5px);margin-bottom:clamp(16px,.6vw + 12px,22px)}
+  .lg-label{font-size:clamp(11.5px,.4vw + 9px,14px);margin:clamp(12px,.5vw + 9px,17px) 0 clamp(6px,.25vw + 5px,8px)}
+  .lg-field input,.lg-field select{height:clamp(50px,1.2vw + 38px,62px);font-size:clamp(15px,.35vw + 13px,17.5px)}
+  .lg-field__ico{width:clamp(40px,1vw + 32px,50px)}
+  .lg-field__ico svg{width:clamp(17px,.4vw + 14px,20px);height:clamp(17px,.4vw + 14px,20px)}
+  .lg-cta{height:clamp(50px,1.4vw + 38px,64px);font-size:clamp(15px,.4vw + 13px,18px);margin-top:clamp(18px,.6vw + 12px,24px)}
+  .lg-google{height:clamp(48px,1.2vw + 36px,60px);font-size:clamp(14px,.35vw + 12px,16.5px)}
+  .lg-switch,.lg-row{font-size:clamp(12.5px,.3vw + 11px,14.5px)}
+  .lg-formmsg{font-size:clamp(12.5px,.3vw + 11px,14.5px)}
+  .lg-wordmark{font-size:clamp(27px,.8vw + 22px,38px)}
+  .lg-kicker{font-size:clamp(11px,.25vw + 9.5px,13px)}
+  .lg-tag{font-size:clamp(12.5px,.3vw + 11px,15px)}
+  .lg-mark{width:clamp(48px,1.2vw + 40px,60px);height:clamp(48px,1.2vw + 40px,60px)}
+  .lg-date__ph{font-size:clamp(15px,.35vw + 13px,17.5px)}
+  .lg-lang__btn{font-size:clamp(10px,.2vw + 9px,12px);padding:clamp(4px,.2vw + 3px,6px) clamp(9px,.4vw + 7px,13px)}
+}
+@media (min-width:1200px){
+  body.lg-auth .wrap{max-width:min(860px,92vw)}
+}
+
+/* ---------------- viewport safety: never cut by the browser bar ---------------- */
+body.lg-auth{min-height:100svh}
+body.lg-auth .wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.lg-shell{padding-bottom:env(safe-area-inset-bottom,0px)}
+
+/* React path: the face carries the padding now */
+.lg-pane{padding:0}
+
+/* ---------------- date field: our own text field, native picker behind it ----------------
+   A native type="date" draws its own placeholder in the browser's locale and direction:
+   Arabic glyphs in English mode, reversed glyphs in Arabic mode. So the visible control is
+   a plain text input with our own LTR placeholder, and the native input is only a picker. */
+.lg-field--date{position:relative}
+.lg-field--date input[type="text"]{letter-spacing:.02em;flex:1 1 auto;width:0;min-width:0}
+.lg-field--date input.lg-date__native{position:absolute;inset-inline-end:0;bottom:0;width:1px;height:1px;min-width:0;flex:0 0 auto;opacity:0;pointer-events:none;border:0;padding:0}
+.lg-date__pick{border:0;background:none;padding:0;cursor:pointer;color:var(--lg-silver);transition:color .2s}
+.lg-date__pick:hover,.lg-date__pick:focus-visible{color:var(--lg-red-lift)}
+.lg-field--date.is-empty input[type="text"]::placeholder{color:rgba(141,146,156,.72)}
+
+/* the date column carries a longer string than the gender column: give it the room */
+@media (max-width:420px){
+  /* one under the other on a phone: a date needs the full width of the card */
+  .lg-two{grid-template-columns:1fr;gap:0}
+  .lg-two > div + div .lg-label{margin-top:12px}
+  .lg-field--date .lg-field__ico{width:34px}
+  .lg-field--date .lg-field__ico svg{width:16px;height:16px}
+  .lg-field--date input[type="text"]{font-size:14px}
+  .lg-field--date input[type="text"]::placeholder{font-size:13.5px}
+}

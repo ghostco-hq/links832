@@ -1,0 +1,190 @@
+<!-- ============================================================
+     SIGN-IN WITH A CODE  (glass card, six-box input, live countdown)
+     Needs the OTP component once in the page: paste the contents of
+     8-otp-component.html (its <style> and <script>) before this snippet.
+     Your existing sign-in form keeps its email and password fields and its
+     button; instead of posting to /api/auth/login itself, the button calls:
+         L832SignIn(email, password)
+     The code sheet appears after the password is accepted. On success the
+     token is written to localStorage dl_sess and the page reloads.
+     Nothing changes when the relay is off: the call returns {ok:true} straight away.
+     Paste at the end of <body>, after the panel script.
+     ============================================================ -->
+<script>
+(function () {
+  var API = "https://dost-links-stats.hshshhjdjdj47.workers.dev";
+  var K = "dl_sess";
+  var T = {
+    ar: {
+      title: "كود الدخول",
+      sub: "بعتنا كود من ست أرقام على إيميلك. اكتبه هون.",
+      resend: "أرسل كود جديد",
+      wrong: "الكود غلط",
+      offline: "ما في اتصال",
+      expired: "انتهى الكود",
+      maybe: "بعتنا الكود، بس ما قدرنا نتأكد إنه وصل. إذا ما وصلك، اطلب كود جديد."
+    },
+    en: {
+      title: "Sign-in code",
+      sub: "We sent a six-digit code to your email. Type it here.",
+      resend: "Send a new code",
+      wrong: "That code is wrong",
+      offline: "No connection",
+      expired: "Code expired",
+      maybe: "We sent the code but could not confirm delivery. If it does not arrive, ask for a new one."
+    }
+  };
+  function lang() { return (document.documentElement.lang || "ar").toLowerCase().indexOf("en") === 0 ? "en" : "ar"; }
+  function tok() { try { return localStorage.getItem(K) || ""; } catch (e) { return ""; } }
+  function post(path, body) {
+    return fetch(API + path, {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: "Bearer " + tok() },
+      body: JSON.stringify(body || {})
+    }).then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j || {} }; }, function () { return { status: r.status, body: {} }; }); });
+  }
+
+  // one white sheet, one six-box input, one countdown
+  function sheet(opts) {
+    var old = document.getElementById("l832code");
+    if (old) old.remove();
+    var L = T[opts.lang || lang()] || T.ar;
+    var wrap = document.createElement("div");
+    wrap.id = "l832code";
+    wrap.setAttribute("dir", (opts.lang || lang()) === "en" ? "ltr" : "rtl");
+    wrap.className = "l832-sheet";
+    wrap.innerHTML =
+      '<div class="l832-sheet__card">' +
+        '<h2 class="l832-sheet__title">' + L.title + '</h2>' +
+        '<p class="l832-sheet__sub">' + L.sub + '</p>' +
+        (opts.maybeDelivered ? '<p class="l832-sheet__warn">' + (L.maybe || "") + '</p>' : '') +
+        '<div id="l832codeSlot"></div>' +
+        '<p id="l832codeMsg" class="l832-sheet__msg"></p>' +
+        (opts.password ? '<input id="l832pwIn" type="password" autocomplete="new-password" placeholder="' + (opts.pwPlaceholder || "") + '" class="l832-sheet__input" />' : '') +
+        '<button id="l832codeGo" class="l832-sheet__cta" type="button">' + (opts.goLabel || "تأكيد") + '</button>' +
+        '<div class="l832-sheet__row">' +
+          '<button id="l832codeBack" class="l832-sheet__back" type="button">' + (opts.backLabel || "رجوع") + '</button>' +
+          '<button id="l832codeAgain" class="l832-sheet__again" type="button">' + L.resend + '</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(wrap);
+
+    var msg = wrap.querySelector("#l832codeMsg");
+    var go = wrap.querySelector("#l832codeGo");
+    var again = wrap.querySelector("#l832codeAgain");
+    var otp = window.L832Otp.mount(wrap.querySelector("#l832codeSlot"), {
+      lang: opts.lang || lang(),
+      onComplete: function (code) { submit(code); }
+    });
+    var busy = false;
+    function submit(code) {
+      if (busy) return;
+      var pw = opts.password ? wrap.querySelector("#l832pwIn").value : "";
+      if (opts.password && pw.length < 8) { msg.textContent = opts.pwShort || "كلمة السر لازم ٨ أحرف على الأقل"; otp.fail(); return; }
+      busy = true; go.disabled = true; msg.textContent = "";
+      opts.onCode(code, pw, function (err) {
+        busy = false; go.disabled = false;
+        msg.textContent = "";
+        otp.fail(err || L.wrong);          // keeps the countdown running
+      }, function () {
+        busy = false;
+        otp.stopCountdown();
+        wrap.remove();
+        if (opts.onDone) opts.onDone();
+      });
+    }
+    go.onclick = function () {
+      var v = otp.value();
+      if (!v || v.length < 6) { msg.textContent = opts.needCode || "اكتب الكود"; return; }
+      submit(v);
+    };
+    wrap.querySelector("#l832codeBack").onclick = function () { otp.stopCountdown(); wrap.remove(); };
+    again.onclick = function () {
+      msg.textContent = "";
+      again.style.display = "none";
+      go.disabled = true;
+      opts.onResend(function (res) {
+        go.disabled = false;
+        if (!res || !res.ok) { again.style.display = "block"; msg.textContent = (res && res.error) || L.offline; return; }
+        startTimer(res.expiresIn);
+      });
+    };
+    function startTimer(secs) {
+      var s = parseInt(secs, 10) || 180;
+      otp.countdown(s, {
+        resendLabel: L.resend,
+        onResend: function () { again.style.display = "block"; msg.textContent = L.expired; }
+      });
+    }
+    startTimer(opts.expiresIn);
+    setTimeout(function () { otp.focus(); }, 60);
+    return { close: function () { otp.stopCountdown(); wrap.remove(); } };
+  }
+
+
+  /* ---------- the sign-in challenge, in one place ----------
+     POST /api/auth/login            -> {codeRequired, ticket, expiresIn, maybeDelivered?} or {token}
+     POST /api/auth/login/verify     -> {token} | 400 الكود غلط | 400 ما في طلب معلّق | 400 انتهت صلاحية | 429 | 403
+     POST /api/auth/challenge/resend -> {ticket, expiresIn} | {wait, ticket, expiresIn} | 400 ما في طلب معلّق
+     Only /verify creates a session. A ticket is single use, and a resend replaces it.
+     Change the shape here, not at the call sites. */
+  var CH = {
+    verify: function (ticket, code) { return post("/api/auth/login/verify", { ticket: ticket, code: code }); },
+    resend: function (ticket) { return post("/api/auth/challenge/resend", { ticket: ticket }); },
+    open: function (ticket, expiresIn, opts) {
+      opts = opts || {};
+      var L = T[opts.lang || lang()] || T.ar;
+      var cur = { ticket: ticket };
+      return sheet({
+        expiresIn: expiresIn,
+        lang: opts.lang,
+        maybeDelivered: !!opts.maybeDelivered,
+        goLabel: opts.goLabel || "تأكيد الدخول",
+        onCode: function (code, _pw, fail, done) {
+          CH.verify(cur.ticket, code).then(function (v) {
+            var b = (v && v.body) || {};
+            if (b.token) {
+              try { localStorage.setItem(K, b.token); } catch (e) {}
+              done();
+              if (opts.onDone) opts.onDone(b);
+              else location.href = "/links832/me/";
+              return;
+            }
+            fail(b.error || L.wrong);
+          }).catch(function () { fail(L.offline); });
+        },
+        onResend: function (cb) {
+          CH.resend(cur.ticket).then(function (r) {
+            var b = (r && r.body) || {};
+            if (b.ticket) {
+              cur.ticket = b.ticket;
+              cb({ ok: true, expiresIn: b.wait || b.expiresIn });
+              return;
+            }
+            cb({ ok: false, error: b.error });
+          }).catch(function () { cb({ ok: false }); });
+        }
+      });
+    }
+  };
+  window.L832Challenge = CH;
+
+  window.L832SignIn = function (email, password) {
+    return post("/api/auth/login", { email: email, password: password }).then(function (r) {
+      if (r.body && r.body.token) {
+        try { localStorage.setItem(K, r.body.token); } catch (e) {}
+        return { ok: true };
+      }
+      if (r.body && r.body.codeRequired) {
+        if (!r.body.ticket) return { ok: false, error: (r.body && r.body.error) || "ما وصل طلب التأكيد" };
+        CH.open(r.body.ticket, r.body.expiresIn, {
+          goLabel: "تأكيد الدخول",
+          maybeDelivered: r.body.maybeDelivered === true
+        });
+        return { ok: true, codeRequired: true };
+      }
+      return { ok: false, error: (r.body && r.body.error) || "ما زبط الدخول" };
+    });
+  };
+})();
+</script>

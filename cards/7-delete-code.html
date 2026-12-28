@@ -1,0 +1,99 @@
+<!-- ============================================================
+     DELETE ACCOUNT WITH A CODE  (glass card, six-box input, live countdown)
+     Needs the OTP component once in the page: paste the contents of
+     8-otp-component.html (its <style> and <script>) before this snippet.
+     Your existing delete card calls:
+         L832DeleteAccount(slug, confirmValue)
+     With the relay off the call deletes straight away and returns {ok:true},
+     exactly like the current card, so nothing changes until a code really exists.
+     Paste at the end of <body>, after the panel script.
+     ============================================================ -->
+<script>
+(function () {
+  var API = "https://dost-links-stats.hshshhjdjdj47.workers.dev";
+  var K = "dl_sess";
+  function tok() { try { return localStorage.getItem(K) || ""; } catch (e) { return ""; } }
+  function post(path, body) {
+    return fetch(API + path, {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: "Bearer " + tok() },
+      body: JSON.stringify(body || {})
+    }).then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j || {} }; }, function () { return { status: r.status, body: {} }; }); });
+  }
+  function finish() {
+    try { localStorage.removeItem(K); } catch (e) {}
+    location.replace("/?deleted=1");
+  }
+  function askCode(ticket, slug, expiresIn) {
+    var old = document.getElementById("l832del");
+    if (old) old.remove();
+    var d = document.createElement("div");
+    d.id = "l832del";
+    d.setAttribute("dir", "rtl");
+    d.className = "l832-sheet";
+    d.innerHTML =
+      '<div class="l832-sheet__card">' +
+      '<h2 class="l832-sheet__title">كود الحذف</h2>' +
+      '<p class="l832-sheet__sub">بعتنا كود من ست أرقام على إيميلك. اكتبه هون.</p>' +
+      '<p class="l832-sheet__warn">بعد الكود بينحذف الحساب نهائياً، بلا رجعة.</p>' +
+      '<div id="l832delSlot"></div>' +
+      '<p id="l832delMsg" class="l832-sheet__msg"></p>' +
+      '<button id="l832delGo" class="l832-sheet__cta" type="button">احذف نهائياً</button>' +
+      '<div class="l832-sheet__row">' +
+        '<button id="l832delBack" class="l832-sheet__back" type="button">إلغاء</button>' +
+        '<button id="l832delAgain" class="l832-sheet__again" type="button">أرسل كود جديد</button>' +
+      '</div>' +
+      '</div>';
+    document.body.appendChild(d);
+    var msg = d.querySelector("#l832delMsg");
+    var go = d.querySelector("#l832delGo");
+    var again = d.querySelector("#l832delAgain");
+    var otp = window.L832Otp.mount(d.querySelector("#l832delSlot"), {
+      lang: "ar",
+      onComplete: function (code) { submit(code); }
+    });
+    var busy = false;
+    function submit(code) {
+      if (busy) return;
+      busy = true; go.disabled = true; msg.textContent = "";
+      post("/api/account/delete/verify", { ticket: ticket, code: code, slug: slug }).then(function (r) {
+        if (r.body && r.body.ok) { otp.stopCountdown(); finish(); return; }
+        busy = false; go.disabled = false;
+        var e = (r.body && r.body.error) || "ما زبط الحذف، جرّب كمان مرة.";
+        msg.textContent = ""; otp.fail(e);
+      }).catch(function () { busy = false; go.disabled = false; msg.textContent = ""; otp.fail("ما في اتصال"); });
+    }
+    go.onclick = function () {
+      var v = otp.value();
+      if (!v || v.length < 6) { msg.textContent = "اكتب الكود"; return; }
+      submit(v);
+    };
+    d.querySelector("#l832delBack").onclick = function () { otp.stopCountdown(); d.remove(); };
+    again.onclick = function () {
+      again.style.display = "none"; msg.textContent = "";
+      post("/api/account/delete", { slug: slug, confirm: "DELETE" }).then(function (r) {
+        if (r.body && r.body.ticket) { ticket = r.body.ticket; startTimer(r.body.expiresIn); }
+        else { again.style.display = "block"; msg.textContent = "ما في اتصال"; }
+      }).catch(function () { again.style.display = "block"; msg.textContent = "ما في اتصال"; });
+    };
+    function startTimer(secs) {
+      otp.countdown(parseInt(secs, 10) || 180, {
+        resendLabel: "أرسل كود جديد",
+        onResend: function () { again.style.display = "block"; msg.textContent = "انتهى الكود"; }
+      });
+    }
+    startTimer(expiresIn);
+    setTimeout(function () { otp.focus(); }, 60);
+  }
+  window.L832DeleteAccount = function (slug, confirmValue) {
+    return post("/api/account/delete", { slug: slug, confirm: confirmValue }).then(function (r) {
+      if (r.body && r.body.ok && !r.body.codeRequired) { finish(); return { ok: true }; }
+      if (r.body && r.body.codeRequired && r.body.ticket) {
+        askCode(r.body.ticket, slug, r.body.expiresIn);
+        return { ok: true, codeRequired: true };
+      }
+      return { ok: false, error: (r.body && r.body.error) || "ما زبط الحذف" };
+    });
+  };
+})();
+</script>

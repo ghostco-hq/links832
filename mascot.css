@@ -1,0 +1,90 @@
+/* The mascot rig. One container, one character inside, one animation contract:
+   travel lives on .mascot (translate), the idle bob on .mascot__bob, and the
+   press pose on the character's own head and hands, so a different character
+   can be dropped in without touching the movement. */
+main.page .stage { position: relative; }
+.mascot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 64px;
+  height: 64px;
+  z-index: 4;
+  pointer-events: none;
+  translate: var(--mx, 0px) var(--my, 0px);
+  transform-origin: 0 100%;   /* scale keeps the paws on the ground line */
+  will-change: translate, scale;
+}
+.mascot__bob { width: 100%; height: 100%; animation: m-bob 3.4s ease-in-out infinite; }
+.mascot__body { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.35)); }
+.mascot__head { transform-box: fill-box; transform-origin: 50% 0%; transition: scale 0.32s ease, translate 0.32s ease; }
+.mascot__hand-l, .mascot__hand-r { transform-box: fill-box; transform-origin: 50% 0%; transition: rotate 0.28s ease, translate 0.28s ease; }
+.mascot.is-hands .mascot__bob { animation-play-state: paused; }
+/* press pose: head stretches down toward the button face, hands become arms that
+   land on the button's top edge. Sized to read at 390 wide, not to be subtle. */
+.mascot.is-hands .mascot__head { scale: 0.94 1.5; translate: 0 6px; }
+.mascot.is-hands .mascot__hand-l, .mascot.is-hands .mascot__hand-r { filter: drop-shadow(0 2px 3px rgba(8,12,22,0.5)); }
+/* pale arms over a pale button need an edge or they vanish */
+.mascot.is-hands[data-char="cat"] .mascot__hand-l > *, .mascot.is-hands[data-char="cat"] .mascot__hand-r > *,
+.mascot.is-hands[data-char="mochi"] .mascot__hand-l > *, .mascot.is-hands[data-char="mochi"] .mascot__hand-r > *,
+.mascot.is-hands[data-char="noqta"] .mascot__hand-l > *, .mascot.is-hands[data-char="noqta"] .mascot__hand-r > * { stroke: rgba(22,30,48,0.45); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.mascot.is-hands .mascot__hand-l { scale: 1.6 4.2; rotate: 12deg; translate: 9px 0; }
+.mascot.is-hands .mascot__hand-r { scale: 1.6 4.2; rotate: -12deg; translate: -9px 0; }
+@keyframes m-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+/* per-character idle: same rig, different way of moving */
+/* the cat: walks with a sway, twirls now and then, tail always moving */
+.mascot[data-char="cat"] .mascot__bob { animation-name: m-cat-walk; animation-duration: 1.15s; animation-timing-function: ease-in-out; }
+@keyframes m-cat-walk { 0%, 100% { translate: 0 0; rotate: -2deg; } 50% { translate: 0 -2px; rotate: 2deg; } }
+.mascot[data-char="cat"] .mascot__body { animation: m-cat-twirl 7.5s ease-in-out infinite; transform-origin: 50% 78%; }
+@keyframes m-cat-twirl { 0%, 76% { rotate: 0deg; } 82% { rotate: 200deg; } 88%, 100% { rotate: 360deg; } }
+.mascot[data-char="cat"] .mascot__tail { transform-box: fill-box; transform-origin: 8% 92%; animation: m-cat-tail 1.7s ease-in-out infinite; }
+@keyframes m-cat-tail { 0%, 100% { rotate: -9deg; } 50% { rotate: 11deg; } }
+.mascot.is-hands[data-char="cat"] .mascot__tail { animation-duration: 0.9s; }
+/* the cat leans its head down rather than stretching like the ghost did, and its
+   front legs lengthen just enough to put the paws on the button */
+.mascot.is-hands[data-char="cat"] .mascot__head { scale: 1 1.18; translate: 0 9px; }
+.mascot.is-hands[data-char="cat"] .mascot__hand-l { scale: 1.12 2.4; rotate: 4deg; translate: 2px 0; }
+.mascot.is-hands[data-char="cat"] .mascot__hand-r { scale: 1.12 2.4; rotate: -4deg; translate: -2px 0; }
+.mascot[data-char="mochi"] .mascot__bob { animation-name: m-hop; animation-duration: 1.9s; animation-timing-function: cubic-bezier(0.3, 0.9, 0.4, 1); }
+@keyframes m-hop { 0%, 62%, 100% { translate: 0 0; } 18% { translate: 0 -9px; } 38% { translate: 0 -3px; } }
+.mascot[data-char="crane"] .mascot__bob { animation-name: m-glide; animation-duration: 4.6s; animation-timing-function: ease-in-out; }
+.mascot[data-char="noqta"] .mascot__bob { animation-name: m-roll; animation-duration: 5.2s; animation-timing-function: ease-in-out; }
+@keyframes m-roll { 0%, 100% { translate: -4px 0; rotate: -8deg; } 50% { translate: 4px -4px; rotate: 8deg; } }
+.mascot[data-char="lasso"] .mascot__bob { animation-name: m-swing; animation-duration: 3.8s; animation-timing-function: ease-in-out; }
+@keyframes m-swing { 0%, 100% { translate: 0 0; rotate: -5deg; } 50% { translate: 0 -8px; rotate: 5deg; } }
+@keyframes m-glide { 0%, 100% { translate: -3px 0; rotate: -3deg; } 50% { translate: 3px -7px; rotate: 3deg; } }
+@media (prefers-reduced-motion: reduce) {
+  .mascot { transition: none; }
+  .mascot__bob { animation: none; }
+  .mascot.is-hands .mascot__head { scale: 0.94 1.32; translate: 0 4px; }
+}
+
+/* ---------- sprite characters: real frames, driven by mascot.js ---------- */
+/* while it is off its button it travels behind the buttons, so the moment it
+   steps off an edge is hidden by the button itself and nothing ever hangs in
+   mid-air beside a button */
+.mascot[data-state="travel"] { z-index: 1; }
+/* the rig-level idle motion belongs to the SVG characters; a sprite carries its
+   own motion in its frames, so any extra rig motion would shake it */
+.mascot[data-kind="sprite"] .mascot__bob { animation: none; }
+.mascot__frames { position: relative; width: 100%; height: 100%; }
+.mascot__f {
+  position: absolute; left: 50%; bottom: 0;
+  height: 100%; width: auto; translate: -50% 0;
+  /* outline and contact shadow are baked into the sprite: no per-frame filter,
+     no opacity animation, one frame at a time, hard cut */
+  opacity: 0; will-change: opacity;
+}
+.mascot__f.is-on { opacity: 1; }
+/* the art faces right; walking left mirrors the frame, it never turns the cat away */
+.mascot[data-face="left"] .mascot__f { scale: -1 1; }
+/* asleep: a slow breath on the body, and an ear/tail twitch now and then */
+.mascot[data-state="sleep"] .mascot__f.is-on { animation: m-breathe 3.8s ease-in-out infinite; }
+@keyframes m-breathe { 0%, 100% { scale: 1 1; translate: -50% 0; } 50% { scale: 1.02 0.972; translate: -50% 1px; } }
+.mascot[data-state="sleep"] .mascot__bob { animation: m-twitch 7.5s ease-in-out infinite; }
+@keyframes m-twitch { 0%, 84%, 100% { rotate: 0deg; } 88% { rotate: -2.2deg; } 92% { rotate: 1.6deg; } }
+@media (prefers-reduced-motion: reduce) {
+  .mascot__f { transition: none; }
+  .mascot[data-state="sleep"] .mascot__f.is-on,
+  .mascot[data-state="sleep"] .mascot__bob { animation: none; }
+}

@@ -1,0 +1,1319 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>design block test</title>
+<style>body{margin:0;background:#0a0d14;padding:14px;font-family:system-ui} .mount{max-width:420px;margin:0 auto}</style>
+<style>
+@font-face{font-family:"SansAr";src:url("/links832/fonts/sans-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"SansAr";src:url("/links832/fonts/sans-400.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"NameSans";src:url("/links832/fonts/name-900.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"NameSans";src:url("/links832/fonts/name-900.woff2") format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Kufi";src:url("/links832/fonts/reemkufi-400.woff2") format("woff2");font-weight:500;font-display:swap}
+
+:root{
+  --bg:#05070c;--ink:#f5f8fc;--ink2:rgba(226,236,248,.70);--ink3:rgba(226,236,248,.46);
+  --line:rgba(255,255,255,.13);--card:rgba(255,255,255,.06);--white:transparent;
+  --accent:232,28,42;--accent-solid:rgb(var(--accent));--green:#3ecf8e;--red:#ff5a67;
+  --r-card:22px;--r-tile:13px;
+  --glass:linear-gradient(180deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,0) 46%),linear-gradient(155deg,rgba(26,35,52,.78) 0%,rgba(16,23,36,.66) 44%,rgba(11,16,27,.62) 100%);
+  --glass-line:rgba(255,255,255,.15);
+  --shadow:0 20px 40px -26px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.04);
+  --font:"SansAr","Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-display:"NameSans","Kufi","SansAr",system-ui,sans-serif;
+  --blur:blur(18px) saturate(165%)
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{background:var(--bg)}
+body{
+  background:
+    radial-gradient(70% 42% at 50% -12%,rgba(var(--accent),.18),rgba(var(--accent),0) 62%),
+    radial-gradient(46% 30% at 100% 0%,rgba(120,150,255,.10),rgba(120,150,255,0) 60%),
+    radial-gradient(40% 26% at 0% 18%,rgba(var(--accent),.10),rgba(var(--accent),0) 70%),
+    var(--bg);
+  background-attachment:fixed;
+  color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55;-webkit-text-size-adjust:100%;
+  font-feature-settings:"locl" 0;padding-bottom:calc(100px + env(safe-area-inset-bottom));
+  min-height:100dvh
+}
+button{font-family:inherit;color:inherit}
+html{overflow-anchor:none}
+/* reduced motion: still, not slower - nothing animates and nothing scrolls smoothly */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .l832s-wrap,.l832-sheet,.l832-thumb,.pill,.btn,.icbtn{transform:none!important}
+}
+.hidden{display:none!important}
+[hidden]{display:none!important}
+.app{max-width:560px;margin:0 auto;padding:0 16px}
+.linkline{min-height:22px}
+.linkline .lk{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#weekBody{min-height:150px}
+.stat3{min-height:104px}
+svg{display:block}
+::selection{background:rgba(var(--accent),.45);color:#fff}
+
+/* ---------- top bar */
+.appbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(24px + env(safe-area-inset-top)) 0 6px;min-height:56px;overflow:visible}
+.appbar h1{font-size:27px;line-height:1.55;font-weight:800;margin:0;padding-top:8px;letter-spacing:0;font-family:var(--font-display);overflow:visible}
+/* tracked caps are a Latin habit: Arabic never takes letter-spacing, it breaks the joins */
+html[lang="en"] .appbar h1{letter-spacing:-.2px}
+.baractions{display:flex;align-items:center;gap:6px}
+.icbtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--glass-line);background:rgba(255,255,255,.07);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);display:grid;place-items:center;cursor:pointer;position:relative;padding:0;color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.icbtn svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.icbtn.plain{border:0;background:none;box-shadow:none;backdrop-filter:none}
+.icbtn.light{background:rgba(255,255,255,.10);border-color:var(--glass-line)}
+.icbtn.sm{width:30px;height:30px}.icbtn.sm svg{width:17px;height:17px}
+.badge-dot{position:absolute;top:2px;inset-inline-start:2px;min-width:18px;height:18px;border-radius:999px;background:var(--accent-solid);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 4px;border:2px solid #0a0e16}
+.upchip{border:1px solid rgba(var(--accent),.55);color:#fff;background:rgba(var(--accent),.22);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;cursor:pointer;line-height:1;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 18px -6px rgba(var(--accent),.8)}
+.backbtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--glass-line);background:rgba(255,255,255,.07);display:grid;place-items:center;cursor:pointer}
+.backbtn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- home */
+.hometop{display:flex;align-items:center;gap:8px;padding:10px 0 4px;justify-content:flex-start}
+.hometop .ava{width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--card);margin:0;border:1px solid rgba(255,255,255,.18);flex:none}
+.hometop .upchip{margin-inline-end:auto}
+.hometop .icbtn{flex:none}
+.bigname{font-size:clamp(29px,8.4vw,35px);line-height:1.06;font-weight:900;margin:14px 0 2px;letter-spacing:-.012em;word-break:break-word;font-family:var(--font-display);background:linear-gradient(180deg,#fff 0%,#e2eeff 66%,#b9d2f2 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.linkline{display:flex;align-items:center;gap:6px;color:var(--ink2);font-size:15px}
+.linkline .lk{direction:ltr;unicode-bidi:isolate}
+.pills{display:flex;gap:10px;margin:16px 0 18px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.08);border:1px solid var(--glass-line);border-radius:999px;padding:12px 20px;font-size:15px;font-weight:600;cursor:pointer;position:relative;color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.pill svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pill.light{background:rgba(255,255,255,.12);padding:10px 18px}
+.reddot{width:9px;height:9px;border-radius:50%;background:var(--accent-solid);position:absolute;top:10px;inset-inline-start:12px;box-shadow:0 0 10px rgba(var(--accent),.9)}
+
+.pvcard{background:var(--glass);border:1px solid var(--glass-line);border-radius:var(--r-card);padding:16px;position:relative;overflow:hidden;box-shadow:var(--shadow);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur)}
+.pvcard:before{content:"";position:absolute;inset:0;background:radial-gradient(150px 90px at 12% 46%,rgba(var(--accent),.22),rgba(var(--accent),0) 72%);pointer-events:none}
+.pvcard .badge{position:absolute;top:12px;inset-inline-end:12px;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid var(--glass-line);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:600;color:var(--ink)}
+.pvcard .badge i{width:9px;height:9px;border-radius:50%;background:#f0a020;display:block}
+.pvava{width:132px;height:132px;border-radius:50%;object-fit:cover;display:block;margin:26px auto 20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);position:relative;box-shadow:0 0 0 6px rgba(255,255,255,.04),0 24px 44px -22px rgba(var(--accent),.85)}
+.pvfoot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;position:relative}
+.pvmeta{display:grid;gap:2px;min-width:0}
+.pvmeta b{font-size:21px;font-weight:800;line-height:1.2;word-break:break-word;font-family:var(--font-display)}
+.pvmeta span{font-size:13.5px;color:var(--ink2)}
+.pvbtns{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+
+.secttl{font-size:17px;font-weight:800;margin:26px 0 10px;font-family:var(--font-display)}
+
+/* ---------- cards */
+.card{background:var(--glass);border:1px solid var(--glass-line);border-radius:var(--r-card);padding:16px;margin:0 0 12px;box-shadow:var(--shadow);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur)}
+.cardhead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.cardhead b{font-size:16.5px;font-weight:800}
+.muted{color:var(--ink2);font-size:13.5px}
+.cardfoot{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:0;border-top:1px solid rgba(255,255,255,.10);margin-top:14px;padding:12px 0 0;color:var(--ink2);font-size:13.5px;cursor:pointer}
+.cardfoot svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.emptystate{display:grid;justify-items:center;text-align:center;gap:8px;padding:18px 6px 6px}
+.emptystate .art{opacity:.9;margin:6px 0 2px}
+.emptystate b{font-size:15.5px;color:var(--ink)}
+.emptystate p{margin:0;color:var(--ink2);font-size:13.5px;max-width:280px}
+.emptystate.compact{padding:4px 6px 2px;gap:5px}
+.emptystate.compact .art{width:60px!important;height:60px!important;margin:0!important}
+.emptystate.compact p{line-height:1.45;font-size:13px}
+.emptystate.compact .blackpill{margin-top:2px;padding:11px 20px}
+.blackpill{background:var(--accent-solid);color:#fff;border:1px solid rgba(var(--accent),.9);border-radius:999px;padding:13px 22px;font-size:15px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;margin-top:6px;box-shadow:0 6px 12px -10px rgba(var(--accent),.55),inset 0 1px 0 rgba(255,255,255,.28)}
+.blackpill svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ghostpill{background:rgba(255,255,255,.08);border:1px solid var(--glass-line);color:var(--ink);border-radius:999px;padding:11px 18px;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:7px;margin-top:8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.ghostpill svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- stats */
+.periodrow{display:flex;justify-content:flex-end;margin:6px 0 12px}
+.chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.08);border:1px solid var(--glass-line);border-radius:999px;padding:10px 14px;font-size:14px;font-weight:600;cursor:pointer;color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.chip svg{width:17px;height:17px;stroke:var(--ink2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.stat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:12px}
+.stat3 .sc{background:var(--glass);border:1px solid var(--glass-line);border-radius:16px;padding:12px 11px;box-shadow:var(--shadow);min-width:0;height:96px;display:flex;flex-direction:column;box-sizing:border-box;position:relative;backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur)}
+.stat3 .sc .top{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.stat3 .sc .top svg{width:18px;height:18px;stroke:var(--ink2);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.stat3 .sc .n{font-size:25px;font-weight:800;line-height:1.2;margin-top:6px}
+.stat3 .sc .l{font-size:12px;color:var(--ink2);line-height:1.35;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;flex:0 0 auto}
+.stat3 .sc .n{flex:0 0 auto}
+.stat3 .sc .top .delta{flex:0 0 auto}
+.stat3 .sc .chip{position:absolute;top:9px;inset-inline-end:9px;font-size:10.5px;font-weight:700;color:var(--ink2);background:rgba(255,255,255,.10);border:0;border-radius:999px;padding:2px 8px;line-height:1.7;white-space:nowrap;box-shadow:none}
+.delta{font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:2px}
+.delta.up{color:var(--green)}.delta.down{color:var(--red)}.delta.flat{color:var(--ink3)}
+.promo{background:linear-gradient(155deg,rgba(var(--accent),.26),rgba(var(--accent),.10) 60%,rgba(255,255,255,.05));border:1px solid rgba(var(--accent),.32);border-radius:var(--r-card);padding:20px 16px;text-align:center;margin:0 0 12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.promo b{display:block;font-size:19px;font-weight:800;margin-bottom:4px;color:#fff}
+.promo p{margin:0 0 4px;color:var(--ink2);font-size:13.5px}
+.insight{font-size:14px;line-height:1.85;color:var(--ink)}
+.insight b{font-weight:700;color:#fff}
+.num{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.bars{display:grid;gap:9px}
+.barrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13.5px}
+.barrow .track{grid-column:1/-1;height:7px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+.barrow .fill{height:100%;border-radius:999px;background:var(--accent-solid)}
+.barrow .nm{display:flex;align-items:center;gap:6px;min-width:0}
+.barrow .nm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.barrow .v{color:var(--ink2);font-size:12.5px;direction:ltr}
+.mini{display:flex;align-items:flex-end;justify-content:center;gap:8px;height:84px;margin:16px 0 4px;direction:ltr}
+.mini i{flex:1 1 0;max-width:42px;height:100%;display:flex;align-items:flex-end;border-radius:9px;background:rgba(255,255,255,.10);overflow:hidden}
+.mini i b{display:block;width:100%;border-radius:9px;background:rgba(var(--accent),.34);min-height:5px}
+.mini i.on b{background:var(--accent-solid)}
+.mini i.on{background:rgba(var(--accent),.18)}
+.mini i span{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--ink2);display:none}
+.totals2{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center}
+.totals2 .t{display:grid;justify-items:center;gap:2px}
+.totals2 .t svg{width:19px;height:19px;stroke:var(--ink2);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.totals2 .t b{font-size:22px;font-weight:800}
+.totals2 .t span{font-size:12.5px;color:var(--ink2)}
+.rowline{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;background:var(--glass);border:1px solid var(--glass-line);border-radius:var(--r-card);padding:16px;cursor:pointer;text-align:start;box-shadow:var(--shadow);margin:0 0 12px;color:var(--ink)}
+.rowline b{font-size:15.5px;font-weight:800;display:block}
+.rowline span{font-size:12.5px;color:rgb(var(--accent))}
+.locked{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.10);border:1px solid var(--glass-line);color:var(--ink);border-radius:999px;padding:3px 8px;font-size:11px;font-weight:700}
+.locked svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+
+/* ---------- earnings */
+.earnhead{display:flex;align-items:center;gap:10px;padding:16px 0 14px}
+.earnhead h1{font-size:27px;font-weight:800;margin:0;margin-inline-end:auto;font-family:var(--font-display)}
+.balchip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid var(--glass-line);border-radius:999px;padding:11px 16px;font-size:15px;font-weight:700;cursor:pointer;direction:ltr;unicode-bidi:isolate;color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.icbtn.plus{background:rgba(255,255,255,.08);border:1px solid var(--glass-line)}
+.seg3{display:flex;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);border-radius:999px;padding:4px;margin-bottom:14px}
+.seg3 button{flex:1;background:none;border:0;border-radius:999px;padding:11px 6px;font-size:14px;font-weight:600;color:var(--ink2);cursor:pointer}
+.seg3 button.on{background:rgba(255,255,255,.14);color:#fff;font-weight:800;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:16px 10px;text-align:center}
+.metrics .m{display:grid;justify-items:center;gap:3px;min-width:0}
+.metrics .m .n{font-size:26px;font-weight:800;line-height:1.1}
+.metrics .m .l{font-size:12.5px;color:var(--ink2)}
+.metrics .m .d{font-size:11.5px;color:var(--ink3)}
+.filterrow{display:flex;gap:8px;align-items:center;margin:0 0 12px;flex-wrap:wrap}
+.filterrow .chip{flex:1;justify-content:space-between;min-width:0;padding:11px 12px;font-size:13.5px}
+.filterrow .icbtn{flex:0 0 auto}
+
+/* ---------- more */
+.prower{display:flex;align-items:center;gap:10px;padding:14px}
+.prower .ava{width:46px;height:46px;border-radius:50%;object-fit:cover;background:var(--card);border:1px solid rgba(255,255,255,.18)}
+.prower .mmeta{display:grid;min-width:0;margin-inline-start:auto;text-align:end}
+.prower .mmeta b{font-size:16px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prower .mmeta span{font-size:12.5px;color:var(--ink2);direction:ltr;unicode-bidi:isolate;text-align:end}
+.freechip{background:rgba(255,255,255,.10);border:1px solid var(--glass-line);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;color:var(--ink);flex:0 0 auto}
+.grp{font-size:13px;font-weight:700;color:var(--ink2);margin:22px 0 8px;padding-inline-start:2px}
+.rowlist{background:var(--glass);border:1px solid var(--glass-line);border-radius:var(--r-card);overflow:hidden;box-shadow:var(--shadow);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur)}
+.row{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-top:1px solid rgba(255,255,255,.09);padding:15px 16px;cursor:pointer;text-align:start;color:var(--ink)}
+.row:first-child{border-top:0}
+.row .tx{display:grid;gap:1px;min-width:0;margin-inline-end:auto;text-align:start}
+.row .tx b{font-size:15.5px;font-weight:600}
+.row .tx span{font-size:12.5px;color:var(--ink2)}
+.row .tile{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.10);display:grid;place-items:center;flex:0 0 auto}
+.row .tile svg{width:20px;height:20px;stroke:rgba(226,236,248,.8);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.row .chev{width:16px;height:16px;stroke:var(--ink3);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.row.soon{opacity:.6}
+
+/* ---------- tab bar */
+.tabbar{position:fixed;inset-inline:0;bottom:0;background:rgba(7,10,17,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.10);display:flex;justify-content:center;padding:8px 2px calc(14px + env(safe-area-inset-bottom));z-index:40}
+.tabbar button{background:none;border:0;color:var(--ink3);font-size:10.5px;font-weight:600;display:grid;justify-items:center;gap:3px;padding:4px 6px;cursor:pointer;min-width:60px;flex:0 1 112px;position:relative}
+.tabbar button.on{color:#fff}
+.tabbar button.on svg{stroke:var(--accent-solid)}
+.tabbar button.on:after{content:"";position:absolute;bottom:1px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--accent-solid);box-shadow:0 0 8px rgba(var(--accent),.9)}
+.tabbar svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tabbar .tb-badge{position:absolute;top:0;inset-inline-start:14px;min-width:16px;height:16px;border-radius:999px;background:var(--accent-solid);color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+
+/* ---------- forms (editor, settings) */
+label.lbl2{display:block;font-size:12.5px;color:var(--ink2);margin:12px 0 5px}
+input,select,textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--glass-line);color:var(--ink);border-radius:13px;padding:12px;font-family:inherit;font-size:15px;margin:0}
+input::placeholder,textarea::placeholder{color:var(--ink3)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:rgba(var(--accent),.75);box-shadow:0 0 0 3px rgba(var(--accent),.18)}
+input[type=file]{padding:9px;font-size:13px}
+select{appearance:none;-webkit-appearance:none}
+.btn{background:rgba(255,255,255,.08);border:1px solid var(--glass-line);color:var(--ink);border-radius:999px;padding:12px 16px;font-family:inherit;font-size:14.5px;font-weight:600;cursor:pointer;margin-top:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.btn.pri{background:var(--accent-solid);border-color:rgba(var(--accent),.9);color:#fff;font-weight:700;box-shadow:0 14px 26px -16px rgba(var(--accent),.95),inset 0 1px 0 rgba(255,255,255,.26)}
+.btn.wide{width:100%}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.rowbox{display:grid;gap:7px;border:1px solid var(--glass-line);border-radius:14px;padding:11px;margin:9px 0;background:rgba(255,255,255,.04)}
+.rowhead{display:grid;grid-template-columns:minmax(0,1fr) 36px;gap:7px;align-items:center}
+.picker{position:relative;min-width:0}
+.pickbtn{width:100%;text-align:start;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);color:var(--ink);border-radius:12px;padding:11px 12px;font-family:inherit;font-size:14.5px;cursor:pointer}
+.pickmenu[hidden]{display:none}
+.pickmenu{position:absolute;z-index:30;inset-inline-start:0;top:calc(100% + 4px);background:#0d131d;border:1px solid var(--glass-line);border-radius:14px;padding:6px;min-width:180px;display:grid;gap:2px;box-shadow:0 20px 44px rgba(0,0,0,.7);max-height:290px;overflow:auto}
+.pickopt{background:none;border:0;color:var(--ink);font-family:inherit;font-size:14.5px;padding:10px;border-radius:9px;text-align:start;cursor:pointer}
+.pickopt:hover{background:rgba(255,255,255,.08)}
+.rowhead .del{width:36px;height:36px;padding:0;border-radius:11px;background:rgba(255,255,255,.08);border:0;color:var(--ink2);font-size:14px;cursor:pointer}
+.rowbox .more{justify-self:start;background:none;border:0;color:var(--ink2);font-family:inherit;font-size:12px;padding:2px 0;cursor:pointer}
+.rowbox .del{justify-self:end;width:auto;padding:7px 14px;margin:0;background:rgba(255,255,255,.08);border:0;color:var(--ink);border-radius:10px;font-size:12.5px;cursor:pointer}
+.campout{font-size:12.5px;color:var(--ink2);word-break:break-all;background:rgba(0,0,0,.35);border-radius:12px;padding:11px;min-height:40px;direction:ltr;text-align:left;unicode-bidi:isolate}
+.note{font-size:12.5px;color:var(--ink2);margin:9px 0 0;line-height:1.7}
+.ok{color:var(--green);font-size:13px;margin:8px 0 0;min-height:18px}
+.err{color:var(--red);font-size:13px;margin:8px 0 0;min-height:18px}
+.sw{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.sw button{width:44px;height:34px;border-radius:10px;border:1px solid var(--glass-line);cursor:pointer;padding:0}
+.darktool{background:rgba(255,255,255,.04);border:1px solid var(--glass-line);border-radius:var(--r-card);padding:14px;margin:0 0 12px;color:var(--ink)}
+
+/* ---------- sheet */
+.sheetwrap{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(3,5,9,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.sheet{background:linear-gradient(180deg,rgba(20,27,40,.98),rgba(10,15,25,.99));border-top:1px solid rgba(255,255,255,.16);width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -24px 60px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.18);color:var(--ink)}
+.sheet h3{margin:2px 0 10px;font-size:17px;font-weight:800;font-family:var(--font-display)}
+.sheet .opt{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:0;border-top:1px solid rgba(255,255,255,.09);padding:14px 2px;font-size:15px;cursor:pointer;text-align:start;color:var(--ink)}
+.sheet .opt:first-of-type{border-top:0}
+.sheet .opt.on{font-weight:800;color:rgb(var(--accent))}
+.sheet p{margin:6px 0 4px;color:var(--ink2);font-size:13.5px;line-height:1.7}
+
+/* the design block keeps its own dark look, so it sits on a dark tool surface */
+.darktool .l832-design{color:var(--ink)}
+#designMount .l832-design{--l832-dark:1}
+.l832-design .l832-switch input{width:auto;height:auto;padding:0;border:0;background:none}
+.l832-design .l832-hex,.l832-design .l832-bgurl{direction:ltr;text-align:left;unicode-bidi:isolate}
+</style>
+<style>
+  .l832-design{font-family:system-ui,-apple-system,"Noto Sans Arabic",sans-serif;color:#f2f4f8;direction:rtl}
+  .l832-design *{box-sizing:border-box}
+  .l832-head{display:flex;align-items:baseline;gap:10px;margin:0 0 10px}
+  .l832-note{font-size:12.5px;color:rgba(226,236,248,.6)}
+  .l832-demolink{margin-inline-start:auto;font-size:12px;color:#ff8f8f;text-decoration:none;border-bottom:1px solid rgba(255,143,143,.5)}
+  .l832-headlinks{margin-inline-start:auto;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+  .l832-headlinks .l832-demolink{margin-inline-start:0}
+  /* theme cards: the theme itself as the tile, name under it, chosen one outlined */
+  .l832-tabs{display:flex;gap:6px;margin:2px 0 12px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .l832-tab{flex:1;background:none;border:0;color:#96a1b3;font:inherit;font-size:12.5px;font-weight:700;padding:8px 4px 9px;border-bottom:2px solid transparent;cursor:pointer}
+  .l832-tab[aria-selected="true"]{color:#fff;border-bottom-color:#e11d2e}
+  /* room for the fixed design strip and bar */
+  .l832-gallery{display:grid;padding-top:56px!important;padding-bottom:140px!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 9px}
+  @media (max-width:369px){.l832-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .l832-card{background:none;border:0;padding:0;cursor:pointer;text-align:center;display:block;color:inherit;font:inherit}
+  .l832-thumb{position:relative;display:block;aspect-ratio:1/1.08;border-radius:14px;padding:9px 10px;border:1px solid rgba(255,255,255,.16);overflow:hidden;transition:transform .12s,border-color .18s}
+  .l832-card:active .l832-thumb{transform:scale(.97)}
+  .l832-aa{display:block;font-size:18px;font-weight:800;line-height:1;letter-spacing:0}
+  .l832-slice{position:absolute;left:10px;right:10px;bottom:11px;height:15px}
+  .l832-card[aria-pressed="true"] .l832-thumb{border-color:#e11d2e;box-shadow:0 0 0 2px #e11d2e}
+  .l832-card .l832-name{font-size:11px;line-height:1.3;display:block;margin-top:6px;color:#dfe5ee}
+  .l832-card[aria-pressed="true"] .l832-name{color:#fff;font-weight:700}
+  .l832-card.l832-custom .l832-thumb{display:grid;place-items:center;background:rgba(255,255,255,.05);color:#9aa4b5}
+  .l832-card.l832-custom svg{width:22px;height:22px}
+  .l832-sheets{margin-top:6px}
+  .l832-sheet[hidden]{display:none}
+  .l832-sheet h4{font-size:12.5px;font-weight:700;color:#96a1b3;margin:0 0 8px}
+  .l832-jump{width:100%;margin-top:10px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#f2f4f8;font:inherit;font-weight:700;cursor:pointer}
+  .l832-coverclear{width:100%;margin:8px 0 2px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:none;color:#c8d2e0;font:inherit;font-size:12.5px;cursor:pointer}
+  .l832-dtabs{position:fixed;left:0;right:0;bottom:calc(79px + env(safe-area-inset-bottom));z-index:75;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;margin:14px 0 0;padding:8px 0 calc(8px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(10,13,20,.72),rgba(10,13,20,.97) 45%);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid rgba(255,255,255,.1)}
+  .l832-dtab{display:grid;justify-items:center;gap:4px;background:none;border:0;color:#8f9bb0;font:inherit;font-size:10px;padding:6px 1px;border-radius:10px;cursor:pointer}
+  .l832-dtab svg{width:20px;height:20px;fill:currentColor}
+  .l832-dtab[aria-selected="true"]{color:#fff;background:rgba(225,29,46,.16)}
+  .l832-bar{display:flex;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .l832-btn{height:40px;padding:0 18px;border-radius:12px;border:0;background:#e11d2e;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+  .l832-icobtn{display:grid;justify-items:center;gap:2px;min-width:56px;height:52px;padding:6px 8px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#f2f4f8;font:inherit;font-size:10.5px;cursor:pointer}
+  .l832-icobtn svg{width:19px;height:19px;fill:currentColor}
+  .l832-icobtn[aria-pressed="true"]{border-color:#e11d2e;background:rgba(225,29,46,.16)}
+  .l832-status{font-size:12.5px;color:rgba(226,236,248,.7);min-height:16px;margin-top:6px}
+  .l832-frame{width:100%;max-width:300px;height:330px;margin:12px auto 0;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.16);background:#05070c;position:relative}
+  .l832-frame[hidden]{display:none}
+  .l832-prev{width:390px;height:700px;border:0;transform:scale(.735);transform-origin:top right;position:absolute;top:0;right:0;pointer-events:none}
+  .l832-groups{margin-top:16px;display:grid;gap:14px}
+  .l832-group{border-top:1px solid rgba(255,255,255,.1);padding-top:12px}
+  .l832-group h4{margin:0 0 9px;font-size:13px;color:rgba(226,236,248,.85)}
+  .l832-seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+  .l832-seg button{flex:1 1 auto;min-width:64px;height:38px;padding:0 12px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#e9eef6;font:inherit;font-size:13px;cursor:pointer}
+  .l832-seg button[aria-pressed="true"]{border-color:#e11d2e;background:rgba(225,29,46,.18);font-weight:700}
+  .l832-uploadrow{display:flex;align-items:center;gap:10px;margin:4px 0 8px}
+  .l832-upload{display:flex;align-items:center;gap:8px;height:42px;padding:0 14px;border-radius:12px;border:1px dashed rgba(255,255,255,.3);background:rgba(255,255,255,.05);font-size:13px;cursor:pointer;flex:1}
+  .l832-upload svg{width:20px;height:20px;fill:#e11d2e;flex:0 0 auto}
+  .l832-prog{flex:0 0 70px;height:6px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden}
+  .l832-prog i{display:block;height:100%;width:0;background:#e11d2e;transition:width .2s}
+  .l832-urlwrap{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:rgba(226,236,248,.78)}
+  .l832-urlwrap input{height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.35);color:#f2f4f8;padding:0 10px;font:inherit}
+  .l832-color{display:grid;grid-template-columns:64px 1fr 78px;align-items:center;gap:8px;margin-bottom:7px}
+  .l832-clabel{font-size:12px;color:rgba(226,236,248,.72)}
+  .l832-sw{display:flex;gap:5px;flex-wrap:wrap}
+  .l832-sw button{width:26px;height:26px;border-radius:8px;border:1px solid rgba(255,255,255,.22);cursor:pointer;padding:0}
+  .l832-sw button[aria-pressed="true"]{outline:2px solid #e11d2e;outline-offset:1px}
+  .l832-hex{height:32px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.35);color:#f2f4f8;font:inherit;font-size:12px;padding:0 8px;text-align:center;text-transform:lowercase}
+  .l832-step{display:flex;align-items:center;gap:10px;margin-top:4px}
+  .l832-step button{width:40px;height:38px;border-radius:11px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;font-size:19px;line-height:1;cursor:pointer}
+  .l832-fsval{min-width:44px;text-align:center;font-size:14px}
+  .l832-toggles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+  .l832-switch{display:flex;align-items:center;gap:8px;font-size:12.5px;color:rgba(226,236,248,.82);cursor:pointer}
+  .l832-switch input{position:absolute;opacity:0;pointer-events:none}
+  .l832-switch i{width:36px;height:21px;border-radius:99px;background:rgba(255,255,255,.18);position:relative;flex:0 0 auto;transition:background .18s}
+  .l832-switch i::after{content:"";position:absolute;top:3px;right:3px;width:15px;height:15px;border-radius:50%;background:#fff;transition:transform .18s}
+  .l832-switch input:checked+i{background:#e11d2e}
+  .l832-switch input:checked+i::after{transform:translateX(-15px)}
+</style>
+<style>
+  .l832-otp{--red:#f00000;--ink:#111827;--grey:#6b7280;--hair:#e5e7eb;--fill:#ffffff;--soft:#fafafa;
+    --gap:8px;--w:46px;--h:56px;--dur:520ms;--ease:cubic-bezier(.2,.7,.25,1);
+    position:relative;direction:ltr;display:block;width:100%;max-width:100%;color:var(--ink)}
+  .l832-otp__stage{position:relative;width:100%;height:56px}
+  .l832-otp__row{position:relative;display:flex;direction:ltr;gap:var(--gap);justify-content:flex-start}
+  .l832-otp--ar .l832-otp__row{justify-content:flex-end}
+  .l832-otp--grid .l832-otp__row{display:grid;direction:ltr;grid-template-columns:repeat(3,var(--w));
+    grid-auto-rows:var(--h);gap:var(--gap);justify-content:center;width:100%}
+  .l832-otp__slot{position:relative;width:var(--w);height:var(--h);border-radius:12px;background:var(--fill);
+    border:1px solid var(--hair);box-sizing:border-box;display:flex;align-items:center;justify-content:center;
+    font-family:'Courier New',Courier,Menlo,Consolas,monospace;font-size:24px;color:var(--ink);line-height:1;
+    transition:box-shadow .18s ease,border-color .18s ease,background-color .18s ease;
+    will-change:transform;cursor:text}
+  .l832-otp__slot[data-on="1"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+  .l832-otp__slot[data-bad="1"]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+  .l832-otp--grid .l832-otp__slot{border-color:var(--ink)}
+  .l832-otp__d{position:relative;z-index:3;display:inline-block}
+  .l832-otp__wire{position:absolute;left:0;top:0;width:100%;height:100%;
+    pointer-events:none;z-index:2;opacity:0}
+  .l832-otp--grid .l832-otp__wire{opacity:1}
+  .l832-otp__seg{position:absolute;left:0;top:0;height:2px;width:0;background:var(--ink);
+    border-radius:2px;transform-origin:0 50%;will-change:transform}
+  .l832-otp--shake .l832-otp__row{animation:l832shake .38s ease}
+  @keyframes l832shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}
+    60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+  .l832-otp__in{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;background:transparent;
+    font-size:16px;caret-color:transparent;cursor:text;z-index:4}
+  .l832-otp__timer{margin:10px 0 0;font-size:12px;line-height:1.6;color:var(--grey);text-align:start;
+    font-family:'Courier New',Courier,Menlo,Consolas,monospace;letter-spacing:.2px;display:none}
+  .l832-otp__timer[data-on="1"]{display:block}
+  .l832-otp__timer[data-low="1"]{color:var(--red)}
+  .l832-otp__timer bdi{unicode-bidi:isolate}
+  .l832-otp__again{margin-top:10px;padding:9px 14px;border-radius:10px;border:1px solid var(--red);
+    background:#fff;color:var(--red);font:inherit;font-size:13px;font-weight:700;display:none;
+    width:fit-content;margin-right:auto;cursor:pointer}
+  .l832-otp--ar .l832-otp__again{margin-right:0;margin-left:auto}
+  .l832-otp--ar .l832-otp__err{text-align:right}
+  .l832-otp--en .l832-otp__err{text-align:left}
+  .l832-otp[data-dead="1"] .l832-otp__again{display:block}
+  .l832-otp[data-dead="1"] .l832-otp__slot{opacity:.4}
+  .l832-otp[data-dead="1"] .l832-otp__in{pointer-events:none}
+  .l832-otp__err{margin:12px 0 0;font-family:inherit;font-size:13px;line-height:1.7;color:var(--red);
+    text-align:start;display:none}
+  .l832-otp[data-err="1"] .l832-otp__err{display:block}
+  @media (max-width:400px){
+    .l832-otp{--gap:6px;--w:42px;--h:52px}
+    .l832-otp__stage{height:52px}
+    .l832-otp__slot{font-size:22px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .l832-otp{--dur:1ms}
+    .l832-otp__stage{transition:none}
+    .l832-otp__slot{transition:none}
+  }
+</style>
+<style> and <script>) before this snippet.
+     Your existing delete card calls:
+         L832DeleteAccount(slug, confirmValue)
+     With the relay off the call deletes straight away and returns {ok:true},
+     exactly like the current card, so nothing changes until a code really exists.
+     Paste at the end of <body>, after the panel script.
+     ============================================================ -->
+<script>
+(function () {
+  var API = "https://dost-links-stats.hshshhjdjdj47.workers.dev";
+  var K = "dl_sess";
+  function tok() { try { return localStorage.getItem(K) || ""; } catch (e) { return ""; } }
+  function post(path, body) {
+    return fetch(API + path, {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: "Bearer " + tok() },
+      body: JSON.stringify(body || {})
+    }).then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j || {} }; }, function () { return { status: r.status, body: {} }; }); });
+  }
+  // this block is its own IIFE: l832Base() lives in the panel's main scope, so calling it
+  // here throws a ReferenceError *after* the account is already gone. Resolve the base here.
+  function basePath() {
+    var m = location.pathname.match(/^(.*?)\/(?:me|templates|pick|demo|demo-preview|stats|admin|manage|landing|preview)(\/|$)/);
+    return m ? m[1] : "";
+  }
+  function finish() {
+    try { localStorage.removeItem(K); } catch (e) {}
+    location.replace(basePath() + "/?deleted=1");
+  }
+  function askCode(ticket, slug, expiresIn) {
+    var old = document.getElementById("l832del");
+    if (old) old.remove();
+    var d = document.createElement("div");
+    d.id = "l832del";
+    d.setAttribute("dir", "rtl");
+    d.style.cssText = "position:fixed;inset:0;z-index:10000;background:rgba(17,24,39,.42);padding:18px;overflow:auto;display:flex;align-items:flex-start;justify-content:center";
+    d.innerHTML =
+      '<div style="width:100%;max-width:360px;margin-top:9vh;background:#ffffff;border:1px solid #e5e7eb;border-radius:20px;padding:22px 20px 18px;box-shadow:0 18px 50px rgba(17,24,39,.16)">' +
+      '<h2 style="margin:0 0 6px;font-size:19px;line-height:1.4;font-weight:800;color:#111827">كود الحذف</h2>' +
+      '<p style="margin:0 0 10px;font-size:13.5px;line-height:1.7;color:#6b7280">بعتنا كود من ست أرقام على إيميلك. اكتبه هون.</p>' +
+      '<p style="margin:0 0 14px;font-size:13px;line-height:1.7;color:#f00000">بعد الكود بينحذف الحساب نهائياً، بلا رجعة.</p>' +
+      '<div id="l832delSlot"></div>' +
+      '<p id="l832delMsg" style="margin:10px 0 0;font-size:13px;line-height:1.6;color:#f00000;min-height:18px"></p>' +
+      '<button id="l832delGo" type="button" style="width:100%;margin-top:14px;padding:13px;border-radius:14px;border:0;background:#111827;color:#fff;font-size:15px;font-weight:700;cursor:pointer">احذف نهائياً</button>' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px">' +
+        '<button id="l832delBack" type="button" style="padding:8px 2px;border:0;background:transparent;color:#6b7280;font:inherit;font-size:13px;cursor:pointer">إلغاء</button>' +
+        '<button id="l832delAgain" type="button" style="padding:8px 2px;border:0;background:transparent;color:#f00000;font:inherit;font-size:13px;font-weight:700;cursor:pointer;display:none">أرسل كود جديد</button>' +
+      '</div>' +
+      '</div>';
+    document.body.appendChild(d);
+    var msg = d.querySelector("#l832delMsg");
+    var go = d.querySelector("#l832delGo");
+    var again = d.querySelector("#l832delAgain");
+    var otp = window.L832Otp.mount(d.querySelector("#l832delSlot"), {
+      lang: "ar",
+      onComplete: function (code) { submit(code); }
+    });
+    var busy = false;
+    function submit(code) {
+      if (busy) return;
+      busy = true; go.disabled = true; msg.textContent = "";
+      post("/api/account/delete/verify", { ticket: ticket, code: code, slug: slug }).then(function (r) {
+        if (r.body && r.body.ok) { otp.stopCountdown(); finish(); return; }
+        busy = false; go.disabled = false;
+        var e = (r.body && r.body.error) || "ما زبط الحذف، جرّب كمان مرة.";
+        msg.textContent = ""; otp.fail(e);
+      }).catch(function () { busy = false; go.disabled = false; msg.textContent = ""; otp.fail("ما في اتصال"); });
+    }
+    go.onclick = function () {
+      var v = otp.value();
+      if (!v || v.length < 6) { msg.textContent = "اكتب الكود"; return; }
+      submit(v);
+    };
+    d.querySelector("#l832delBack").onclick = function () { otp.stopCountdown(); d.remove(); };
+    again.onclick = function () {
+      again.style.display = "none"; msg.textContent = "";
+      post("/api/account/delete", { slug: slug, confirm: slug }).then(function (r) {
+        if (r.body && r.body.ticket) { ticket = r.body.ticket; startTimer(r.body.expiresIn); }
+        else { again.style.display = "block"; msg.textContent = "ما في اتصال"; }
+      }).catch(function () { again.style.display = "block"; msg.textContent = "ما في اتصال"; });
+    };
+    function startTimer(secs) {
+      otp.countdown(parseInt(secs, 10) || 180, {
+        resendLabel: "أرسل كود جديد",
+        onResend: function () { again.style.display = "block"; msg.textContent = "انتهى الكود"; }
+      });
+    }
+    startTimer(expiresIn);
+    setTimeout(function () { otp.focus(); }, 60);
+  }
+  window.L832DeleteAccount = function (slug, confirmValue) {
+    return post("/api/account/delete", { slug: slug, confirm: confirmValue }).catch(function () {
+      return fetch(API + "/api/me", { headers: { authorization: "Bearer " + tok() } }).then(function (r) {
+        if (r.status === 401) { finish(); return { ok: true }; }
+        return { ok: false, error: "ما في اتصال، جرّب كمان مرة" };
+      }, function () { return { ok: false, error: "ما في اتصال، جرّب كمان مرة" }; });
+    }).then(function (r) {
+      if (r.body && r.body.ok && !r.body.codeRequired) { finish(); return { ok: true }; }
+      if (r.body && r.body.codeRequired && r.body.ticket) {
+        askCode(r.body.ticket, slug, r.body.expiresIn);
+        return { ok: true, codeRequired: true };
+      }
+      return { ok: false, error: (r.body && r.body.error) || "ما زبط الحذف" };
+    });
+  };
+})();
+</script>
+<script>
+(function () {
+  var API = "https://dost-links-stats.hshshhjdjdj47.workers.dev";
+  var K = "dl_sess";
+  var $ = function (id) { return document.getElementById(id); };
+  if (!$("delGo")) return;
+  var slug = "";
+  var DELBASE = (function () {
+    var m = location.pathname.match(/^(.*?)\/(?:me|templates|pick|demo|demo-preview|stats|admin|manage|landing|preview)(\/|$)/);
+    return m ? m[1] : "";
+  })();
+  function token() { try { return localStorage.getItem(K) || ""; } catch (e) { return ""; } }
+  function api(path, opts) {
+    opts = opts || {};
+    var h = { authorization: "Bearer " + token() };
+    if (opts.body) h["content-type"] = "application/json";
+    return fetch(API + path, {
+      method: opts.method || "GET",
+      headers: h,
+      body: opts.body ? JSON.stringify(opts.body) : undefined
+    }).then(function (r) {
+      return r.json().then(function (j) { return { status: r.status, body: j || {} }; },
+        function () { return { status: r.status, body: {} }; });
+    });
+  }
+  function armed() {
+    var v = ($("delConfirm").value || "").trim().toLowerCase().replace(/^@+/, "");
+    return !!slug && v === String(slug).toLowerCase();
+  }
+  $("delConfirm").oninput = function () { $("delGo").disabled = !armed(); };
+  api("/api/me").then(function (r) {
+    var p = r.body && r.body.page;
+    if (!p) return;
+    slug = p.slug || "";
+    // no account should see another account's handle in these two fields
+    var _dc = document.getElementById("delConfirm"); if (_dc) _dc.placeholder = slug || "handle";
+    var _ns = document.getElementById("newSlug"); if (_ns) _ns.placeholder = "اسمك بالإنكليزي، مثال: " + (slug || "yourname");
+    return api("/api/page/edit?slug=" + encodeURIComponent(slug)).then(function (q) {
+      var page = (q.body && q.body.page) || {};
+      var nl = (page.links || []).length;
+      $("delSummary").textContent = "رح ينحذف نهائياً: حسابك، وصفحتك " + location.host + DELBASE + "/" + slug +
+        "، و" + nl + (nl === 1 ? " رابط" : " روابط") +
+        (page.photoV ? "، والصورة اللي رفعتها" : "") +
+        ". ما في رجعة ولا استرجاع بعد الحذف.";
+    });
+  }).catch(function () {});
+  $("delGo").onclick = function () {
+    if (!armed()) return;
+    var btn = this;
+    btn.disabled = true;
+    $("delMsg").className = "note";
+    $("delMsg").textContent = "عمّال نحذف الحساب...";
+    // one path for both cases: the block deletes straight away when no code is required, and
+    // opens its own code sheet when one is. With the relay off this is exactly today's behaviour.
+    var call = (typeof window.L832DeleteAccount === "function")
+      ? window.L832DeleteAccount(slug, $("delConfirm").value)
+      : Promise.resolve({ ok: false, error: "ما وصل بلوك الحذف" });
+    call.then(function (res) {
+      if (res && res.ok) {
+        if (res.codeRequired) {
+          $("delMsg").className = "note";
+          $("delMsg").textContent = "بعتنا كود على إيميلك — اكتبه لتأكيد الحذف.";
+        }
+        return;
+      }
+      btn.disabled = false;
+      $("delMsg").className = "err";
+      $("delMsg").textContent = (res && res.error) || "ما زبط الحذف، جرّب كمان مرة.";
+    }).catch(function () {
+      btn.disabled = false;
+      $("delMsg").className = "err";
+      $("delMsg").textContent = "ما في اتصال. جرّب كمان مرة.";
+    });
+  };
+})();
+</script>
+<script>
+/* an account with no photo yet: the worker answers 404 and the panel would show a broken
+   image glyph. Fall back to the site's own mark, on every avatar in the panel. */
+(function(){
+  var MARK = "/links832/brand/mark.png";
+  function fix(img){
+    if(!img) return;
+    if(img.dataset.markGuard){ if(img.complete && img.naturalWidth === 0) img.src = MARK; return; }
+    img.dataset.markGuard = "1";
+    img.addEventListener("error", function(){ if(img.src.indexOf(MARK)<0) img.src = MARK; });
+    if(img.complete && img.naturalWidth === 0) img.src = MARK;
+  }
+  function sweep(){ [].forEach.call(document.querySelectorAll("#hAva,#pvAva,#mAva,#infoAva,.l832s-acct img"), fix); }
+  sweep();
+  setInterval(sweep, 700);
+})();
+</script>
+<style id="l832-fix-css">
+/* ---- 1. the design sheet's blur. Nothing else: no background, no positioning.
+       The sheet's box and its full-screen behaviour come from the design block's own
+       runtime CSS, and painting a surface here is what broke the design screen. ---- */
+.l832-sheet{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+/* the design sheet is a frame, not a slab: glass header, glass footer, gallery open
+   in the middle, so no control ever sits on a tile. */
+.l832-sheet:not([hidden]){position:fixed!important;inset:0!important;display:flex!important;flex-direction:column!important;
+  justify-content:space-between!important;padding:0!important;margin:0!important;border:0!important;background:none!important;
+  box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  pointer-events:none!important;z-index:70!important;overflow:visible!important;align-items:stretch!important;top:calc(80px + env(safe-area-inset-top))!important;bottom:79px!important}
+.l832-sheet:not([hidden])>*{pointer-events:auto!important}
+/* every sheet except the gallery frame paints its own surface: controls over template tiles are unreadable */
+.l832-sheet:not([hidden]):not([data-sheet="look"]){background:rgba(9,12,18,.94)!important;background-image:linear-gradient(180deg,rgba(9,12,18,.94),rgba(9,12,18,.90))!important}
+html[data-theme="light"] .l832-sheet:not([hidden]):not([data-sheet="look"]){background:rgba(248,250,252,.97)!important;background-image:linear-gradient(180deg,rgba(248,250,252,.97),rgba(248,250,252,.94))!important}
+.l832-sheethead{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;width:100%;box-sizing:border-box;height:56px;padding:0 10px;
+  background:linear-gradient(180deg,rgba(9,12,18,.80),rgba(9,12,18,.72));
+  -webkit-backdrop-filter:blur(18px) saturate(165%);backdrop-filter:blur(18px) saturate(165%);
+  border-bottom:1px solid rgba(255,255,255,.10);pointer-events:auto}
+.l832-sheethead h4{display:none}
+.l832-sheethead .l832-seg{display:flex;flex-wrap:nowrap;gap:5px;width:auto;margin-inline-start:auto}
+.l832-sheethead .l832-seg>*{flex:0 0 auto;width:auto;height:32px;min-width:52px;padding:0 8px;border-radius:9px;font-size:11.5px;white-space:nowrap}
+.l832-sheethead .l832-toggles{display:flex;flex-wrap:nowrap;gap:10px;width:auto}
+.l832-sheethead .l832-switch span{white-space:nowrap;font-size:11.5px}
+.l832-sheethead .l832-switch i{width:32px;height:18px}
+.l832-sheetfoot{display:flex;align-items:center;width:100%;box-sizing:border-box;height:calc(64px + env(safe-area-inset-bottom));
+  padding:0 12px env(safe-area-inset-bottom);
+  background:linear-gradient(180deg,rgba(9,12,18,.72),rgba(9,12,18,.92));
+  -webkit-backdrop-filter:blur(18px) saturate(165%);backdrop-filter:blur(18px) saturate(165%);
+  border-top:1px solid rgba(255,255,255,.10);border-radius:0;pointer-events:auto}
+.l832-sheetfoot .l832-jump{width:100%;margin:0;height:44px;border-radius:14px;font-size:15px}
+html[data-theme="light"] .l832-sheethead{background:linear-gradient(180deg,rgba(248,250,252,.95),rgba(248,250,252,.86));border-bottom-color:rgba(17,24,39,.10)}
+html[data-theme="light"] .l832-sheetfoot{background:linear-gradient(180deg,rgba(248,250,252,.88),rgba(248,250,252,.97));border-top-color:rgba(17,24,39,.10)}
+/* ---- 2. light surface for the panel ---- */
+html[data-theme="light"]{
+  --bg:#f2f4f8;--ink:#111827;--ink2:rgba(17,24,39,.66);--ink3:rgba(17,24,39,.45);
+  --line:rgba(17,24,39,.12);--card:#ffffff;--white:#ffffff;
+  --glass:linear-gradient(180deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.90) 100%);
+  --glass-line:rgba(17,24,39,.10);
+  --shadow:0 14px 30px -22px rgba(17,24,39,.35),inset 0 1px 0 rgba(255,255,255,.9);
+  color-scheme:light
+}
+html[data-theme="light"] body{background:#f2f4f8;color:#111827}
+html[data-theme="light"] body::before{opacity:.35}
+html[data-theme="light"] .tabbar{background:rgba(255,255,255,.97);border-top:1px solid rgba(17,24,39,.10)}
+html[data-theme="light"] .tabbar button{color:rgba(17,24,39,.55)}
+html[data-theme="light"] .tabbar button.on{color:rgb(var(--accent))}
+html[data-theme="light"] .appbar{background:rgba(242,244,248,.9);border-bottom-color:rgba(17,24,39,.08)}
+html[data-theme="light"] .btn,html[data-theme="light"] .pill{background:#fff;border-color:rgba(17,24,39,.12);box-shadow:none}
+html[data-theme="light"] .btn.pri{background:rgb(var(--accent));border-color:transparent;color:#fff;box-shadow:0 10px 24px -16px rgba(var(--accent),.9)}
+html[data-theme="light"] .btn.danger{background:#e11d2e;border-color:transparent;color:#fff}
+/* light theme: nothing may keep dark-theme white type on a light surface */
+html[data-theme="light"] .seg3 button.on{background:rgba(var(--accent),.12);color:#b3131f;box-shadow:none;font-weight:800}
+html[data-theme="light"] .promo b{color:#111827}
+html[data-theme="light"] .insight b{color:#111827}
+html[data-theme="light"] .upchip{color:rgb(var(--accent));background:rgba(var(--accent),.10);border-color:rgba(var(--accent),.38)}
+html[data-theme="light"] .setrow{border-bottom-color:rgba(17,24,39,.08)}
+html[data-theme="light"] .acctrow__img{background:#eceef3;border-color:rgba(17,24,39,.12)}
+html[data-theme="light"] .l832-sheet{background:none!important}
+html[data-theme="light"] .l832-icobtn{background:#fff;border-color:rgba(17,24,39,.12);color:#111827}
+/* the big page name is gradient-white; on the light surface it must become ink */
+html[data-theme="light"] .bigname{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#111827!important}
+html[data-theme="light"] .pvname{color:#111827}
+html[data-theme="light"] .linkline{color:rgba(17,24,39,.66)}
+html[data-theme="light"] .appbar h1{color:#111827}
+
+/* the sheet is a dark surface by default; in light mode it must not paint dark on dark */
+html[data-theme="light"] .sheetwrap{background:rgba(17,24,39,.35)}
+html[data-theme="light"] .sheet{background:linear-gradient(180deg,#ffffff,#f4f6fa);border-top-color:rgba(17,24,39,.12);color:#111827;box-shadow:0 -24px 60px rgba(17,24,39,.22)}
+html[data-theme="light"] .sheet h3{color:#111827}
+html[data-theme="light"] .sheet p{color:rgba(17,24,39,.68)}
+html[data-theme="light"] .sheet .opt{color:#111827;border-top-color:rgba(17,24,39,.08)}
+html[data-theme="light"] .sheet .btn.pri{background:rgb(var(--accent));color:#fff;border-color:transparent}
+html[data-theme="light"] .sheet:before{background:rgba(17,24,39,.18)}
+/* ---- 3. the new settings rows ---- */
+.l832s-card{background:var(--glass);border:1px solid var(--glass-line);border-radius:var(--r-card);padding:0 14px;box-shadow:var(--shadow)}
+.l832s-acct{display:flex;align-items:center;gap:12px;padding:14px 0}
+.l832s-acct img{width:46px;height:46px;border-radius:50%;object-fit:cover;background:#1a2130;border:1px solid var(--glass-line)}
+html[data-theme="light"] .l832s-acct img{background:#eceef3}
+.l832s-acct .t{display:grid;gap:3px;min-width:0}
+.l832s-acct b{font-size:15px;font-weight:700;line-height:1.2}
+.l832s-acct small{font-size:12.5px;color:var(--ink2);direction:ltr;unicode-bidi:isolate;text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:240px}
+.l832s-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;background:none;border:0;border-top:1px solid rgba(255,255,255,.07);padding:15px 0;color:inherit;font:inherit;text-align:start;cursor:pointer}
+html[data-theme="light"] .l832s-row{border-top-color:rgba(17,24,39,.08)}
+.l832s-row .k{font-size:14px;font-weight:600}
+.l832s-row .v{font-size:13px;font-weight:600;color:var(--ink2);display:flex;align-items:center;gap:6px}
+.l832s-row .v:after{content:"";width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(-45deg);opacity:.7}
+.l832s-row.danger .k{color:#ff5a67}
+html[data-theme="light"] .l832s-row.danger .k{color:#d31c2b}
+.l832s-ver{font-size:11.5px;color:var(--ink3);text-align:center;padding:14px 0 4px;direction:ltr}
+/* ---- 4. my own option sheet ---- */
+.l832s-wrap{position:fixed;inset:0;z-index:12000;background:rgba(5,7,12,.55);display:flex;align-items:flex-end;justify-content:center;padding:0}
+html[data-theme="light"] .l832s-wrap{background:rgba(17,24,39,.38)}
+.l832s-sheet{width:100%;max-width:430px;background:var(--bg);border:1px solid var(--glass-line);border-radius:22px 22px 0 0;padding:8px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -18px 40px -20px rgba(0,0,0,.6);animation:l832s-up .18s ease-out}
+@keyframes l832s-up{from{transform:translateY(14px);opacity:.6}to{transform:none;opacity:1}}
+.l832s-sheet h3{margin:10px 2px 6px;font-size:15px;font-weight:800}
+.l832s-opt{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:0;border-top:1px solid rgba(255,255,255,.08);padding:15px 2px;color:inherit;font:inherit;font-size:14.5px;text-align:start;cursor:pointer}
+html[data-theme="light"] .l832s-opt{border-top-color:rgba(17,24,39,.09)}
+.l832s-opt[aria-pressed="true"]{font-weight:800;color:rgb(var(--accent))}
+.l832s-opt i{font-style:normal;font-size:12px;color:var(--ink2)}
+
+/* appended: the strip replaces the sheet's own heading row, so hide the original */
+body.l832-framing .l832-head,body.l832-framing .l832-tabs{display:none!important}
+body.l832-framing .l832-design .l832-gallery{padding-top:132px!important;padding-bottom:170px!important}
+.l832-sheetfoot{height:auto!important;flex-wrap:wrap!important;gap:8px!important;padding:8px 12px calc(8px + env(safe-area-inset-bottom))!important}
+.l832-sheetfoot .l832-bar{margin:0!important;flex:1 1 100%!important;gap:8px!important}
+.l832-sheetfoot .l832-bar .l832-btn{flex:1 1 auto!important;height:44px!important;border-radius:14px!important}
+.l832-sheetfoot .l832-bar .l832-icobtn{height:44px!important;min-width:44px!important;width:44px!important;border-radius:14px!important}
+.l832-sheetfoot .l832-jump{height:40px!important;font-size:13.5px!important}
+
+body.l832-framing #s-design > p.note{display:none!important}
+
+/* the design strips had blur but no tint, so controls read straight over the tiles */
+.l832-sheethead{background:linear-gradient(180deg,rgba(7,10,17,.86),rgba(7,10,17,.72))!important;border-bottom:1px solid rgba(255,255,255,.10)!important}
+.l832-sheetfoot{background:linear-gradient(180deg,rgba(7,10,17,.72),rgba(7,10,17,.90))!important;border-top:1px solid rgba(255,255,255,.10)!important}
+html[data-theme="light"] .l832-sheethead{background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.82))!important;border-bottom-color:rgba(17,24,39,.10)!important}
+html[data-theme="light"] .l832-sheetfoot{background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.92))!important;border-top-color:rgba(17,24,39,.10)!important}
+/* light theme: the design screen keeps readable text on a light sheet */
+html[data-theme="light"] .l832-design{color:#111827}
+html[data-theme="light"] .l832-card .l832-name{color:#334155}
+html[data-theme="light"] .l832-card[aria-pressed="true"] .l832-name{color:#111827}
+html[data-theme="light"] .l832-thumb{border-color:rgba(17,24,39,.14)}
+html[data-theme="light"] .l832-tab{color:rgba(17,24,39,.55)}
+html[data-theme="light"] .l832-tab[aria-selected="true"]{color:#111827}
+html[data-theme="light"] .l832-jump,html[data-theme="light"] .l832-icobtn{background:#fff;border-color:rgba(17,24,39,.14);color:#111827}
+html[data-theme="light"] .l832-seg button{background:#fff;border-color:rgba(17,24,39,.14);color:#111827}
+html[data-theme="light"] .l832-urlwrap input,html[data-theme="light"] .l832-hex{background:#fff;border-color:rgba(17,24,39,.16);color:#111827}
+html[data-theme="light"] .l832-status{color:rgba(17,24,39,.6)}
+.l832-gallery{padding-bottom:190px!important}
+</style>
+</head><body>
+<div class="mount" id="designMount"></div>
+<script>window.L832_CATALOGUE = [{"id":"hicazi832","name":"قالب hicazi832","swatch":["#05070c","#e11d2e"],"defaults":{"accent":"#e11d2e","bg":"#05070c","text":"#f5f8fc","font":"system","buttons":"rounded","layout":"list","effect":"glass","bgType":"color"}},{"id":"halo-glass","name":"هالة زجاجية","swatch":["#070912","#f472b6"],"defaults":{"accent":"#f472b6","bg":"#070912","text":"#ffffff","font":"system","buttons":"rounded","layout":"list","effect":"glass","bgType":"color"}},{"id":"violet-sol","name":"بنفسجي سائل","swatch":["#22083a","#c084fc"],"defaults":{"accent":"#c084fc","bg":"#22083a","text":"#fdf6ff","font":"system","buttons":"rounded","layout":"list","effect":"glass","bgType":"color"}},{"id":"bordeaux-arch","name":"قوس نبيذي","swatch":["#40080f","#c9a227"],"defaults":{"accent":"#c9a227","bg":"#40080f","text":"#f7ece4","font":"serif","buttons":"rounded","layout":"list","effect":"none","bgType":"color"}},{"id":"ice-frost","name":"صقيع أزرق","swatch":["#bfe6f7","#0284c7"],"defaults":{"accent":"#0284c7","bg":"#bfe6f7","text":"#06364a","font":"system","buttons":"pill","layout":"list","effect":"glass","bgType":"color"}},{"id":"noir-line","name":"خط أسود","swatch":["#0a0a0b","#f5f5f5"],"defaults":{"accent":"#f5f5f5","bg":"#0a0a0b","text":"#f7f7f7","font":"serif","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"lime-gym","name":"طاقة خضراء","swatch":["#08130c","#a3e635"],"defaults":{"accent":"#a3e635","bg":"#08130c","text":"#f2ffe6","font":"system","buttons":"rounded","layout":"list","effect":"none","bgType":"color"}},{"id":"marble-gold","name":"رخام وذهب","swatch":["#101010","#d4af37"],"defaults":{"accent":"#d4af37","bg":"#101010","text":"#f6e9c6","font":"serif","buttons":"pill","layout":"list","effect":"glass","bgType":"color"}},{"id":"sand-editorial","name":"رملي","swatch":["#efe6d8","#b08968"],"defaults":{"accent":"#b08968","bg":"#efe6d8","text":"#2c211a","font":"serif","buttons":"rounded","layout":"list","effect":"none","bgType":"color"}},{"id":"terracotta","name":"تراكوتا","swatch":["#c98a6b","#8a4b2f"],"defaults":{"accent":"#8a4b2f","bg":"#c98a6b","text":"#33200f","font":"system","buttons":"pill","layout":"list","effect":"none","bgType":"color"}},{"id":"olive-press","name":"زيتوني","swatch":["#5f6b4a","#e08a3c"],"defaults":{"accent":"#e08a3c","bg":"#5f6b4a","text":"#f3f1e2","font":"serif","buttons":"pill","layout":"list","effect":"none","bgType":"color"}},{"id":"peach-paper","name":"ورق خوخي","swatch":["#2b2b2c","#f0b493"],"defaults":{"accent":"#f0b493","bg":"#2b2b2c","text":"#fff3e9","font":"system","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"aqua-pool","name":"مسبح","swatch":["#2a8b99","#0e7490"],"defaults":{"accent":"#0e7490","bg":"#2a8b99","text":"#04313a","font":"system","buttons":"pill","layout":"list","effect":"glass","bgType":"color"}},{"id":"hot-pink","name":"وردي صارخ","swatch":["#f45ba0","#ff2d78"],"defaults":{"accent":"#ff2d78","bg":"#f45ba0","text":"#141414","font":"system","buttons":"pill","layout":"list","effect":"none","bgType":"color"}},{"id":"card-deck","name":"بطاقات بيضاء","swatch":["#e9e6e3","#605878"],"defaults":{"accent":"#605878","bg":"#e9e6e3","text":"#1a1a1f","font":"system","buttons":"rounded","layout":"list","effect":"none","bgType":"color"}},{"id":"liquid-glass","name":"زجاج سائل","swatch":["#05070c","#e11d2e"],"defaults":{"accent":"#e11d2e","bg":"#05070c","text":"#f5f8fc","font":"system","buttons":"rounded","layout":"list","effect":"glass","bgType":"color"}},{"id":"paper","name":"ورقي","swatch":["#f4efe6","#1c1a17"],"defaults":{"accent":"#8a5a2b","bg":"#f4efe6","text":"#1c1a17","font":"serif","buttons":"rounded","layout":"list","effect":"none","bgType":"color"}},{"id":"transparent","name":"شفاف","swatch":["#000000","#ffffff"],"defaults":{"accent":"#ffffff","bg":"#000000","text":"#ffffff","font":"system","buttons":"pill","layout":"list","effect":"glass","bgType":"color"}},{"id":"natural","name":"طبيعي","swatch":["#e8e3d5","#4b5d3a"],"defaults":{"accent":"#4b5d3a","bg":"#e8e3d5","text":"#26301f","font":"serif","buttons":"rounded","layout":"list","effect":"none","bgType":"color"}},{"id":"midnight","name":"منتصف الليل","swatch":["#0b1026","#7aa2ff"],"defaults":{"accent":"#7aa2ff","bg":"#0b1026","text":"#e8eeff","font":"system","buttons":"rounded","layout":"list","effect":"glow","bgType":"color"}},{"id":"pure-white","name":"أبيض صريح","swatch":["#ffffff","#111111"],"defaults":{"accent":"#111111","bg":"#ffffff","text":"#111111","font":"system","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"pure-black","name":"أسود صريح","swatch":["#000000","#ffffff"],"defaults":{"accent":"#ffffff","bg":"#000000","text":"#ffffff","font":"system","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"red-line","name":"خط أحمر","swatch":["#0c0c0d","#e11d2e"],"defaults":{"accent":"#e11d2e","bg":"#0c0c0d","text":"#f7f7f8","font":"system","buttons":"rounded","layout":"list","effect":"none","bgType":"color"}},{"id":"neon","name":"نيون","swatch":["#07030f","#c026d3"],"defaults":{"accent":"#c026d3","bg":"#07030f","text":"#f4e9ff","font":"system","buttons":"pill","layout":"list","effect":"glow","bgType":"color"}},{"id":"soft-ui","name":"واجهة ناعمة","swatch":["#eef1f6","#3b82f6"],"defaults":{"accent":"#3b82f6","bg":"#eef1f6","text":"#1f2937","font":"rounded","buttons":"pill","layout":"list","effect":"none","bgType":"color"}},{"id":"clay","name":"طيني","swatch":["#efe4dd","#b45309"],"defaults":{"accent":"#b45309","bg":"#efe4dd","text":"#3b2a20","font":"rounded","buttons":"rounded","layout":"list","effect":"none","bgType":"color"}},{"id":"mesh","name":"تدرّج شبكي","swatch":["#1b1035","#22d3ee"],"defaults":{"accent":"#22d3ee","bg":"#1b1035","text":"#f2f0ff","font":"system","buttons":"pill","layout":"list","effect":"glass","bgType":"color"}},{"id":"dots","name":"نقاط","swatch":["#101014","#f59e0b"],"defaults":{"accent":"#f59e0b","bg":"#101014","text":"#f6f6f7","font":"system","buttons":"rounded","layout":"list","effect":"none","bgType":"color"}},{"id":"blueprint","name":"مخطط هندسي","swatch":["#0d2a4a","#7dd3fc"],"defaults":{"accent":"#7dd3fc","bg":"#0d2a4a","text":"#e6f4ff","font":"system","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"gold","name":"ذهبي فاخر","swatch":["#0a0a0a","#d4af37"],"defaults":{"accent":"#d4af37","bg":"#0a0a0a","text":"#f7f1df","font":"serif","buttons":"rounded","layout":"list","effect":"none","bgType":"color"}},{"id":"brutal","name":"خشن","swatch":["#f5f500","#000000"],"defaults":{"accent":"#000000","bg":"#f5f500","text":"#000000","font":"system","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"pastel","name":"باستيل","swatch":["#fdf2f8","#db2777"],"defaults":{"accent":"#db2777","bg":"#fdf2f8","text":"#3f2a37","font":"rounded","buttons":"pill","layout":"list","effect":"none","bgType":"color"}},{"id":"acid","name":"حمضي","swatch":["#0a0f0a","#a3e635"],"defaults":{"accent":"#a3e635","bg":"#0a0f0a","text":"#eefbe0","font":"system","buttons":"square","layout":"list","effect":"glow","bgType":"color"}},{"id":"sticker","name":"ملصقات","swatch":["#fff7ed","#f97316"],"defaults":{"accent":"#f97316","bg":"#fff7ed","text":"#2a1a10","font":"rounded","buttons":"pill","layout":"grid","effect":"none","bgType":"color"}},{"id":"minimal","name":"بسيط","swatch":["#fafafa","#525252"],"defaults":{"accent":"#525252","bg":"#fafafa","text":"#171717","font":"system","buttons":"rounded","layout":"list","effect":"none","bgType":"color"}},{"id":"cinema","name":"سينما","swatch":["#000000","#f5c542"],"defaults":{"accent":"#f5c542","bg":"#000000","text":"#f7f7f7","font":"serif","buttons":"rounded","layout":"list","effect":"glass","bgType":"color"}},{"id":"stadium","name":"ملعب","swatch":["#0b1220","#e11d2e"],"defaults":{"accent":"#e11d2e","bg":"#0b1220","text":"#eef3fb","font":"system","buttons":"pill","layout":"list","effect":"none","bgType":"color"}},{"id":"ticket","name":"تذكرة","swatch":["#f3ece1","#8a5a2b"],"defaults":{"accent":"#8a5a2b","bg":"#f3ece1","text":"#2a2018","font":"rounded","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"ledger","name":"دفتر","swatch":["#fbfbf8","#1c1c1c"],"defaults":{"accent":"#1c1c1c","bg":"#fbfbf8","text":"#1c1c1c","font":"system","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"tile-split","name":"بلاطة","swatch":["#101014","#22d3ee"],"defaults":{"accent":"#22d3ee","bg":"#101014","text":"#eaf6ff","font":"system","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"ribbon","name":"شريط","swatch":["#0d0d0f","#f59e0b"],"defaults":{"accent":"#f59e0b","bg":"#0d0d0f","text":"#f7f7f8","font":"system","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"arc","name":"قوس","swatch":["#0a0713","#a855f7"],"defaults":{"accent":"#a855f7","bg":"#0a0713","text":"#f3ecff","font":"rounded","buttons":"rounded","layout":"list","effect":"none","bgType":"color"}},{"id":"mono-grid","name":"شبكة حروف","swatch":["#0a0a0b","#e5e7eb"],"defaults":{"accent":"#e5e7eb","bg":"#0a0a0b","text":"#f4f4f5","font":"system","buttons":"square","layout":"grid","effect":"none","bgType":"color"}},{"id":"photo-hero","name":"غلاف","swatch":["#2a1d3d","#f472b6"],"defaults":{"accent":"#f472b6","bg":"#2a1d3d","text":"#ffffff","font":"system","buttons":"pill","layout":"list","effect":"glass","bgType":"color"}},{"id":"stack-cards","name":"بطاقات","swatch":["#14110f","#f59e0b"],"defaults":{"accent":"#f59e0b","bg":"#14110f","text":"#f7f3ee","font":"rounded","buttons":"rounded","layout":"list","effect":"none","bgType":"color"}},{"id":"neon-outline","name":"نيون مخطط","swatch":["#050508","#22d3ee"],"defaults":{"accent":"#22d3ee","bg":"#050508","text":"#e8fdff","font":"system","buttons":"pill","layout":"list","effect":"glow","bgType":"color"}},{"id":"tag","name":"وسم","swatch":["#f5f2ec","#b4552b"],"defaults":{"accent":"#b4552b","bg":"#f5f2ec","text":"#241d18","font":"rounded","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"sheet-stack","name":"رزمة","swatch":["#0f1216","#8b7cf6"],"defaults":{"accent":"#8b7cf6","bg":"#0f1216","text":"#eef0f7","font":"system","buttons":"rounded","layout":"list","effect":"none","bgType":"color"}},{"id":"slab","name":"لوح","swatch":["#f2f2f0","#111111"],"defaults":{"accent":"#111111","bg":"#f2f2f0","text":"#111111","font":"system","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"arrow-row","name":"سهم","swatch":["#0a0b0d","#e0b34a"],"defaults":{"accent":"#e0b34a","bg":"#0a0b0d","text":"#f2f2ef","font":"system","buttons":"rounded","layout":"list","effect":"none","bgType":"color"}},{"id":"bracket","name":"قوسان","swatch":["#07090c","#3ddc97"],"defaults":{"accent":"#3ddc97","bg":"#07090c","text":"#e9fff6","font":"system","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"index-list","name":"فهرس","swatch":["#f7f4ee","#1f3a5f"],"defaults":{"accent":"#1f3a5f","bg":"#f7f4ee","text":"#1a1a1a","font":"serif","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"chip-cloud","name":"شرائح","swatch":["#101826","#7dd3fc"],"defaults":{"accent":"#7dd3fc","bg":"#101826","text":"#eaf4ff","font":"rounded","buttons":"pill","layout":"list","effect":"none","bgType":"color"}},{"id":"cap-split","name":"نصف دائرة","swatch":["#12100f","#ef6c4d"],"defaults":{"accent":"#ef6c4d","bg":"#12100f","text":"#fbf3ee","font":"rounded","buttons":"pill","layout":"list","effect":"none","bgType":"color"}},{"id":"duo-zone","name":"منطقتان","swatch":["#0b0b0c","#d946ef"],"defaults":{"accent":"#d946ef","bg":"#0b0b0c","text":"#f6f2fb","font":"system","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"mosaic","name":"فسيفساء","swatch":["#0d1414","#2dd4bf"],"defaults":{"accent":"#2dd4bf","bg":"#0d1414","text":"#eafaf7","font":"rounded","buttons":"rounded","layout":"grid","effect":"none","bgType":"color"}},{"id":"strip-full","name":"شريط عريض","swatch":["#0c0c0e","#f43f5e"],"defaults":{"accent":"#f43f5e","bg":"#0c0c0e","text":"#f7f7f9","font":"system","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"poster","name":"بوستر","swatch":["#141013","#f97362"],"defaults":{"accent":"#f97362","bg":"#141013","text":"#fdf2f0","font":"rounded","buttons":"rounded","layout":"list","effect":"none","bgType":"color"}},{"id":"orbit","name":"مدار","swatch":["#06080f","#8ab4ff"],"defaults":{"accent":"#8ab4ff","bg":"#06080f","text":"#e9f0ff","font":"system","buttons":"pill","layout":"list","effect":"none","bgType":"color"}},{"id":"bevel","name":"مشطوف","swatch":["#101215","#ffd166"],"defaults":{"accent":"#ffd166","bg":"#101215","text":"#f4f4f2","font":"system","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"terminal","name":"طرفية","swatch":["#06090a","#5ee08a"],"defaults":{"accent":"#5ee08a","bg":"#06090a","text":"#d8f5e2","font":"system","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"float-glass","name":"زجاج عائم","swatch":["#0a0f16","#c9d7ff"],"defaults":{"accent":"#c9d7ff","bg":"#0a0f16","text":"#f2f6ff","font":"system","buttons":"pill","layout":"list","effect":"glass","bgType":"color"}},{"id":"band","name":"لافتة","swatch":["#f6f4f1","#c1121f"],"defaults":{"accent":"#c1121f","bg":"#f6f4f1","text":"#171412","font":"system","buttons":"rounded","layout":"list","effect":"none","bgType":"color"}},{"id":"thumb-rail","name":"معرض","swatch":["#f4f4f6","#4f46e5"],"defaults":{"accent":"#4f46e5","bg":"#f4f4f6","text":"#15161a","font":"system","buttons":"rounded","layout":"list","effect":"none","bgType":"color"}},{"id":"stamp","name":"ختم","swatch":["#f0ece4","#b3261e"],"defaults":{"accent":"#b3261e","bg":"#f0ece4","text":"#2a1f1c","font":"system","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"christmas","name":"عيد الميلاد","swatch":["#0a1d15","#b91c1c"],"defaults":{"accent":"#b91c1c","bg":"#0a1d15","text":"#f6f1e7","font":"serif","buttons":"rounded","layout":"list","effect":"none","bgType":"color"}},{"id":"nature-organic","name":"طبيعة عضوية","swatch":["#eef2e6","#5c7a5a"],"defaults":{"accent":"#5c7a5a","bg":"#eef2e6","text":"#22301f","font":"amiri","buttons":"rounded","layout":"list","effect":"none","bgType":"color"}},{"id":"editorial-grid","name":"مجلة","swatch":["#f7f4ee","#b3261e"],"defaults":{"accent":"#b3261e","bg":"#f7f4ee","text":"#17130f","font":"amiri","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"futura-3d","name":"ثلاثي الأبعاد","swatch":["#060a12","#7dd3fc"],"defaults":{"accent":"#7dd3fc","bg":"#060a12","text":"#eaf2ff","font":"system","buttons":"rounded","layout":"list","effect":"none","bgType":"color"}},{"id":"zen-ink","name":"زين","swatch":["#f4f1ea","#2b2b2b"],"defaults":{"accent":"#2b2b2b","bg":"#f4f1ea","text":"#1c1c1c","font":"amiri","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"street-sticker","name":"شارع","swatch":["#2a2b2e","#f5c518"],"defaults":{"accent":"#f5c518","bg":"#2a2b2e","text":"#f4f4f4","font":"cairo","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"pastel-cloud","name":"حلم باستيل","swatch":["#fdf2f8","#f9a8d4"],"defaults":{"accent":"#f9a8d4","bg":"#fdf2f8","text":"#3b2a3a","font":"rounded","buttons":"pill","layout":"list","effect":"none","bgType":"color"}},{"id":"swiss-grid","name":"سويسري","swatch":["#f2f2ef","#e5352b"],"defaults":{"accent":"#e5352b","bg":"#f2f2ef","text":"#111111","font":"cairo","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"y2k-chrome","name":"يوكو","swatch":["#0b1030","#8bd3ff"],"defaults":{"accent":"#8bd3ff","bg":"#0b1030","text":"#f0f4ff","font":"cairo","buttons":"rounded","layout":"list","effect":"glow","bgType":"color"}},{"id":"maison","name":"مايزون","swatch":["#f6f4f0","#111111"],"defaults":{"accent":"#111111","bg":"#f6f4f0","text":"#141414","font":"amiri","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"hud-game","name":"واجهة لاعب","swatch":["#070c0a","#5ef08a"],"defaults":{"accent":"#5ef08a","bg":"#070c0a","text":"#e6fff0","font":"cairo","buttons":"square","layout":"list","effect":"glow","bgType":"color"}},{"id":"tty-green","name":"طرفية خضراء","swatch":["#050a07","#54e08a"],"defaults":{"accent":"#54e08a","bg":"#050a07","text":"#d6f5e0","font":"cairo","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"gallery-wall","name":"معرض","swatch":["#efece4","#8a6f4a"],"defaults":{"accent":"#8a6f4a","bg":"#efece4","text":"#1e1b17","font":"amiri","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"liquid-flow","name":"سائل","swatch":["#0b0718","#7c5cff"],"defaults":{"accent":"#7c5cff","bg":"#0b0718","text":"#f3eeff","font":"system","buttons":"pill","layout":"list","effect":"glass","bgType":"color"}},{"id":"blueprint-plan","name":"مخطط","swatch":["#0a2036","#7cc4ff"],"defaults":{"accent":"#7cc4ff","bg":"#0a2036","text":"#e6f3ff","font":"cairo","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"pop-comic","name":"كوميك","swatch":["#fff8e7","#ffd400"],"defaults":{"accent":"#ffd400","bg":"#fff8e7","text":"#111111","font":"cairo","buttons":"rounded","layout":"list","effect":"none","bgType":"color"}},{"id":"dark-editorial","name":"تحرير داكن","swatch":["#141414","#ff5a3c"],"defaults":{"accent":"#ff5a3c","bg":"#141414","text":"#f2f0ec","font":"amiri","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"mediterranean","name":"متوسطي","swatch":["#f7e8d3","#c2603c"],"defaults":{"accent":"#c2603c","bg":"#f7e8d3","text":"#3b2418","font":"amiri","buttons":"rounded","layout":"list","effect":"none","bgType":"color"}},{"id":"chrome-liquid","name":"كروم سائل","swatch":["#0a0b0e","#d7dde6"],"defaults":{"accent":"#d7dde6","bg":"#0a0b0e","text":"#eef2f7","font":"system","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"dash-modular","name":"لوحة مدمجة","swatch":["#eef0f4","#4f46e5"],"defaults":{"accent":"#4f46e5","bg":"#eef0f4","text":"#101322","font":"system","buttons":"rounded","layout":"grid","effect":"none","bgType":"color"}},{"id":"newsprint","name":"صحيفة","swatch":["#f2e9d8","#8c2f1f"],"defaults":{"accent":"#8c2f1f","bg":"#f2e9d8","text":"#241c14","font":"amiri","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"color-blocks","name":"كتل لونية","swatch":["#ffdd00","#ff3b30"],"defaults":{"accent":"#ff3b30","bg":"#ffdd00","text":"#101010","font":"cairo","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"soft-clay","name":"طين ناعم","swatch":["#e9eef7","#9db4ff"],"defaults":{"accent":"#9db4ff","bg":"#e9eef7","text":"#2b3550","font":"rounded","buttons":"pill","layout":"list","effect":"none","bgType":"color"}},{"id":"avant-split","name":"طليعي","swatch":["#0e0e10","#f2ff4d"],"defaults":{"accent":"#f2ff4d","bg":"#0e0e10","text":"#f4f4f4","font":"cairo","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"deep-space","name":"فضاء","swatch":["#05060f","#a78bfa"],"defaults":{"accent":"#a78bfa","bg":"#05060f","text":"#eef1ff","font":"system","buttons":"pill","layout":"list","effect":"glow","bgType":"color"}},{"id":"luxe-min","name":"مينيمال فاخر","swatch":["#f5f3ef","#1a1a1a"],"defaults":{"accent":"#1a1a1a","bg":"#f5f3ef","text":"#1a1a1a","font":"amiri","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"memphis-play","name":"ممفيس","swatch":["#fdf6e3","#ff4d6d"],"defaults":{"accent":"#ff4d6d","bg":"#fdf6e3","text":"#1b1b1b","font":"rounded","buttons":"rounded","layout":"list","effect":"none","bgType":"color"}},{"id":"corporate-clean","name":"مؤسسي","swatch":["#eef1f6","#1d4ed8"],"defaults":{"accent":"#1d4ed8","bg":"#eef1f6","text":"#101828","font":"system","buttons":"rounded","layout":"list","effect":"none","bgType":"color"}},{"id":"handmade-paper","name":"يدوي","swatch":["#f3ead8","#9c6644"],"defaults":{"accent":"#9c6644","bg":"#f3ead8","text":"#33261a","font":"amiri","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"noir-gold","name":"أسود وذهب","swatch":["#08070a","#c9a227"],"defaults":{"accent":"#c9a227","bg":"#08070a","text":"#f4efe3","font":"amiri","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"white-ink","name":"أبيض وحبر","swatch":["#ffffff","#111111"],"defaults":{"accent":"#111111","bg":"#ffffff","text":"#111111","font":"cairo","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"cyber-neon","name":"نيون سايبر","swatch":["#07030f","#ff2d95"],"defaults":{"accent":"#ff2d95","bg":"#07030f","text":"#eaf6ff","font":"cairo","buttons":"square","layout":"list","effect":"glow","bgType":"color"}},{"id":"glass-deck","name":"زجاج مقسّم","swatch":["#101a33","#8ab4ff"],"defaults":{"accent":"#8ab4ff","bg":"#101a33","text":"#f2f7ff","font":"system","buttons":"rounded","layout":"grid","effect":"glass","bgType":"color"}},{"id":"brutal-raw","name":"وحشي خام","swatch":["#f2efe6","#0b0b0b"],"defaults":{"accent":"#111111","bg":"#f2efe6","text":"#0b0b0b","font":"cairo","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"retro-90s","name":"تسعينات","swatch":["#c3c7cd","#1a3ea8"],"defaults":{"accent":"#1a3ea8","bg":"#c3c7cd","text":"#101018","font":"cairo","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"naruto","name":"قرية الورق","swatch":["#0b0a0c","#ff7a18"],"defaults":{"accent":"#ff7a18","bg":"#0b0a0c","text":"#f6efe6","font":"cairo","buttons":"rounded","layout":"list","effect":"none","bgType":"color"}},{"id":"one-piece","name":"ورقة المكافأة","swatch":["#071a2b","#d8a13a"],"defaults":{"accent":"#d8a13a","bg":"#071a2b","text":"#f4e7cf","font":"tajawal","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"dragon-ball","name":"مستوى القوة","swatch":["#0a1226","#ffb01f"],"defaults":{"accent":"#ffb01f","bg":"#0a1226","text":"#eaf2ff","font":"cairo","buttons":"rounded","layout":"list","effect":"glow","bgType":"color"}},{"id":"hunter-license","name":"رخصة صياد","swatch":["#0b1512","#d8b45a"],"defaults":{"accent":"#d8b45a","bg":"#0b1512","text":"#e9f0e6","font":"tajawal","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"titan-regiment","name":"سجل الفيلق","swatch":["#16140f","#c8d3a8"],"defaults":{"accent":"#c8d3a8","bg":"#16140f","text":"#ece7d9","font":"tajawal","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"demon-slayer","name":"حدّ السيف","swatch":["#0d0b0c","#e0402c"],"defaults":{"accent":"#e0402c","bg":"#0d0b0c","text":"#f5ece2","font":"cairo","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"jujutsu","name":"طاقة ملعونة","swatch":["#08070c","#8b5cf6"],"defaults":{"accent":"#8b5cf6","bg":"#08070c","text":"#efeaff","font":"cairo","buttons":"rounded","layout":"list","effect":"glow","bgType":"color"}},{"id":"death-note","name":"دفتر الأحكام","swatch":["#0b0b0b","#c8102e"],"defaults":{"accent":"#c8102e","bg":"#0b0b0b","text":"#f2f2f2","font":"serif","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"solo-leveling","name":"نافذة النظام","swatch":["#050914","#4f7cff"],"defaults":{"accent":"#4f7cff","bg":"#050914","text":"#e6edff","font":"reem","buttons":"rounded","layout":"list","effect":"glow","bgType":"color"}},{"id":"bleach","name":"خط الفرشاة","swatch":["#0a0a0a","#e8e6e1"],"defaults":{"accent":"#e8e6e1","bg":"#0a0a0a","text":"#f4f2ee","font":"amiri","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"tokyo-ghoul","name":"قناع","swatch":["#0c0b0d","#b3122b"],"defaults":{"accent":"#b3122b","bg":"#0c0b0d","text":"#d9d6d2","font":"cairo","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"chainsaw-man","name":"حديد ودم","swatch":["#100c0a","#e23b2e"],"defaults":{"accent":"#e23b2e","bg":"#100c0a","text":"#efe4d4","font":"cairo","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"jojo","name":"بوز طليعي","swatch":["#1a1030","#f0c33c"],"defaults":{"accent":"#f0c33c","bg":"#1a1030","text":"#fdf3ff","font":"cairo","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"vinland-saga","name":"حجر النورس","swatch":["#101820","#9fb4c7"],"defaults":{"accent":"#9fb4c7","bg":"#101820","text":"#ece6d8","font":"serif","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"blue-lock","name":"ملعب أزرق","swatch":["#05070d","#2f7bff"],"defaults":{"accent":"#2f7bff","bg":"#05070d","text":"#eaf1ff","font":"cairo","buttons":"rounded","layout":"grid","effect":"glow","bgType":"color"}},{"id":"gta-vi","name":"مدينة الغروب","swatch":["#14071f","#ff3d8b"],"defaults":{"accent":"#ff3d8b","bg":"#14071f","text":"#ffe9f3","font":"cairo","buttons":"rounded","layout":"list","effect":"glow","bgType":"color"}},{"id":"gta-v","name":"اختيار الشخصية","swatch":["#0b0d0b","#7fd13b"],"defaults":{"accent":"#7fd13b","bg":"#0b0d0b","text":"#f2f2ea","font":"cairo","buttons":"square","layout":"grid","effect":"none","bgType":"color"}},{"id":"cod-mw","name":"مهمة سرية","swatch":["#0d0f0c","#b8c26a"],"defaults":{"accent":"#b8c26a","bg":"#0d0f0c","text":"#e8eae0","font":"tajawal","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"resident-evil","name":"ملف سري","swatch":["#0a0f0b","#a01b1b"],"defaults":{"accent":"#a01b1b","bg":"#0a0f0b","text":"#e6e8e0","font":"serif","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"god-of-war","name":"نقش نورسي","swatch":["#101215","#c9a24a"],"defaults":{"accent":"#c9a24a","bg":"#101215","text":"#e9eef2","font":"serif","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"cyberpunk-2077","name":"شريحة مستقبل","swatch":["#0b0a0d","#f2ff3c"],"defaults":{"accent":"#f2ff3c","bg":"#0b0a0d","text":"#f6ffe9","font":"cairo","buttons":"square","layout":"list","effect":"glow","bgType":"color"}},{"id":"rdr2","name":"دفتر الغرب","swatch":["#16100b","#b45a2b"],"defaults":{"accent":"#b45a2b","bg":"#16100b","text":"#efe0c8","font":"serif","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"minecraft","name":"بلوك","swatch":["#101410","#7cb342"],"defaults":{"accent":"#7cb342","bg":"#101410","text":"#f2f5ee","font":"cairo","buttons":"square","layout":"grid","effect":"none","bgType":"color"}},{"id":"fortnite","name":"اختيار النادر","swatch":["#0b1020","#7b2ff7"],"defaults":{"accent":"#7b2ff7","bg":"#0b1020","text":"#ffffff","font":"rounded","buttons":"rounded","layout":"grid","effect":"none","bgType":"color"}},{"id":"pubg","name":"صندوق الإمداد","swatch":["#10120d","#c9a227"],"defaults":{"accent":"#c9a227","bg":"#10120d","text":"#e9e6d6","font":"tajawal","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"valorant","name":"بطاقة عميل","swatch":["#0b0c10","#ff4655"],"defaults":{"accent":"#ff4655","bg":"#0b0c10","text":"#f4f4f6","font":"cairo","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"elden-ring","name":"حلقة ذهبية","swatch":["#0a0906","#c9a227"],"defaults":{"accent":"#c9a227","bg":"#0a0906","text":"#efe6d2","font":"serif","buttons":"square","layout":"list","effect":"glow","bgType":"color"}},{"id":"assassin-creed","name":"رق وذهب","swatch":["#0d0b0a","#7b1f2b"],"defaults":{"accent":"#7b1f2b","bg":"#0d0b0a","text":"#f2e9d8","font":"serif","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"forza","name":"عداد السرعة","swatch":["#0a0f18","#ff7a00"],"defaults":{"accent":"#ff7a00","bg":"#0a0f18","text":"#eaf1ff","font":"cairo","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"mortal-kombat","name":"بطاقة قتال","swatch":["#0c0a0a","#d4a017"],"defaults":{"accent":"#d4a017","bg":"#0c0a0a","text":"#f0e6d2","font":"cairo","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"black-myth","name":"غيمة ذهبية","swatch":["#0b0906","#d9a441"],"defaults":{"accent":"#d9a441","bg":"#0b0906","text":"#f4e8d2","font":"amiri","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"last-of-us","name":"دفتر النجاة","swatch":["#12140f","#8a9a6b"],"defaults":{"accent":"#8a9a6b","bg":"#12140f","text":"#e8e4d6","font":"serif","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"need-for-speed","name":"لوحة القيادة","swatch":["#07080b","#e11d2e"],"defaults":{"accent":"#e11d2e","bg":"#07080b","text":"#e9edf5","font":"cairo","buttons":"square","layout":"list","effect":"glow","bgType":"color"}},{"id":"ghost-tsushima","name":"ضربة فرشاة","swatch":["#0a0908","#c8322b"],"defaults":{"accent":"#c8322b","bg":"#0a0908","text":"#f0ece2","font":"amiri","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"silent-hill","name":"ضباب","swatch":["#0d0f0f","#9aa3a3"],"defaults":{"accent":"#9aa3a3","bg":"#0d0f0f","text":"#dfe3e0","font":"serif","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"dark-knight","name":"نوار غوثام","swatch":["#08090b","#d8b23a"],"defaults":{"accent":"#d8b23a","bg":"#08090b","text":"#e9ebef","font":"cairo","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"matrix","name":"مطر رقمي","swatch":["#04070a","#39ff88"],"defaults":{"accent":"#39ff88","bg":"#04070a","text":"#d8ffe6","font":"system","buttons":"square","layout":"list","effect":"glow","bgType":"color"}},{"id":"john-wick","name":"كونتيننتال","swatch":["#0a0a0b","#c9a227"],"defaults":{"accent":"#c9a227","bg":"#0a0a0b","text":"#f2eee6","font":"serif","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"interstellar","name":"مهمة فضائية","swatch":["#060a12","#e8a33d"],"defaults":{"accent":"#e8a33d","bg":"#060a12","text":"#e6ecf7","font":"system","buttons":"rounded","layout":"list","effect":"none","bgType":"color"}},{"id":"stranger-things","name":"ثمانينات","swatch":["#0b0a14","#ff2b2b"],"defaults":{"accent":"#ff2b2b","bg":"#0b0a14","text":"#f5e9e0","font":"cairo","buttons":"rounded","layout":"list","effect":"glow","bgType":"color"}},{"id":"harry-potter","name":"رق سحري","swatch":["#1b0f12","#c9a227"],"defaults":{"accent":"#c9a227","bg":"#1b0f12","text":"#f2e8cf","font":"serif","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"peaky-blinders","name":"صحيفة ١٩٢٠","swatch":["#14120f","#b9b2a4"],"defaults":{"accent":"#b9b2a4","bg":"#14120f","text":"#e9e4d8","font":"serif","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"fast-furious","name":"خط سرعة","swatch":["#0a0b0d","#b8c2cc"],"defaults":{"accent":"#b8c2cc","bg":"#0a0b0d","text":"#eef2f6","font":"cairo","buttons":"rounded","layout":"list","effect":"none","bgType":"color"}},{"id":"transformers","name":"صفيحة معدنية","swatch":["#0c1016","#e2762b"],"defaults":{"accent":"#e2762b","bg":"#0c1016","text":"#e9eef4","font":"cairo","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"lotr","name":"خريطة قديمة","swatch":["#14100a","#c9a227"],"defaults":{"accent":"#c9a227","bg":"#14100a","text":"#efe4c8","font":"serif","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"walking-dead","name":"صفحة ممزقة","swatch":["#12100d","#8c3b2a"],"defaults":{"accent":"#8c3b2a","bg":"#12100d","text":"#e7dfd0","font":"tajawal","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"game-of-thrones","name":"بيوت ومخطوط","swatch":["#0b0d10","#c9a227"],"defaults":{"accent":"#c9a227","bg":"#0b0d10","text":"#e8e6df","font":"serif","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"squid-game","name":"أشكال هندسية","swatch":["#0b0b0d","#ff2d78"],"defaults":{"accent":"#ff2d78","bg":"#0b0b0d","text":"#f2f2f4","font":"cairo","buttons":"square","layout":"grid","effect":"none","bgType":"color"}},{"id":"dune","name":"كثيب","swatch":["#120e0a","#d9a066"],"defaults":{"accent":"#d9a066","bg":"#120e0a","text":"#f0e6d6","font":"system","buttons":"square","layout":"list","effect":"none","bgType":"color"}},{"id":"spiderverse","name":"هافتون كوميك","swatch":["#0a0a12","#e2213a"],"defaults":{"accent":"#e2213a","bg":"#0a0a12","text":"#ffe9ea","font":"cairo","buttons":"square","layout":"grid","effect":"none","bgType":"color"}},{"id":"cover-flow","name":"أغلفة دوّارة","swatch":["#05060c","#e83535"],"defaults":{"accent":"#e83535","bg":"#05060c","text":"#ffffff","font":"cairo","buttons":"pill","layout":"list","effect":"glow","bgType":"color"}},{"id":"calm","name":"هدوء","swatch":["#e6d3d3","#5b2b4a"],"defaults":{"accent":"#5b2b4a","bg":"#e6d3d3","text":"#3a1f33","font":"tajawal","buttons":"rounded","layout":"list","effect":"none","bgType":"color","appearance":"light","showSocial":true,"showFollowers":true,"motion":"on"}},{"id":"lilac","name":"ليلك","swatch":["#efe7fb","#d9558c"],"defaults":{"accent":"#bf3a74","bg":"#efe7fb","text":"#2a2140","font":"tajawal","buttons":"pill","layout":"list","effect":"none","bgType":"color","appearance":"light","showSocial":true,"showFollowers":true,"motion":"on"}},{"id":"index","name":"دليل","swatch":["#fbf8f2","#9a7b3f"],"defaults":{"accent":"#9a7b3f","bg":"#fbf8f2","text":"#1f1b16","font":"amiri","buttons":"square","layout":"list","effect":"none","bgType":"color","appearance":"light","showSocial":true,"showFollowers":true,"motion":"on"}},{"id":"grad","name":"تدرّج","swatch":["#f6d9e6","#7c5cff"],"defaults":{"accent":"#7c5cff","bg":"#f6d9e6","text":"#2c2340","font":"tajawal","buttons":"pill","layout":"list","effect":"none","bgType":"color","appearance":"light","showSocial":true,"showFollowers":true,"motion":"on"}},{"id":"nimr","name":"نمر","swatch":["#f7efe1","#8a4b2a"],"defaults":{"accent":"#8a4b2a","bg":"#f7efe1","text":"#2b1d13","font":"amiri","buttons":"rounded","layout":"list","effect":"none","bgType":"color","appearance":"light","showSocial":true,"showFollowers":true,"motion":"on"}},{"id":"petal","name":"بتلة","swatch":["#f6e3e9","#b5587a"],"defaults":{"accent":"#b5587a","bg":"#f6e3e9","text":"#3d2530","font":"tajawal","buttons":"rounded","layout":"grid","effect":"none","bgType":"color","appearance":"light","showSocial":true,"showFollowers":true,"motion":"on"}},{"id":"silk","name":"حرير","swatch":["#fdf1f0","#c98a92"],"defaults":{"accent":"#c98a92","bg":"#fdf1f0","text":"#3a2b2e","font":"amiri","buttons":"pill","layout":"list","effect":"none","bgType":"color","appearance":"light","showSocial":true,"showFollowers":true,"motion":"on"}}];</script>
+<template id="l832Source">
+<div class="l832-design">
+  <div class="l832-head">
+    <strong>التصميم</strong>
+    <span class="l832-note">اختر قالب جاهز، أو عدّل عليه.</span>
+    <span class="l832-headlinks"><a class="l832-demolink" href="/links832/templates/">كل القوالب</a><a class="l832-demolink" href="/links832/pick/">اختر قالب</a><a class="l832-demolink" href="/links832/demo/" target="_blank" rel="noopener">صفحة تجريبية</a></span>
+  </div>
+
+  <div class="l832-tabs" role="tablist">
+    <button type="button" class="l832-tab" data-tab="featured" role="tab" aria-selected="true">مختارات</button>
+    <button type="button" class="l832-tab" data-tab="all" role="tab" aria-selected="false">قابل للتخصيص</button>
+  </div>
+  <div class="l832-gallery" role="list"></div>
+
+  <div class="l832-bar">
+    <button type="button" class="l832-btn l832-save">حفظ التصميم</button>
+    <button type="button" class="l832-icobtn l832-preview" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c5.5 0 9.3 5.2 9.8 6.2.2.5.2 1.1 0 1.6-.5 1-4.3 6.2-9.8 6.2S2.7 13.8 2.2 12.8a1.9 1.9 0 0 1 0-1.6C2.7 10.2 6.5 5 12 5Zm0 2c-3.9 0-7 3.6-7.9 5 .9 1.4 4 5 7.9 5s7-3.6 7.9-5c-.9-1.4-4-5-7.9-5Zm0 2.2a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6Z"/></svg>
+      <span>معاينة</span>
+    </button>
+    <button type="button" class="l832-icobtn l832-reset">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7Z"/></svg>
+      <span>رجوع</span>
+    </button>
+  </div>
+  <div class="l832-status" role="status" aria-live="polite"></div>
+
+  <div class="l832-frame" hidden>
+    <iframe class="l832-prev" title="معاينة" loading="eager" scrolling="no"></iframe>
+  </div>
+
+  <div class="l832-sheets">
+    <section class="l832-sheet" data-sheet="look">
+      <h4>المظهر</h4>
+      <div class="l832-seg l832-appearance">
+        <button type="button" data-v="dark">داكن</button>
+        <button type="button" data-v="light">فاتح</button>
+        <button type="button" data-v="auto">تلقائي</button>
+      </div>
+      <div class="l832-toggles">
+        <label class="l832-switch"><input type="checkbox" class="l832-motion" /><i></i><span>الحركة</span></label>
+        <label class="l832-switch"><input type="checkbox" class="l832-notify" /><i></i><span>زر الإشعارات</span></label>
+      </div>
+      <button type="button" class="l832-jump" id="l832-jump">تغيير القالب</button>
+    </section>
+
+    <section class="l832-sheet" data-sheet="top" hidden>
+      <h4>الجزء العلوي</h4>
+      <div class="l832-uploadrow">
+        <label class="l832-upload">
+          <input type="file" class="l832-coverfile" accept="image/jpeg,image/png,image/webp" hidden />
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2v10h14V7H5Zm3 8 2.6-3.4 1.9 2.3 1.6-1.9L17 15H8Z"/></svg>
+          <span>صورة الغلاف</span>
+        </label>
+        <div class="l832-coverprog" hidden><i></i></div>
+      </div>
+      <button type="button" class="l832-coverclear">إزالة الغلاف</button>
+      <div class="l832-toggles">
+        <label class="l832-switch"><input type="checkbox" class="l832-showSocial" /><i></i><span>أيقونات التواصل</span></label>
+        <label class="l832-switch"><input type="checkbox" class="l832-showFollowers" /><i></i><span>عدد المتابعين</span></label>
+      </div>
+    </section>
+
+    <section class="l832-sheet" data-sheet="bg" hidden>
+      <h4>الخلفية</h4>
+      <div class="l832-seg l832-bgtype">
+        <button type="button" data-v="color">لون</button>
+        <button type="button" data-v="image">صورة</button>
+        <button type="button" data-v="video">فيديو</button>
+      </div>
+      <div class="l832-uploadrow">
+        <label class="l832-upload">
+          <input type="file" class="l832-file" accept="video/mp4,video/webm,video/quicktime,image/jpeg,image/png,image/webp" hidden />
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2v10h14V7H5Zm3 8 2.6-3.4 1.9 2.3 1.6-1.9L17 15H8Z"/></svg>
+          <span>فيديو أو صورة من الاستوديو</span>
+        </label>
+        <div class="l832-prog" hidden><i></i></div>
+      </div>
+      <label class="l832-urlwrap">أو رابط مباشر
+        <input type="url" class="l832-bgurl" placeholder="https://…/clip.mp4" inputmode="url" />
+      </label>
+    </section>
+
+    <section class="l832-sheet" data-sheet="text" hidden>
+      <h4>النص</h4>
+      <div class="l832-seg l832-font">
+        <button type="button" data-v="system">نظام</button>
+        <button type="button" data-v="cairo">القاهرة</button>
+        <button type="button" data-v="tajawal">تجوّل</button>
+        <button type="button" data-v="almarai">المراعي</button>
+        <button type="button" data-v="amiri">أميري</button>
+        <button type="button" data-v="reem">ريم كوفي</button>
+      </div>
+      <div class="l832-step">
+        <span class="l832-clabel">حجم الخط</span>
+        <button type="button" class="l832-minus" aria-label="أصغر">−</button>
+        <b class="l832-fsval">15.5</b>
+        <button type="button" class="l832-plus" aria-label="أكبر">+</button>
+      </div>
+      <div class="l832-color" data-key="text"><span class="l832-clabel">لون النص</span><div class="l832-sw"></div><input class="l832-hex" type="text" inputmode="text" maxlength="7" spellcheck="false" /></div>
+    </section>
+
+    <section class="l832-sheet" data-sheet="buttons" hidden>
+      <h4>الأزرار</h4>
+      <div class="l832-seg l832-radius">
+        <button type="button" data-v="square">مستقيمة</button>
+        <button type="button" data-v="soft">ناعمة</button>
+        <button type="button" data-v="pill">دائرية</button>
+      </div>
+      <div class="l832-seg l832-layout">
+        <button type="button" data-v="list">قائمة</button>
+        <button type="button" data-v="grid">شبكة</button>
+      </div>
+      <div class="l832-seg l832-effect">
+        <button type="button" data-v="none">بدون</button>
+        <button type="button" data-v="glass">زجاج</button>
+        <button type="button" data-v="glow">توهّج</button>
+      </div>
+      <div class="l832-color" data-key="btnBg"><span class="l832-clabel">لون الزر</span><div class="l832-sw"></div><input class="l832-hex" type="text" inputmode="text" maxlength="7" spellcheck="false" /></div>
+      <div class="l832-color" data-key="btnText"><span class="l832-clabel">نص الزر</span><div class="l832-sw"></div><input class="l832-hex" type="text" inputmode="text" maxlength="7" spellcheck="false" /></div>
+    </section>
+
+    <section class="l832-sheet" data-sheet="colors" hidden>
+      <h4>الألوان</h4>
+      <div class="l832-color" data-key="accent"><span class="l832-clabel">التمييز</span><div class="l832-sw"></div><input class="l832-hex" type="text" inputmode="text" maxlength="7" spellcheck="false" /></div>
+      <div class="l832-color" data-key="bg"><span class="l832-clabel">الخلفية</span><div class="l832-sw"></div><input class="l832-hex" type="text" inputmode="text" maxlength="7" spellcheck="false" /></div>
+    </section>
+  </div>
+
+  <div class="l832-dtabs" role="tablist">
+    <button type="button" class="l832-dtab" data-sheet="look" role="tab" aria-selected="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.6a1.9 1.9 0 0 0 1.4-3.2 1.9 1.9 0 0 1 1.4-3.2H18a3 3 0 0 0 3-3A8.9 8.9 0 0 0 12 3Zm-4 9a1.6 1.6 0 1 1 0-3.2A1.6 1.6 0 0 1 8 12Zm3.4-3.6a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2Zm4.8 0a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2Zm2.4 4.2a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2Z"/></svg>
+      <span>المظهر</span>
+    </button>
+    <button type="button" class="l832-dtab" data-sheet="top" role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v4H3V5a1 1 0 0 1 1-1Zm-1 7h18v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-8Zm4 2a1.6 1.6 0 1 0 0 3.2A1.6 1.6 0 0 0 7 13Z"/></svg>
+      <span>الجزء العلوي</span>
+    </button>
+    <button type="button" class="l832-dtab" data-sheet="bg" role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2v10h14V7H5Zm3 8 2.6-3.4 1.9 2.3 1.6-1.9L17 15H8Z"/></svg>
+      <span>الخلفية</span>
+    </button>
+    <button type="button" class="l832-dtab" data-sheet="text" role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h13v2.4h-5.3V19H8.3V7.4H3V5Zm12.6 5h5.4v2.1h-1.6v6.4h.9V21h-4v-2.5h.9v-6.4h-1.6V10Z"/></svg>
+      <span>النص</span>
+    </button>
+    <button type="button" class="l832-dtab" data-sheet="buttons" role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14a3 3 0 0 1 0 6H5a3 3 0 0 1 0-6Zm0 2a1 1 0 0 0 0 2h14a1 1 0 0 0 0-2H5Z"/></svg>
+      <span>الأزرار</span>
+    </button>
+    <button type="button" class="l832-dtab" data-sheet="colors" role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2.7 0 4.6 1.6 4.6 3.8 0 1.5-.9 2.3-.9 3.4 0 .9.6 1.4 1.6 1.4 1.6 0 2.7 1.3 2.7 3.2C20 18.4 16.5 21 12 21a9 9 0 1 1 0-18Zm0 2a7 7 0 1 0 0 14c3.4 0 6-1.8 6-3.2 0-.8-.5-1.2-1.1-1.2-1.9 0-3.2-1.3-3.2-3.2 0-1.9 1.3-2.7 1.3-3.8C15 6 13.7 5 12 5Z"/></svg>
+      <span>الألوان</span>
+    </button>
+  </div>
+</div>
+</template>
+<script>
+(function () {
+  "use strict";
+  if (window.__l832DesignLoaded) return;
+  window.__l832DesignLoaded = 1;
+
+  var CATALOGUE = "https://dost-links.hshshhjdjdj47.workers.dev/api/design/templates";
+  var UPLOAD = "https://dost-links.hshshhjdjdj47.workers.dev/api/media/upload";
+  // the site may be served from a subpath (GitHub Pages /links832/), so every internal URL
+  // goes through BASE instead of assuming the host root
+  var BASE = (function () {
+    var m = location.pathname.match(/^(.*?)\/(?:me|templates|pick|demo|demo-preview|stats|admin|manage|landing|preview)(\/|$)/);
+    return m ? m[1] : "";
+  })();
+  function l832Base(path) {
+    if (!path) return BASE || "/";
+    if (/^https?:/i.test(path)) return path;
+    return BASE + (path.charAt(0) === "/" ? path : "/" + path);
+  }
+  var PUBLIC_ORIGIN = location.origin + BASE;
+  document.querySelectorAll(".originEcho").forEach(function(n){ n.textContent = location.host + BASE; });
+  var DEMO_SLUG = "demo";
+  var SESSION_KEY = "dl_sess";
+  var PALETTE = ["#e11d2e", "#ff4d5e", "#d4af37", "#f59e0b", "#22c55e", "#14b8a6",
+                 "#3b82f6", "#6366f1", "#a855f7", "#ec4899", "#ffffff", "#e5e7eb",
+                 "#9ca3af", "#4b5563", "#111827", "#000000"];
+
+  function token() {
+    try { var t = window.DL_CFG && window.DL_CFG.token; if (t) return t; } catch (e) {}
+    try { return localStorage.getItem(SESSION_KEY) || ""; } catch (e) { return ""; }
+  }
+
+  function mount(box, opts) {
+    if (!box) return;
+    opts = opts || {};
+    box.innerHTML = document.getElementById("l832Source").innerHTML;
+    var q = function (c) { return box.querySelector("." + c); };
+    var qa = function (c) { return Array.prototype.slice.call(box.querySelectorAll("." + c)); };
+    var gallery = q("l832-gallery"), status = q("l832-status"), frameWrap = q("l832-frame");
+    var note = q("l832-note");
+    var slug = opts.slug || window.LINKS832_SLUG || "";
+    var design = Object.assign({}, opts.design || window.LINKS832_DESIGN || {});
+    var templates = [], frame = null, ready = false;
+
+    function say(t, bad) { status.textContent = t || ""; status.style.color = bad ? "#ff8f8f" : "rgba(226,236,248,.7)"; }
+
+    function current() {
+      return {
+        theme: design.theme || "liquid-glass",
+        accent: design.accent, bg: design.bg, text: design.text,
+        btnBg: design.btnBg || null, btnText: design.btnText || null,
+        font: design.font, radius: design.radius, fontSize: design.fontSize,
+        layout: design.layout, effect: design.effect,
+        bgType: design.bgType, bgUrl: design.bgUrl || null,
+        lang: design.lang || "ar", appearance: design.appearance || "dark",
+        showSocial: design.showSocial !== false, showFollowers: design.showFollowers !== false,
+        motion: design.motion || "on", notify: design.notify === true
+      };
+    }
+
+    function paintPreview() {
+      if (!frameWrap.hidden && !frame) {
+        frame = q("l832-prev");
+        frame.src = PUBLIC_ORIGIN + "/" + DEMO_SLUG + "/?d=" + encodeURIComponent(JSON.stringify(current()));
+        return;
+      }
+      if (frame && frame.contentWindow) {
+        try { frame.contentWindow.postMessage({ type: "l832:design", design: current() }, "*"); } catch (e) {}
+      }
+    }
+
+    function press(sel, value) {
+      qa(sel + " button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === value ? "true" : "false"); });
+    }
+
+    function paint() {
+      var t = templates.filter(function (x) { return x.id === design.theme; })[0] || templates[0];
+      var d = Object.assign({}, (t && t.defaults) || {}, design);
+      design.accent = design.accent || d.accent;
+      design.bg = design.bg || d.bg;
+      design.text = design.text || d.text;
+      design.btnBg = design.btnBg || d.btnBg || d.buttons && null;
+      design.btnText = design.btnText || d.btnText || null;
+      design.font = design.font || d.font || "system";
+      var rad = String(design.radius || d.radius || d.buttons || "soft");
+      if (rad === "rounded") rad = "soft";
+      if (["square", "soft", "pill"].indexOf(rad) < 0) rad = "soft";
+      design.radius = rad;
+      design.fontSize = Number(design.fontSize || 15.5);
+      design.layout = design.layout || d.layout || "list";
+      design.effect = design.effect || d.effect || "glass";
+      design.bgType = design.bgType || d.bgType || "color";
+      design.appearance = design.appearance || "dark";
+      design.lang = design.lang || "ar";
+      design.motion = design.motion || "on";
+
+      qa("l832-color").forEach(function (row) {
+        var key = row.dataset.key;
+        var val = design[key] || (key === "accent" ? d.accent : key === "bg" ? d.bg : key === "text" ? d.text : "#151a24");
+        row.querySelector(".l832-hex").value = String(val).toLowerCase();
+        row.querySelectorAll(".l832-sw button").forEach(function (b) {
+          b.setAttribute("aria-pressed", b.dataset.c.toLowerCase() === String(val).toLowerCase() ? "true" : "false");
+        });
+      });
+      q("l832-fsval").textContent = design.fontSize.toFixed(1);
+      press("l832-radius", design.radius);
+      press("l832-layout", design.layout);
+      press("l832-effect", design.effect);
+      press("l832-bgtype", design.bgType);
+      press("l832-appearance", design.appearance);
+      press("l832-lang", design.lang);
+      press("l832-font", design.font);
+      q("l832-bgurl").value = design.bgUrl || "";
+      q("l832-showSocial").checked = design.showSocial !== false;
+      q("l832-showFollowers").checked = design.showFollowers !== false;
+      q("l832-motion").checked = design.motion !== "off";
+      q("l832-notify").checked = design.notify === true;
+      Array.prototype.forEach.call(gallery.children, function (card) {
+        card.setAttribute("aria-pressed", card.dataset.theme === (t && t.id) ? "true" : "false");
+      });
+      paintPreview();
+    }
+
+    // the shortlist shown on the «مختارات» tab: his own look, the glass default, and the 14
+    // built from his reference images. The second tab carries the full catalogue.
+    var FEATURED = ["hicazi832", "liquid-glass", "halo-glass", "violet-sol", "bordeaux-arch",
+      "ice-frost", "noir-line", "lime-gym", "marble-gold", "sand-editorial", "terracotta",
+      "olive-press", "peach-paper", "aqua-pool", "hot-pink", "card-deck"];
+    // single quotes only: the value goes inside a double-quoted style attribute
+    var CARD_FONTS = {
+      system: "system-ui,-apple-system,'Segoe UI',sans-serif",
+      serif: "'Links Amiri','Noto Naskh Arabic',serif",
+      rounded: "'Kufi',system-ui,sans-serif"
+    };
+    var CARD_RADIUS = { pill: "999px", rounded: "9px", square: "2px" };
+    var galleryTab = "featured";
+
+    function cardHTML(t) {
+      var d = t.defaults || {};
+      var bg = "linear-gradient(160deg," + t.swatch[0] + " 0%," + t.swatch[0] + " 55%," + t.swatch[1] + " 100%)";
+      var ink = d.text || "#ffffff";
+      var fam = CARD_FONTS[d.font] || CARD_FONTS.system;
+      var rad = CARD_RADIUS[d.buttons] || CARD_RADIUS.rounded;
+      return '<button type="button" class="l832-card" role="listitem" data-theme="' + t.id + '" aria-pressed="false">' +
+        '<span class="l832-thumb" style="background:' + bg + ';border-radius:14px">' +
+          '<span class="l832-aa" style="color:' + ink + ';font-family:' + fam + '">Aa</span>' +
+          '<span class="l832-slice" style="background:' + (d.accent || t.swatch[1]) + ';border-radius:' + rad + '"></span>' +
+        '</span>' +
+        '<span class="l832-name">' + t.name + '</span></button>';
+    }
+
+    var CUSTOM_CARD = '<button type="button" class="l832-card l832-custom" role="listitem" data-theme="__custom" aria-pressed="false">' +
+      '<span class="l832-thumb"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.7 3.3a2.4 2.4 0 0 0-3.4 0l-1.2 1.2 3.4 3.4 1.2-1.2a2.4 2.4 0 0 0 0-3.4ZM15 5.6 5.4 15.2a2 2 0 0 0-.5.8l-1.3 4.2a.6.6 0 0 0 .8.8l4.2-1.3a2 2 0 0 0 .8-.5L19 9.6 15 5.6Z"/></svg></span>' +
+      '<span class="l832-name">مخصص</span></button>';
+
+    function shownTemplates() {
+      if (galleryTab !== "featured") return templates;
+      var picked = templates.filter(function (t) { return FEATURED.indexOf(t.id) >= 0; });
+      return picked.length ? picked : templates;
+    }
+
+    function buildGallery() {
+      var list = shownTemplates();
+      gallery.innerHTML = list.map(cardHTML).join("") + CUSTOM_CARD;
+      Array.prototype.forEach.call(gallery.children, function (card) {
+        card.addEventListener("click", function () {
+          if (card.dataset.theme === "__custom") {
+            // the Custom card is the door to the controls below, never a dead tile
+            var groups = q("l832-sheets");
+            if (groups && groups.scrollIntoView) groups.scrollIntoView({ behavior: "smooth", block: "start" });
+            say("عدّل على القالب من الخيارات تحت");
+            return;
+          }
+          // the tile leads into the picker, where he sees the template rendered and can keep it
+          location.href = "/links832/pick/?theme=" + encodeURIComponent(card.dataset.theme);
+        });
+      });
+      paint();
+    }
+
+    function wireSheetTabs() {
+      var tabs = qa("l832-dtab"), sheets = qa("l832-sheet");
+      if (!tabs.length) return;
+      var wrap = q("l832-sheets");
+      function open(name, scroll) {
+        tabs.forEach(function (t) { t.setAttribute("aria-selected", t.dataset.sheet === name ? "true" : "false"); });
+        sheets.forEach(function (s2) { s2.hidden = s2.dataset.sheet !== name; });
+        // a tab is a place, not just a filter: bring its sheet into view under the bar
+        if (scroll && wrap && wrap.scrollIntoView) wrap.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      tabs.forEach(function (t) { t.addEventListener("click", function () { open(t.dataset.sheet, true); }); });
+      var jump = q("l832-jump");
+      if (jump) jump.addEventListener("click", function () {
+        // the collection lives on its own page: this is the panel's only route to all 151
+        location.href = l832Base("pick/");
+      });
+      open(tabs[0].dataset.sheet);
+    }
+
+    function wireTabs() {
+      qa("l832-tab").forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          galleryTab = tab.dataset.tab;
+          qa("l832-tab").forEach(function (t2) {
+            t2.setAttribute("aria-selected", t2 === tab ? "true" : "false");
+          });
+          buildGallery();
+        });
+      });
+    }
+
+    function buildColors() {
+      qa("l832-color").forEach(function (row) {
+        var sw = row.querySelector(".l832-sw");
+        sw.innerHTML = PALETTE.map(function (c) {
+          return '<button type="button" data-c="' + c + '" style="background:' + c + '" aria-label="' + c + '"></button>';
+        }).join("");
+        sw.querySelectorAll("button").forEach(function (b) {
+          b.addEventListener("click", function () {
+            design[row.dataset.key] = b.dataset.c;
+            paint();
+          });
+        });
+        var hex = row.querySelector(".l832-hex");
+        hex.addEventListener("change", function () {
+          var v = String(hex.value || "").trim().toLowerCase();
+          if (!/^#([0-9a-f]{3}|[0-9a-f]{6})$/.test(v)) { paint(); return; }
+          design[row.dataset.key] = v;
+          paint();
+        });
+      });
+    }
+
+    function wire() {
+      qa("l832-seg").forEach(function (seg) {
+        var key = (String(seg.className).match(/l832-[a-z]+/g) || []).filter(function (c) { return c !== "l832-seg"; })[0];
+        key = key ? key.slice(5) : "";
+        seg.querySelectorAll("button").forEach(function (b) {
+          b.addEventListener("click", function () {
+            if (key === "font") design.font = b.dataset.v;
+            else if (key === "radius") design.radius = b.dataset.v;
+            else if (key === "layout") design.layout = b.dataset.v;
+            else if (key === "effect") design.effect = b.dataset.v;
+            else if (key === "bgtype") design.bgType = b.dataset.v;
+            else if (key === "appearance") design.appearance = b.dataset.v;
+            else if (key === "lang") design.lang = b.dataset.v;
+            paint();
+          });
+        });
+      });
+
+      q("l832-plus").addEventListener("click", function () { design.fontSize = Math.min(40, Math.round((design.fontSize + 1) * 10) / 10); paint(); });
+      q("l832-minus").addEventListener("click", function () { design.fontSize = Math.max(10, Math.round((design.fontSize - 1) * 10) / 10); paint(); });
+
+      q("l832-bgurl").addEventListener("change", function () {
+        var v = String(q("l832-bgurl").value || "").trim();
+        if (!v) { design.bgUrl = null; paint(); return; }
+        if (!/^https?:\/\//i.test(v)) { say("الرابط لازم يبدأ بـ http أو https", true); return; }
+        design.bgUrl = v;
+        design.bgType = /\.(mp4|webm|mov|m4v)(\?|$)/i.test(v) ? "video" : "image";
+        paint();
+        say("تم");
+      });
+
+      q("l832-showSocial").addEventListener("change", function (e) { design.showSocial = e.target.checked; paintPreview(); });
+      q("l832-showFollowers").addEventListener("change", function (e) { design.showFollowers = e.target.checked; paintPreview(); });
+      q("l832-motion").addEventListener("change", function (e) { design.motion = e.target.checked ? "on" : "off"; paintPreview(); });
+      q("l832-notify").addEventListener("change", function (e) { design.notify = e.target.checked; paintPreview(); });
+
+      q("l832-preview").addEventListener("click", function () {
+        var open = frameWrap.hidden;
+        frameWrap.hidden = !open;
+        q("l832-preview").setAttribute("aria-pressed", open ? "true" : "false");
+        if (open) { frame = null; paintPreview(); }
+      });
+
+      // رجوع closes the design sheet and goes back to the page; it does not reset the design
+      q("l832-reset").addEventListener("click", function () {
+        var home = document.querySelector('.tabbar button[data-tab="home"]');
+        if (home) home.click();
+      });
+
+      q("l832-save").addEventListener("click", save);
+      q("l832-file").addEventListener("change", upload);
+      var coverFile = q("l832-coverfile");
+      if (coverFile) coverFile.addEventListener("change", uploadCover);
+      var coverClear = q("l832-coverclear");
+      if (coverClear) coverClear.addEventListener("click", function () {
+        design.banner = null;
+        paint();
+        say("انشال الغلاف — اضغط حفظ التصميم");
+      });
+    }
+
+    function uploadCover(e) {
+      var file = e.target.files && e.target.files[0];
+      if (!file) return;
+      var t = token();
+      if (!t) { say("ما لقينا الجلسة — سجّل الدخول من جديد", true); return; }
+      if (file.size > 25 * 1024 * 1024) { say("الحجم أكبر من 25 ميجا", true); return; }
+      var prog = q("l832-coverprog"), bar = prog ? prog.querySelector("i") : null;
+      if (prog) { prog.hidden = false; bar.style.width = "2%"; }
+      var fd = new FormData();
+      fd.append("file", file);
+      fd.append("slug", slug);
+      var xhr = new XMLHttpRequest();
+      xhr.open("POST", UPLOAD);
+      xhr.setRequestHeader("authorization", "Bearer " + t);
+      xhr.upload.onprogress = function (ev) {
+        if (ev.lengthComputable && bar) bar.style.width = Math.max(2, Math.round((ev.loaded / ev.total) * 100)) + "%";
+      };
+      xhr.onload = function () {
+        if (prog) prog.hidden = true;
+        var j = null;
+        try { j = JSON.parse(xhr.responseText); } catch (err) {}
+        if (xhr.status === 200 && j && j.url) {
+          design.banner = j.url;
+          paint();
+          say("انرفع الغلاف ✓ — اضغط حفظ التصميم");
+          return;
+        }
+        say("ما انرفع: " + ((j && j.error) || xhr.status), true);
+      };
+      xhr.onerror = function () { if (prog) prog.hidden = true; say("ما انرفع: الشبكة", true); };
+      xhr.send(fd);
+    }
+
+    function save() {
+      var t = token();
+      if (!t) { say("ما لقينا الجلسة — سجّل الدخول من جديد", true); return; }
+      if (!slug) { say("ما لقينا الصفحة", true); return; }
+      say("جاري الحفظ…");
+      fetch((window.DL_CFG && window.DL_CFG.api ? window.DL_CFG.api : "") + "/api/page/design", {
+        method: "POST",
+        credentials: "include",
+        headers: { "content-type": "application/json", authorization: "Bearer " + t },
+        body: JSON.stringify({ slug: slug, design: current() })
+      }).then(function (r) {
+        if (r.ok) {
+          design = current();
+          say("انحفظ ✓");
+          if (typeof opts.onSaved === "function") opts.onSaved(design);
+          return;
+        }
+        if (r.status === 401) { say("الجلسة انتهت — سجّل الدخول من جديد", true); return; }
+        return r.text().then(function (b) { say("ما انحفظ: " + (b || r.status), true); });
+      }).catch(function (e) { say("ما انحفظ: " + e, true); });
+    }
+
+    function upload(e) {
+      var file = e.target.files && e.target.files[0];
+      if (!file) return;
+      var t = token();
+      if (!t) { say("ما لقينا الجلسة — سجّل الدخول من جديد", true); return; }
+      if (file.size > 25 * 1024 * 1024) { say("الحجم أكبر من 25 ميجا", true); return; }
+      var prog = q("l832-prog"), bar = prog.querySelector("i");
+      prog.hidden = false; bar.style.width = "2%";
+      say("جاري الرفع… " + (Math.round(file.size / 1024) + " كيلو"));
+      var fd = new FormData();
+      fd.append("file", file);
+      fd.append("slug", slug);
+      var xhr = new XMLHttpRequest();
+      xhr.open("POST", UPLOAD);
+      xhr.setRequestHeader("authorization", "Bearer " + t);
+      xhr.upload.onprogress = function (ev) {
+        if (ev.lengthComputable) bar.style.width = Math.max(2, Math.round((ev.loaded / ev.total) * 100)) + "%";
+      };
+      xhr.onload = function () {
+        prog.hidden = true;
+        var j = null;
+        try { j = JSON.parse(xhr.responseText); } catch (err) {}
+        if (xhr.status === 200 && j && j.url) {
+          design.bgUrl = j.url;
+          design.bgType = String(j.type || "").indexOf("video") === 0 ? "video" : "image";
+          paint();
+          say("انرفع ✓ " + Math.round(j.bytes / 1024) + " كيلو — اضغط حفظ التصميم");
+          return;
+        }
+        say("ما انرفع: " + ((j && j.error) || xhr.status), true);
+      };
+      xhr.onerror = function () { prog.hidden = true; say("ما انرفع: الشبكة", true); };
+      xhr.send(fd);
+    }
+
+    wire();
+    buildColors();
+    wireTabs();
+    wireSheetTabs();
+    fetch(CATALOGUE, { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        templates = (data && data.templates) || [];
+        // the catalogue this page was built with, so the gallery still renders when the worker
+        // cannot be reached (another domain, an offline phone, a worker hiccup)
+        var BUILT = window.L832_CATALOGUE || [];
+        BUILT.forEach(function (t) { if (!templates.some(function (x) { return x.id === t.id; })) templates.push(t); });
+        // his own page, offered as a template (the worker catalogue does not know it yet)
+        if (!templates.some(function (t) { return t.id === "hicazi832"; })) {
+          templates = [{
+            id: "hicazi832",
+            name: "قالب hicazi832",
+            swatch: ["#05070c", "#e11d2e"],
+            defaults: { accent: "#e11d2e", bg: "#05070c", text: "#f5f8fc", font: "system", buttons: "rounded", layout: "list", effect: "glass", bgType: "color" }
+          }].concat(templates);
+        }
+        if (!templates.length) throw new Error("empty");
+        if (!design.theme) design.theme = data.default || templates[0].id;
+        buildGallery();
+        paint();
+        ready = true;
+        note.textContent = templates.length + " قالب جاهز، أو عدّل عليه.";
+      })
+      .catch(function () {
+        templates = (window.L832_CATALOGUE || []).slice();
+        if (!templates.length) { say("ما وصلت القوالب — جرّب تحديث الصفحة", true); return; }
+        if (!design.theme) design.theme = templates[0].id;
+        buildGallery();
+        paint();
+        ready = true;
+        note.textContent = templates.length + " قالب جاهز، أو عدّل عليه.";
+      });
+
+    // the settings screen changes appearance and language through here: one design object,
+    // one save path, so the two screens can never disagree about what was saved
+    window.DL_DESIGN_PATCH = function (patch) {
+      if (!patch || typeof patch !== "object") return false;
+      Object.assign(design, patch);
+      paint();
+      save();
+      return true;
+    };
+  }
+
+  window.DL_DESIGN_MOUNT = mount;
+  window.LINKS832_DESIGN_MOUNT = mount;
+  var marker = document.querySelector("[data-links832-design]");
+  if (marker) mount(marker, {});
+})();
+</script>
+<script>
+  window.DL_CFG = { api: location.origin, token: "", slug: "hicazi832" };
+  window.DL_DESIGN_MOUNT(document.getElementById("designMount"), {
+    slug: "hicazi832",
+    design: { theme: "liquid-glass" },
+    onSaved: function () { console.log("saved"); }
+  });
+</script>
+</body></html>

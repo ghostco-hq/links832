@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#07080b" />
+<title>الإدارة — Links832</title>
+<style>
+:root{--bg:#07080b;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.10);--fg:#f4f5f7;--dim:#9aa0ab;--red:#e11d2e;--red2:#ff4a5c;--ok:#3ecf8e}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:"Segoe UI",Roboto,"Noto Sans","DejaVu Sans",system-ui,"Noto Naskh Arabic",Arial,sans-serif;font-size:15px;line-height:1.6;font-feature-settings:"locl" 0;padding-bottom:40px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 40% at 100% 0%,rgba(225,29,46,.2),transparent 60%)}
+.wrap{max-width:760px;margin:0 auto;padding:18px 14px}
+h1{font-size:19px;margin:0}
+.sub{color:var(--dim);font-size:12.5px;margin:3px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin:12px 0}
+.u{border-bottom:1px dashed rgba(255,255,255,.08);padding:10px 0}
+.u:last-child{border-bottom:0}
+.u .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.u .nm{font-weight:600;font-size:14.5px}
+.u .em{color:var(--dim);font-size:12px;word-break:break-all}
+.u .meta{color:var(--dim);font-size:12px;margin-top:2px}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.btn{background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--fg);border-radius:10px;padding:7px 10px;font-family:inherit;font-size:12.5px;cursor:pointer}
+.btn.red{background:rgba(225,29,46,.16);border-color:rgba(225,29,46,.5)}
+.btn.ok{background:rgba(62,207,142,.14);border-color:rgba(62,207,142,.45)}
+input{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--fg);border-radius:10px;padding:8px;font-family:inherit;font-size:13px;width:100%;margin-top:6px}
+.tag{font-size:11px;padding:2px 7px;border-radius:999px;border:1px solid var(--line);color:var(--dim)}
+.tag.blocked{color:#ff8d99;border-color:rgba(225,29,46,.5)}
+.tag.admin{color:#ffd479;border-color:rgba(255,212,121,.4)}
+a{color:var(--fg)}
+.note{color:var(--dim);font-size:11.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>الإدارة</h1>
+  <p class="sub">كل الحسابات والصفحات · <span id="count">—</span></p>
+  <div class="card" id="list">عمّال التحميل...</div>
+  <div class="btns"><button class="btn" id="signOut">تسجيل خروج</button></div>
+  <p class="note">الحذف نهائي: بيشيل الحساب وصفحته وصورته وروابطه. أرقام الزيارات المسجّلة بتضل بالجدول بس ما بتنبعت لأحد.</p>
+</div>
+<script>
+(function(){
+  var API = "https://dost-links-stats.hshshhjdjdj47.workers.dev";
+  var K = "dl_sess";
+  var $ = function(id){ return document.getElementById(id); };
+  var token = ""; try { token = localStorage.getItem(K) || ""; } catch(e) {}
+  if(!token){ location.replace("/"); return; }
+  function api(path, opts){
+    opts = opts || {};
+    var h = { authorization: "Bearer " + token };
+    if(opts.body) h["content-type"] = "application/json";
+    return fetch(API + path, { method: opts.method || "GET", headers: h, body: opts.body ? JSON.stringify(opts.body) : undefined })
+      .then(function(r){ if(r.status===401){ try{localStorage.removeItem(K);}catch(e){} location.replace("/"); throw new Error("auth"); } return r.json(); });
+  }
+  function el(t,c,x){ var e=document.createElement(t); if(c)e.className=c; if(x!=null)e.textContent=x; return e; }
+
+  function load(){
+    api("/api/me").then(function(me){
+      if(!me.user || me.user.role !== "admin"){ document.body.innerHTML = '<div class="wrap"><h1>ما عندك صلاحية</h1><p class="sub"><a href="/links832/me/">روح لصفحتي</a></p></div>'; return; }
+      return api("/api/admin/users").then(render);
+    }).catch(function(){});
+  }
+
+  function render(d){
+    var box = $("list"); box.textContent = "";
+    var users = d.users || [];
+    $("count").textContent = users.length + " حساب";
+    users.forEach(function(u){
+      var row = el("div","u");
+      var top = el("div","top");
+      var left = el("div");
+      left.appendChild(el("div","nm", u.name || u.email || ("#"+u.id)));
+      left.appendChild(el("div","em", u.email || ""));
+      var meta = el("div","meta");
+      meta.textContent = (u.slug ? ("صفحة: /" + u.slug + " · " + (u.events||0) + " حدث") : "ما عندو صفحة بعد") + (u.last_login ? (" · آخر دخول " + u.last_login.slice(0,10)) : "");
+      left.appendChild(meta);
+      top.appendChild(left);
+      var tags = el("div");
+      if(u.role === "admin") tags.appendChild(el("span","tag admin","إدارة"));
+      if(u.status !== "active") tags.appendChild(el("span","tag blocked","موقوف"));
+      top.appendChild(tags);
+      row.appendChild(top);
+
+      var btns = el("div","btns");
+      if(u.slug){
+        var open = el("a","btn","افتح الصفحة"); open.href = "https://ghostco-hq.github.io/links832/" + u.slug; open.target = "_blank";
+        btns.appendChild(open);
+        var st = el("a","btn","أرقامه"); st.href = "https://ghostco-hq.github.io/links832/stats/?slug=" + u.slug; st.target = "_blank";
+        btns.appendChild(st);
+      }
+      if(u.role !== "admin"){
+        var b = el("button","btn " + (u.status==="active"?"red":"ok"), u.status==="active"?"إيقاف":"تفعيل");
+        b.onclick = function(){ api("/api/admin/user",{method:"POST",body:{id:u.id,action:u.status==="active"?"block":"unblock"}}).then(load); };
+        btns.appendChild(b);
+        var r = el("button","btn","تصفير كلمة السر");
+        r.onclick = function(){
+          var pw = prompt("كلمة سر جديدة لـ " + (u.email||u.name) + " (٨ أحرف على الأقل)");
+          if(!pw) return;
+          api("/api/admin/user",{method:"POST",body:{id:u.id,action:"reset",password:pw}}).then(function(x){
+            alert(x.ok ? "تم التصفير. بلّغه بكلمة السر الجديدة." : (x.error||"ما زبط"));
+          });
+        };
+        btns.appendChild(r);
+        var del = el("button","btn red","حذف");
+        del.onclick = function(){
+          if(!confirm("حذف حساب " + (u.email||u.name) + " وصفحته نهائيًا؟")) return;
+          api("/api/admin/user",{method:"POST",body:{id:u.id,action:"delete"}}).then(load);
+        };
+        btns.appendChild(del);
+      }
+      row.appendChild(btns);
+      box.appendChild(row);
+    });
+  }
+
+  $("signOut").onclick = function(){
+    fetch(API + "/api/auth/logout",{method:"POST",headers:{authorization:"Bearer "+token}}).then(function(){
+      try{ localStorage.removeItem(K); }catch(e){} location.replace("/");
+    });
+  };
+  load();
+})();
+</script>
+</body>
+</html>

@@ -3730,7 +3730,13 @@ html[data-theme="light"] .l832-status{color:rgba(17,24,39,.6)}
   ];
   function get(k, d) { try { return localStorage.getItem(k) || d; } catch (e) { return d; } }
   function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  function lang() { return get(LKEY, "ar"); }
+  function deviceLang() {
+    var l = "";
+    try { l = String(navigator.language || (navigator.languages && navigator.languages[0]) || "").toLowerCase(); } catch (e) {}
+    return l.indexOf("ar") === 0 ? "ar" : "en";
+  }
+  /* a choice he made by hand always wins; with nothing stored the device decides the first visit */
+  function lang() { return get(LKEY, deviceLang()); }
   function tr(s) {
     if (!s) return s;
     var k = s.trim();
